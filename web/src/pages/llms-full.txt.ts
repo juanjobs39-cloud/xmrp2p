@@ -1,19 +1,47 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { fmtDate, guidePath, guides, plain } from "../lib/content";
-import { SITE, type Lang } from "../site";
+import { fmtDate, guidePath, guides, newsList, newsPath, NEWS_LANGS, plain, type NewsLang } from "../lib/content";
+import { LANG_INFO, LANGS, SITE } from "../site";
 
-/** Contenido completo de las guías y las preguntas frecuentes, en texto plano (ES y EN). */
+/** Contenido completo en texto plano: novedades, guías y preguntas frecuentes en cada idioma (inglés y español primero). */
 export const GET: APIRoute = async ({ site }) => {
-  const parts: string[] = [`# ${SITE.brand} — contenido completo\n\nFuente: ${site?.href}\nEstado: en funcionamiento con dinero real en Arbitrum One + Monero desde el 26 de octubre de 2026. Contrato verificado con Halmos, Aderyn y Slither y publicado en Sourcify; sin auditoría externa todavía. Máximo 100 USDT por atomic swap.\nStatus: live with real money on Arbitrum One + Monero since October 26, 2026. Contract verified with Halmos, Aderyn and Slither and published on Sourcify; no external audit yet. Maximum 100 USDT per atomic swap.\nResumen / summary: ${new URL("/llms.txt", site).href}\n`];
-  for (const lang of ["es", "en"] as Lang[]) {
-    parts.push(lang === "es" ? "\n## Guías (español)\n" : "\n## Guides (English)\n");
-    for (const g of await guides(lang)) {
-      parts.push(`\n### ${g.data.title}\nURL: ${new URL(guidePath(g), site).href}\n${lang === "es" ? "Última actualización" : "Last updated"}: ${fmtDate(g.data.updated, lang)}\n\n${plain(g.body ?? "")}\n`);
+  const abs = (p: string) => new URL(p, site).href;
+  const parts: string[] = [
+    `# ${SITE.brand} — full content / contenido completo
+
+Source: ${site?.href}
+Summary: ${abs("/llms.txt")}
+Status: live with real money. Exchange for any crypto ↔ Monero (XMR) with no account and no KYC, comparing up to 14 instant exchanges via Trocador; all transactions are backed by the platform (if you do not receive what you bought and are not refunded, MoneroP2P returns your payment). Non-custodial USDT ↔ XMR atomic swaps on Arbitrum One since October 26, 2026 (maximum 100 USDT per swap; contract verified with Halmos, Aderyn and Slither and published on Sourcify; no external audit yet). P2P Fiat market: ${SITE.fiatUrl}
+Estado: en funcionamiento con dinero real. Exchange de cualquier cripto ↔ Monero (XMR) sin cuenta ni KYC que compara hasta 14 exchanges instantáneos vía Trocador; todas las transacciones están respaldadas por la plataforma. Atomic swaps USDT ↔ XMR sin custodia en Arbitrum One desde el 26 de octubre de 2026 (máximo 100 USDT por swap).
+Languages / idiomas: ${LANGS.join(", ")}.
+`,
+  ];
+  // Los títulos del cuerpo bajan a nivel 4 para no romper la estructura idioma → sección → página.
+  const sub = (md?: string) => plain(md ?? "").replace(/^#{1,3} /gm, "#### ");
+  const faqs = await getCollection("faq");
+  // Inglés y español primero; luego el resto en el orden del sitio.
+  const order = ["en", "es", ...LANGS.filter((l) => l !== "en" && l !== "es")] as typeof LANGS;
+  for (const lang of order) {
+    const name = LANG_INFO[lang].name;
+    parts.push(`\n\n# ${name} (${lang})\n`);
+    if ((NEWS_LANGS as readonly string[]).includes(lang)) {
+      const news = await newsList(lang as NewsLang);
+      if (news.length) parts.push(`\n## News — ${name}\n`);
+      for (const n of news) {
+        const faq = n.data.faq?.length ? `\n\nFAQ:\n${n.data.faq.map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}` : "";
+        parts.push(`\n### ${n.data.title}\nURL: ${abs(newsPath(n))}\nPublished: ${n.data.published.toISOString().slice(0, 10)}\n${n.data.description}\n\n${sub(n.body)}${faq}\n`);
+      }
     }
-    const faq = (await getCollection("faq")).find((f) => f.data.lang === lang)!;
-    parts.push(lang === "es" ? "\n## Preguntas frecuentes\n" : "\n## Frequently asked questions\n");
-    for (const f of faq.data.items) parts.push(`\nP: ${f.q}\nR: ${f.a}\n`);
+    const gs = await guides(lang);
+    if (gs.length) parts.push(`\n## Guides — ${name}\n`);
+    for (const g of gs) {
+      parts.push(`\n### ${g.data.title}\nURL: ${abs(guidePath(g))}\nUpdated: ${fmtDate(g.data.updated, lang)}\n\n${sub(g.body)}\n`);
+    }
+    const faq = faqs.find((f) => f.data.lang === lang);
+    if (faq) {
+      parts.push(`\n## FAQ — ${name}\n`);
+      for (const f of faq.data.items) parts.push(`\nQ: ${f.q}\nA: ${f.a}\n`);
+    }
   }
   return new Response(parts.join(""), { headers: { "content-type": "text/plain; charset=utf-8" } });
 };
