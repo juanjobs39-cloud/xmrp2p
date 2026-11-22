@@ -79,3 +79,5 @@ Ja, mit der ⇅-Taste in der App oder direkt unter [monerop2p.app/de/app/?side=s
 Lies vor der Nutzung einer Börse den [Risikohinweis](/de/risk-notice/).
 
 Hast du eine andere Kryptowährung? Die Börse nimmt über 2.500 Coins ohne Betragslimit: [Krypto-zu-Monero-Börse ohne KYC](/de/news/no-kyc-crypto-to-monero-exchange/).
+
+Welche Börse gibt am meisten XMR? [Beste Monero-Börse 2026: Wir vergleichen 14 Sofortbörsen ohne KYC](/de/news/beste-monero-boerse-2026/).

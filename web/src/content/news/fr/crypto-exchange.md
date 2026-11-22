@@ -147,3 +147,5 @@ Où es-tu ? Guides avec le moyen de paiement local : [acheter du Monero dans ton
 Tu vis en Allemagne ? [Acheter du Monero en Allemagne en 2026](/fr/news/buy-monero-in-germany/).
 
 Tu as des USDC ? [Acheter du Monero avec des USDC sur Solana, Arbitrum, Base ou Ethereum](/fr/news/acheter-monero-avec-usdc/).
+
+Quel exchange donne le plus de XMR ? [Meilleur exchange Monero en 2026 : on compare 14 exchanges instantanés sans KYC](/fr/news/meilleur-exchange-monero-2026/).

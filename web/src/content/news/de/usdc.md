@@ -127,3 +127,5 @@ Tippe in der Börse auf **⇅** und tausche **XMR gegen USDC** im gewünschten N
 Kryptowährungen sind volatil und Transaktionen lassen sich nicht rückgängig machen. Lies den [Risikohinweis](/de/risk-notice/). Preise vom 19. November 2026; sie ändern sich minütlich.
 
 Suchst du dein Land? [Monero in deinem Land kaufen](/de/news/how-to-buy-monero-in-your-country/) · [Monero kaufen in Deutschland](/de/news/monero-kaufen-in-deutschland/).
+
+Welche Börse gibt am meisten XMR? [Beste Monero-Börse 2026: Wir vergleichen 14 Sofortbörsen ohne KYC](/de/news/beste-monero-boerse-2026/).

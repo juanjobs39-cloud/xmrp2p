@@ -147,3 +147,5 @@ MoneroP2P не придумывает цены: он запрашивает ко
 Живёте в Германии? [Как купить Monero в Германии в 2026 году](/ru/news/buy-monero-in-germany/).
 
 Есть USDC? [Как купить Monero за USDC в Solana, Arbitrum, Base или Ethereum](/ru/news/buy-monero-with-usdc/).
+
+Какой обменник даёт больше XMR? [Лучший обменник Monero в 2026 году: сравнили 14 мгновенных обменников без KYC](/ru/news/best-monero-exchange-2026/).

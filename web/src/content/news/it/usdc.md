@@ -127,3 +127,5 @@ Sull'exchange tocca **⇅** e scambia **XMR con USDC** sulla rete che vuoi: [XMR
 Le cripto sono volatili e le transazioni non si possono annullare. Leggi l'[avviso sui rischi](/it/risk-notice/). Prezzi del 19 novembre 2026; cambiano di minuto in minuto.
 
 Cerchi il tuo paese? [Come comprare Monero nel tuo paese](/it/news/how-to-buy-monero-in-your-country/).
+
+Quale exchange dà più XMR? [Miglior exchange per Monero nel 2026: abbiamo confrontato 14 exchange istantanei senza KYC](/it/news/miglior-exchange-monero-2026/).

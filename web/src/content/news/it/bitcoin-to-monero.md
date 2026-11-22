@@ -79,3 +79,5 @@ Sì, con il pulsante ⇅ nell'app, o direttamente su [monerop2p.app/it/app/?side
 Prima di usare un exchange, leggi l'[avviso sui rischi](/it/risk-notice/).
 
 Hai un'altra crypto? L'exchange accetta oltre 2.500 monete senza limite di importo: [exchange da crypto a Monero senza KYC](/it/news/no-kyc-crypto-to-monero-exchange/).
+
+Quale exchange dà più XMR? [Miglior exchange per Monero nel 2026: abbiamo confrontato 14 exchange istantanei senza KYC](/it/news/miglior-exchange-monero-2026/).
