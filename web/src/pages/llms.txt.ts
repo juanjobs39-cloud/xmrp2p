@@ -74,7 +74,7 @@ Key facts:
 - Telegram bot @MoneroP2PFiatBot: opens the exchange and the P2P market inside Telegram, sends order and swap notifications and optional alerts about new ads. No account needed for alerts.
 - MoneroP2P Wallet: an open-source browser extension wallet for Monero. Details: ${abs(ROUTES.wallet.en)}
 - Open source (AGPL-3.0): ${SITE.repo}
-- Languages: the swap app is in ${LANGS.map((l) => LANG_INFO[l].name).join(", ")}. Guides are in all of them; news in English, Spanish, Portuguese, Russian, German, French, Italian and Turkish. P2P Fiat is in English, Spanish, Portuguese, Russian, German, French, Italian, Turkish and Ukrainian.
+- Languages: the swap app is in ${LANGS.map((l) => LANG_INFO[l].name).join(", ")}. Guides are in all of them; news in English, Spanish, Portuguese, Russian, German, French, Italian, Turkish, Vietnamese and Indonesian. P2P Fiat is in English, Spanish, Portuguese, Russian, German, French, Italian, Turkish and Ukrainian.
 - Last updated: ${new Date().toISOString().slice(0, 10)}.
 
 ## How to verify these claims

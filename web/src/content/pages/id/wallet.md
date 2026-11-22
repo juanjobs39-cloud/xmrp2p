@@ -2,7 +2,7 @@
 key: wallet
 lang: id
 title: "MoneroP2P Wallet: dompet Monero (XMR) non-kustodian untuk browser Anda"
-description: "Ekstensi gratis untuk Chrome, Brave, Edge, dan Firefox. Kunci Monero Anda tidak pernah keluar dari perangkat; beli XMR dengan USDT atau mata uang lokal tanpa keluar dari dompet."
+description: "Ekstensi gratis untuk Chrome, Brave, Edge, dan Firefox. Kunci Monero Anda tetap di perangkat; beli XMR dengan USDT atau mata uang lokal langsung dari dompet."
 updated: 2026-11-05
 keywords:
   - dompet monero
