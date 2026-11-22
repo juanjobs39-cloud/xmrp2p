@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return FIAT_LANGS.map((lang) => ({ params: { lang } }));
 }
 
-const NAME: Record<L, string> = { es: "Mercado P2P de Monero", en: "Monero P2P market", pt: "Mercado P2P de Monero", ru: "P2P-рынок Monero" };
+const NAME: Record<L, string> = { es: "Mercado P2P de Monero", en: "Monero P2P market", pt: "Mercado P2P de Monero", ru: "P2P-рынок Monero", de: "Monero-P2P-Markt", fr: "Marché P2P de Monero", it: "Mercato P2P di Monero", tr: "Monero P2P pazarı", uk: "P2P-ринок Monero" };
 
 export const GET: APIRoute = ({ params }) => {
   const lang = params.lang as L;

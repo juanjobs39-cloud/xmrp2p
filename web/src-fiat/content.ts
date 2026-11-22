@@ -12,16 +12,19 @@ import ruDict from "./i18n/ru.json";
 import deDict from "./i18n/de.json";
 import frDict from "./i18n/fr.json";
 import itDict from "./i18n/it.json";
+import trDict from "./i18n/tr.json";
+import ukDict from "./i18n/uk.json";
 import { COUNTRY_I18N, METHOD_I18N } from "./i18n/entities";
 
-export type L = "es" | "en" | "pt" | "ru" | "de" | "fr" | "it";
+export type L = "es" | "en" | "pt" | "ru" | "de" | "fr" | "it" | "tr" | "uk";
 /** Idiomas que solo traducen desde el diccionario (rutas y datos de métodos y países en inglés). */
-export type LX = "de" | "fr" | "it";
-export const FIAT_LANGS: L[] = ["es", "en", "pt", "ru", "de", "fr", "it"];
-export const LANG_NAME: Record<L, string> = { es: "Español", en: "English", pt: "Português", ru: "Русский", de: "Deutsch", fr: "Français", it: "Italiano" };
-export const OG_LOCALE: Record<L, string> = { es: "es_419", en: "en_US", pt: "pt_BR", ru: "ru_RU", de: "de_DE", fr: "fr_FR", it: "it_IT" };
-const DICT: Record<"pt" | "ru" | LX, Record<string, string>> = { pt: ptDict, ru: ruDict, de: deDict, fr: frDict, it: itDict };
-const isLX = (l: L): l is LX => l === "de" || l === "fr" || l === "it";
+export type LX = "de" | "fr" | "it" | "tr" | "uk";
+export const FIAT_LANGS: L[] = ["es", "en", "pt", "ru", "de", "fr", "it", "tr", "uk"];
+export const LANG_NAME: Record<L, string> = { es: "Español", en: "English", pt: "Português", ru: "Русский", de: "Deutsch", fr: "Français", it: "Italiano", tr: "Türkçe", uk: "Українська" };
+export const OG_LOCALE: Record<L, string> = { es: "es_419", en: "en_US", pt: "pt_BR", ru: "ru_RU", de: "de_DE", fr: "fr_FR", it: "it_IT", tr: "tr_TR", uk: "uk_UA" };
+const DICT: Record<"pt" | "ru" | LX, Record<string, string>> = { pt: ptDict, ru: ruDict, de: deDict, fr: frDict, it: itDict, tr: trDict, uk: ukDict };
+const LXS: readonly L[] = ["de", "fr", "it", "tr", "uk"];
+const isLX = (l: L): l is LX => LXS.includes(l);
 /** Plantillas del diccionario con {0}, {1}…: «Buy Monero in {0}» traduce «Buy Monero in Mexico» y también el dato si está en el diccionario. */
 const TPL: Partial<Record<LX, { re: RegExp; out: string }[]>> = {};
 const escRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -92,7 +95,7 @@ export const FACTS = {
 };
 
 /** Rutas por idioma. El ruso usa las rutas en inglés con su prefijo. */
-const R = (es: string, en: string, pt: string) => ({ es: `/es/${es}`, en: `/en/${en}`, pt: `/pt/${pt}`, ru: `/ru/${en}`, de: `/de/${en}`, fr: `/fr/${en}`, it: `/it/${en}` });
+const R = (es: string, en: string, pt: string) => ({ es: `/es/${es}`, en: `/en/${en}`, pt: `/pt/${pt}`, ru: `/ru/${en}`, de: `/de/${en}`, fr: `/fr/${en}`, it: `/it/${en}`, tr: `/tr/${en}`, uk: `/uk/${en}` });
 export const ROUTES = {
   home: R("", "", ""),
   app: R("app/", "app/", "app/"),
@@ -119,8 +122,8 @@ type T2 = Record<L, string>;
 type T2in = Record<"es" | "en", string>;
 type MethodIn = Omit<PayMethod, "id" | "slug" | "where" | "intro" | "tips"> & { where: T2in; intro: T2in; tips: Record<"es" | "en", string[]> };
 type CountryIn = Omit<Country, "id" | "slug" | "name" | "fiatName" | "note" | "loc"> & { name: T2in; fiatName: T2in; note: T2in };
-const t4 = (x: T2in, pt?: string, ru?: string): T2 => ({ ...x, pt: pt ?? x.en, ru: ru ?? x.en, de: tx("de", x.en), fr: tx("fr", x.en), it: tx("it", x.en) });
-const enSlugs = (s: string) => ({ de: s, fr: s, it: s });
+const t4 = (x: T2in, pt?: string, ru?: string): T2 => ({ ...x, pt: pt ?? x.en, ru: ru ?? x.en, de: tx("de", x.en), fr: tx("fr", x.en), it: tx("it", x.en), tr: tx("tr", x.en), uk: tx("uk", x.en) });
+const enSlugs = (s: string) => ({ de: s, fr: s, it: s, tr: s, uk: s });
 export interface PayMethod {
   id: string;
   slug: T2;
@@ -144,7 +147,7 @@ const pm = (id: string, esSlug: string, enSlug: string, d: MethodIn): PayMethod 
     slug: { es: `comprar-monero-con-${esSlug}`, en: `buy-monero-with-${enSlug}`, pt: `comprar-monero-com-${x?.pt.slug ?? enSlug}`, ru: `buy-monero-with-${enSlug}`, ...enSlugs(`buy-monero-with-${enSlug}`) },
     where: t4(d.where, x?.pt.where, x?.ru.where),
     intro: t4(d.intro, x?.pt.intro, x?.ru.intro),
-    tips: { ...d.tips, pt: x?.pt.tips ?? d.tips.en, ru: x?.ru.tips ?? d.tips.en, de: d.tips.en.map((s) => tx("de", s)), fr: d.tips.en.map((s) => tx("fr", s)), it: d.tips.en.map((s) => tx("it", s)) },
+    tips: { ...d.tips, pt: x?.pt.tips ?? d.tips.en, ru: x?.ru.tips ?? d.tips.en, de: d.tips.en.map((s) => tx("de", s)), fr: d.tips.en.map((s) => tx("fr", s)), it: d.tips.en.map((s) => tx("it", s)), tr: d.tips.en.map((s) => tx("tr", s)), uk: d.tips.en.map((s) => tx("uk", s)) },
   };
 };
 
