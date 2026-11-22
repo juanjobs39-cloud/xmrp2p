@@ -1,7 +1,7 @@
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
 
-const lang = z.enum(["es", "en", "pt", "ru", "de", "fr", "it", "tr", "uk", "zh", "ja", "ko", "hi", "fa"]);
+const lang = z.enum(["es", "en", "pt", "ru", "de", "fr", "it", "tr", "vi", "id", "uk", "zh", "ja", "ko", "hi", "fa"]);
 
 /** Páginas institucionales y de producto. `key` las une entre idiomas (ver src/site.ts → ROUTES). */
 const pages = defineCollection({
@@ -54,7 +54,7 @@ const news = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/news", generateId: ({ entry }) => entry.replace(/\.md$/, "") }),
   schema: z.object({
     key: z.string(),
-    lang: z.enum(["es", "en", "pt", "ru", "de", "fr", "it", "tr"]),
+    lang: z.enum(["es", "en", "pt", "ru", "de", "fr", "it", "tr", "vi", "id"]),
     slug: z.string(),
     title: z.string(),
     description: z.string().max(170),

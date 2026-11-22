@@ -1034,5 +1034,153 @@
         "a": "Ülkenize bağlıdır. Vergi kuralları dahil yasalarına uymaktan siz sorumlusunuz. Hukuki tavsiye vermeyiz."
       }
     ]
+  },
+  {
+    "id": "vi",
+    "lang": "vi",
+    "items": [
+      {
+        "q": "MoneroP2P là gì?",
+        "a": "Một nền tảng P2P mã nguồn mở để đổi USDT sang Monero (XMR) bằng atomic swap chạy trong trình duyệt của bạn. Không ai giữ tiền của bạn: một hợp đồng giữ USDT và chỉ giải phóng cho maker khi bạn có thể nhận XMR."
+      },
+      {
+        "q": "Có cần tài khoản hay xác minh danh tính không?",
+        "a": "Không. Không có tài khoản. Bạn cần một ví trình duyệt có USDT, một địa chỉ Monero và một mật khẩu cho tệp khôi phục."
+      },
+      {
+        "q": "Có thể dùng bằng tiền thật không?",
+        "a": "Có. Nền tảng chạy bằng tiền thật trên Arbitrum One (USDT) và Monero, tối đa 100 USDT mỗi lần hoán đổi do chính hợp đồng áp đặt. Hợp đồng đã được xác minh bằng Halmos, Aderyn và Slither, và mã nguồn được công bố trên Sourcify. Ngoài ra còn có chế độ thử trên testnet."
+      },
+      {
+        "q": "MoneroP2P thu phí bao nhiêu?",
+        "a": "Hợp đồng giữ lại một phần trăm USDT khi giao dịch hoàn tất. Phần trăm được đặt khi triển khai hợp đồng và bị giới hạn bởi mức trần 1% trong mã mà không ai có thể thay đổi. Hoàn tiền không bị tính phí. Bạn cũng trả gas trên mạng USDT và phí mạng Monero."
+      },
+      {
+        "q": "Ai đặt giá?",
+        "a": "Mỗi maker công bố giá USDT cho mỗi XMR. Phần mềm maker tính giá từ nhiều nguồn công khai cộng với biên lợi nhuận. Ứng dụng hiển thị chính xác số XMR trước khi bạn nạp tiền."
+      },
+      {
+        "q": "Một lần hoán đổi mất bao lâu?",
+        "a": "Thường từ 30 đến 60 phút, chủ yếu do các xác nhận của mạng Monero mà ứng dụng chờ trước khi yêu cầu bạn xác nhận."
+      },
+      {
+        "q": "Nếu maker không gửi XMR thì sao?",
+        "a": "Bạn không xác nhận và hoàn USDT trước hạn t0. Nếu XMR chưa được kiểm tra khi hạn đó đến gần, ứng dụng sẽ tự động yêu cầu bạn hoàn tiền."
+      },
+      {
+        "q": "Nếu tôi đóng tab thì sao?",
+        "a": "Mở lại ứng dụng, bấm Tiếp tục và dùng tệp khôi phục với mật khẩu của bạn. Hãy làm sớm: nếu XMR chưa đến, bạn phải hoàn tiền trước t0."
+      },
+      {
+        "q": "Tệp khôi phục là gì?",
+        "a": "Một tệp được mã hóa bằng mật khẩu, chứa nửa khóa hoán đổi của bạn. Với nó bạn có thể hoàn tất giao dịch, nhận XMR hoặc hoàn USDT từ bất kỳ trình duyệt nào. Không có nó và trình duyệt ban đầu, tiền của một giao dịch đang diễn ra không thể khôi phục."
+      },
+      {
+        "q": "t0 và t1 là gì?",
+        "a": "Hai thời hạn của hợp đồng. Trước t0 bạn có thể xác nhận hoặc hoàn tiền. Sau khi bạn xác nhận, hoặc giữa t0 và t1, maker có thể nhận tiền. Từ t1, nếu maker chưa nhận, bạn có thể hoàn tiền."
+      },
+      {
+        "q": "Tiền của tôi có thể bị đóng băng không?",
+        "a": "Tether, đơn vị phát hành USDT, có thể đóng băng địa chỉ. Mỗi giao dịch dùng một hợp đồng riêng nên một lần đóng băng không ảnh hưởng các giao dịch khác, nhưng rủi ro vẫn tồn tại. XMR không thể bị đơn vị phát hành nào đóng băng."
+      },
+      {
+        "q": "Hỗ trợ những mạng USDT nào?",
+        "a": "USDT (USD₮0) trên Arbitrum One. Chế độ thử dùng Arbitrum Sepolia. Tron đang được đánh giá; hợp đồng đã biên dịch nhưng vẫn cần thử nghiệm."
+      },
+      {
+        "q": "Tôi có cần ETH ngoài USDT không?",
+        "a": "Có, một ít coin của mạng (ETH trên Arbitrum) để trả gas cho việc nạp, xác nhận và hoàn tiền nếu có."
+      },
+      {
+        "q": "Khóa của tôi có đi qua máy chủ của bạn không?",
+        "a": "Không. Khóa được tạo trong trình duyệt của bạn. Máy chủ chỉ chuyển tiếp các thông điệp giao thức công khai và từ chối mọi thông điệp chứa khóa riêng đầy đủ."
+      },
+      {
+        "q": "Mã có phải là mã nguồn mở không?",
+        "a": "Có, theo giấy phép AGPL-3.0 tại github.com/juanjobs39-cloud/xmrp2p. Chúng tôi công bố mã băm SHA-256 của mọi tệp trên trang để bạn có thể kiểm chứng ứng dụng khớp với mã."
+      },
+      {
+        "q": "Tôi có thể trở thành maker không?",
+        "a": "Có. Bạn cần XMR, một máy luôn bật chạy phần mềm maker, monero-wallet-rpc và một tài khoản có gas trên mạng USDT. Hướng dẫn có ở trang Trở thành maker."
+      },
+      {
+        "q": "Điều này có hợp pháp ở nước tôi không?",
+        "a": "Tùy vào quốc gia của bạn. Bạn chịu trách nhiệm tuân thủ luật pháp, bao gồm quy định về thuế. Chúng tôi không đưa ra tư vấn pháp lý."
+      }
+    ]
+  },
+  {
+    "id": "id",
+    "lang": "id",
+    "items": [
+      {
+        "q": "Apa itu MoneroP2P?",
+        "a": "Platform P2P sumber terbuka untuk menukar USDT ke Monero (XMR) dengan atomic swap yang berjalan di browser Anda. Tidak ada yang memegang dana Anda: sebuah kontrak menahan USDT dan hanya melepaskannya ke maker setelah Anda bisa mengambil XMR."
+      },
+      {
+        "q": "Apakah perlu akun atau verifikasi identitas?",
+        "a": "Tidak. Tidak ada akun. Anda memerlukan dompet browser berisi USDT, alamat Monero, dan kata sandi untuk file pemulihan."
+      },
+      {
+        "q": "Bisakah saya memakainya dengan uang sungguhan?",
+        "a": "Ya. Berjalan dengan uang sungguhan di Arbitrum One (USDT) dan Monero, maksimal 100 USDT per swap yang ditegakkan oleh kontrak itu sendiri. Kontrak diverifikasi dengan Halmos, Aderyn, dan Slither, dan kodenya dipublikasikan di Sourcify. Ada juga mode latihan di testnet."
+      },
+      {
+        "q": "Berapa biaya yang dikenakan MoneroP2P?",
+        "a": "Kontrak menahan persentase USDT saat swap selesai. Persentase ditetapkan saat kontrak di-deploy dan dibatasi oleh batas 1% di dalam kode yang tidak dapat diubah siapa pun. Refund tidak dikenai biaya. Anda juga membayar gas di jaringan USDT dan biaya jaringan Monero."
+      },
+      {
+        "q": "Siapa yang menentukan harga?",
+        "a": "Setiap maker memublikasikan harga USDT per XMR. Program maker menghitungnya dari beberapa sumber publik ditambah margin mereka. Aplikasi menampilkan jumlah XMR yang tepat sebelum Anda menyetor."
+      },
+      {
+        "q": "Berapa lama satu swap?",
+        "a": "Biasanya 30 sampai 60 menit, terutama karena konfirmasi jaringan Monero yang ditunggu aplikasi sebelum meminta Anda konfirmasi."
+      },
+      {
+        "q": "Bagaimana jika maker tidak mengirim XMR?",
+        "a": "Anda tidak konfirmasi dan melakukan refund USDT sebelum tenggat t0. Jika XMR belum terverifikasi saat tenggat itu mendekat, aplikasi otomatis memintanya."
+      },
+      {
+        "q": "Bagaimana jika saya menutup tab?",
+        "a": "Buka kembali aplikasi, klik Lanjutkan, dan gunakan file pemulihan dengan kata sandi Anda. Lakukan segera: jika XMR belum tiba, Anda harus refund sebelum t0."
+      },
+      {
+        "q": "Apa itu file pemulihan?",
+        "a": "File yang dienkripsi dengan kata sandi berisi separuh kunci swap Anda. Dengannya Anda dapat menyelesaikan swap, mengklaim XMR, atau refund USDT dari browser mana pun. Tanpa file itu dan browser asal, dana swap yang sedang berjalan tidak dapat dipulihkan."
+      },
+      {
+        "q": "Apa itu t0 dan t1?",
+        "a": "Dua tenggat kontrak. Sebelum t0 Anda dapat konfirmasi atau refund. Setelah Anda konfirmasi, atau antara t0 dan t1, maker dapat mengklaim. Mulai t1, jika maker belum mengklaim, Anda dapat refund."
+      },
+      {
+        "q": "Bisakah dana saya dibekukan?",
+        "a": "Tether, penerbit USDT, dapat membekukan alamat. Setiap swap memakai kontrak terpisah sehingga satu pembekuan tidak memengaruhi yang lain, tetapi risikonya tetap ada. XMR tidak dapat dibekukan oleh penerbit mana pun."
+      },
+      {
+        "q": "Jaringan USDT apa yang didukung?",
+        "a": "USDT (USD₮0) di Arbitrum One. Mode latihan memakai Arbitrum Sepolia. Tron sedang dievaluasi; kontraknya sudah dikompilasi tetapi masih perlu diuji."
+      },
+      {
+        "q": "Apakah saya perlu ETH selain USDT?",
+        "a": "Ya, sedikit koin jaringan (ETH di Arbitrum) untuk membayar gas setoran, konfirmasi, dan refund jika diperlukan."
+      },
+      {
+        "q": "Apakah kunci saya melewati server Anda?",
+        "a": "Tidak. Kunci dibuat di browser Anda. Server hanya meneruskan pesan protokol publik dan menolak setiap pesan yang berisi kunci privat lengkap."
+      },
+      {
+        "q": "Apakah kodenya sumber terbuka?",
+        "a": "Ya, dengan lisensi AGPL-3.0 di github.com/juanjobs39-cloud/xmrp2p. Kami memublikasikan hash SHA-256 dari setiap file situs agar Anda dapat memverifikasi bahwa aplikasi cocok dengan kodenya."
+      },
+      {
+        "q": "Bisakah saya menjadi maker?",
+        "a": "Ya. Anda memerlukan XMR, mesin yang selalu menyala untuk menjalankan program maker, monero-wallet-rpc, dan akun dengan gas di jaringan USDT. Petunjuknya ada di halaman Jadi maker."
+      },
+      {
+        "q": "Apakah ini legal di negara saya?",
+        "a": "Tergantung negara Anda. Anda bertanggung jawab mematuhi hukumnya, termasuk aturan pajak. Kami tidak memberikan nasihat hukum."
+      }
+    ]
   }
 ]

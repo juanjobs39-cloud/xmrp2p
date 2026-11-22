@@ -1426,5 +1426,209 @@
         "def": "Anahtarlarınızı saklayan ve kripto para gönderip almanızı sağlayan program."
       }
     ]
+  },
+  {
+    "id": "vi",
+    "lang": "vi",
+    "items": [
+      {
+        "term": "Atomic swap",
+        "def": "Giao dịch hoán đổi giữa hai loại tiền mã hóa trên các chuỗi khác nhau, không qua trung gian, trong đó hoặc cả hai lệnh chuyển đều hoàn tất hoặc không lệnh nào hoàn tất."
+      },
+      {
+        "term": "Tệp khôi phục",
+        "def": "Tệp được mã hóa bằng mật khẩu, chứa nửa khóa hoán đổi MoneroP2P của bạn. Cho phép bạn tiếp tục, nhận XMR hoặc hoàn tiền."
+      },
+      {
+        "term": "Arbitrum",
+        "def": "Mạng lớp 2 của Ethereum, thường có phí thấp hơn. Arbitrum Sepolia là mạng thử nghiệm của nó."
+      },
+      {
+        "term": "Lớp 2 (L2)",
+        "def": "Mạng xây dựng trên một mạng khác (như Ethereum) để giao dịch rẻ và nhanh hơn, đồng thời kế thừa một phần bảo mật của mạng đó."
+      },
+      {
+        "term": "Xác nhận",
+        "def": "Mỗi khối được thêm sau khối chứa giao dịch của bạn. Càng nhiều xác nhận, càng chắc chắn giao dịch không bị đảo ngược."
+      },
+      {
+        "term": "Hợp đồng thông minh",
+        "def": "Chương trình nằm trên blockchain, chạy theo quy tắc công khai mà không ai có thể thay đổi sau khi triển khai."
+      },
+      {
+        "term": "Lưu ký",
+        "def": "Quyền kiểm soát tiền của người khác. Trên MoneroP2P không ai lưu ký: hợp đồng và khóa chia đôi thay thế cho bên lưu ký."
+      },
+      {
+        "term": "DLEQ",
+        "def": "Bằng chứng bằng nhau của logarit rời rạc. Chứng minh rằng phía sau một khóa Monero (ed25519) và một khóa Ethereum (secp256k1) là cùng một bí mật, mà không tiết lộ nó."
+      },
+      {
+        "term": "Ký quỹ (escrow)",
+        "def": "Khoản tiền được giữ làm bảo đảm. Trên MoneroP2P đó là một hợp đồng riêng cho mỗi giao dịch, giữ USDT."
+      },
+      {
+        "term": "Gas",
+        "def": "Phí trả bằng coin của mạng (ví dụ ETH) để thực hiện giao dịch và chạy hợp đồng."
+      },
+      {
+        "term": "Khóa xem (view key)",
+        "def": "Khóa Monero cho phép xem các khoản thanh toán mà một địa chỉ nhận được, nhưng không thể chi tiêu."
+      },
+      {
+        "term": "Maker",
+        "def": "Người chào bán XMR lấy USDT và chạy một chương trình tự động phản hồi các giao dịch."
+      },
+      {
+        "term": "Monero (XMR)",
+        "def": "Tiền mã hóa mặc định che giấu người gửi, người nhận và số tiền của mọi giao dịch."
+      },
+      {
+        "term": "Permit (EIP-2612)",
+        "def": "Ủy quyền có chữ ký cho phép một hợp đồng chuyển token của bạn mà không cần giao dịch phê duyệt riêng."
+      },
+      {
+        "term": "Hoàn tiền (refund)",
+        "def": "Thao tác người mua lấy lại USDT từ hợp đồng: trước t0 nếu chưa xác nhận, hoặc từ t1."
+      },
+      {
+        "term": "Seed",
+        "def": "Danh sách từ dùng để khôi phục ví. Ai có nó sẽ kiểm soát tiền."
+      },
+      {
+        "term": "setReady",
+        "def": "Xác nhận của người mua trong hợp đồng rằng XMR đã được khóa đúng; từ lúc đó maker có thể nhận tiền."
+      },
+      {
+        "term": "Stagenet",
+        "def": "Mạng thử nghiệm của Monero mô phỏng mạng chính. XMR trên đó không có giá trị."
+      },
+      {
+        "term": "t0 và t1",
+        "def": "Hai thời hạn của hợp đồng MoneroP2P: trước t0 người mua xác nhận hoặc hoàn tiền; từ t1 người mua có thể hoàn tiền nếu maker chưa nhận."
+      },
+      {
+        "term": "Taker (người mua)",
+        "def": "Người nhận một chào giá: trên MoneroP2P là người dùng có USDT và muốn XMR."
+      },
+      {
+        "term": "Testnet",
+        "def": "Mạng thử nghiệm nơi token không có giá trị thật."
+      },
+      {
+        "term": "TRC-20 / ERC-20",
+        "def": "Tiêu chuẩn token trên Tron và Ethereum. USDT có trên cả hai, và các mạng này không tương thích với nhau."
+      },
+      {
+        "term": "USDT",
+        "def": "Stablecoin của Tether, hướng tới giá trị một đô la Mỹ. Có trên nhiều mạng và đơn vị phát hành có thể đóng băng địa chỉ."
+      },
+      {
+        "term": "Ví",
+        "def": "Chương trình lưu khóa của bạn và cho phép gửi, nhận tiền mã hóa."
+      }
+    ]
+  },
+  {
+    "id": "id",
+    "lang": "id",
+    "items": [
+      {
+        "term": "Atomic swap",
+        "def": "Pertukaran antara dua kripto di rantai berbeda tanpa perantara, di mana kedua transfer selesai atau tidak satu pun."
+      },
+      {
+        "term": "File pemulihan",
+        "def": "File yang dienkripsi dengan kata sandi berisi separuh kunci swap MoneroP2P Anda. Memungkinkan Anda melanjutkan, mengklaim XMR, atau refund."
+      },
+      {
+        "term": "Arbitrum",
+        "def": "Jaringan lapisan 2 Ethereum dengan biaya yang biasanya lebih rendah. Arbitrum Sepolia adalah jaringan ujinya."
+      },
+      {
+        "term": "Lapisan 2 (L2)",
+        "def": "Jaringan yang dibangun di atas jaringan lain (seperti Ethereum) untuk transaksi lebih murah dan cepat sambil mewarisi sebagian keamanannya."
+      },
+      {
+        "term": "Konfirmasi",
+        "def": "Setiap blok yang ditambahkan setelah blok yang berisi transaksi Anda. Semakin banyak konfirmasi, semakin pasti transaksi tidak akan dibatalkan."
+      },
+      {
+        "term": "Kontrak pintar",
+        "def": "Program yang berada di blockchain dan berjalan dengan aturan publik yang tidak dapat diubah siapa pun setelah di-deploy."
+      },
+      {
+        "term": "Kustodi",
+        "def": "Kendali atas dana orang lain. Di MoneroP2P tidak ada yang memegang kustodi: kontrak dan kunci terbagi menggantikan kustodian."
+      },
+      {
+        "term": "DLEQ",
+        "def": "Bukti kesetaraan logaritma diskret. Menunjukkan bahwa di balik kunci Monero (ed25519) dan kunci Ethereum (secp256k1) ada rahasia yang sama, tanpa mengungkapkannya."
+      },
+      {
+        "term": "Escrow",
+        "def": "Setoran yang ditahan sebagai jaminan. Di MoneroP2P berupa kontrak terpisah untuk setiap swap yang menahan USDT."
+      },
+      {
+        "term": "Gas",
+        "def": "Biaya yang dibayar dengan koin jaringan (misalnya ETH) untuk menjalankan transaksi dan kontrak."
+      },
+      {
+        "term": "View key",
+        "def": "Kunci Monero yang memperlihatkan pembayaran yang diterima suatu alamat, tanpa bisa membelanjakannya."
+      },
+      {
+        "term": "Maker",
+        "def": "Orang yang menawarkan XMR untuk USDT dan menjalankan program yang otomatis merespons swap."
+      },
+      {
+        "term": "Monero (XMR)",
+        "def": "Kripto yang secara bawaan menyembunyikan pengirim, penerima, dan jumlah setiap transaksi."
+      },
+      {
+        "term": "Permit (EIP-2612)",
+        "def": "Otorisasi bertanda tangan yang memungkinkan kontrak memindahkan token Anda tanpa transaksi persetujuan terpisah."
+      },
+      {
+        "term": "Refund",
+        "def": "Operasi saat pembeli mengambil kembali USDT dari kontrak: sebelum t0 tanpa konfirmasi, atau mulai t1."
+      },
+      {
+        "term": "Seed",
+        "def": "Daftar kata yang memulihkan dompet. Siapa pun yang memilikinya mengendalikan dana."
+      },
+      {
+        "term": "setReady",
+        "def": "Konfirmasi pembeli di kontrak bahwa XMR terkunci dengan benar; sejak itu maker dapat mengklaim."
+      },
+      {
+        "term": "Stagenet",
+        "def": "Jaringan uji Monero yang meniru jaringan utama. XMR-nya tidak bernilai."
+      },
+      {
+        "term": "t0 dan t1",
+        "def": "Dua tenggat kontrak MoneroP2P: sebelum t0 pembeli konfirmasi atau refund; mulai t1 pembeli dapat refund jika maker belum mengklaim."
+      },
+      {
+        "term": "Taker (pembeli)",
+        "def": "Orang yang mengambil penawaran: di MoneroP2P, pengguna yang punya USDT dan menginginkan XMR."
+      },
+      {
+        "term": "Testnet",
+        "def": "Jaringan uji tempat token tidak memiliki nilai sungguhan."
+      },
+      {
+        "term": "TRC-20 / ERC-20",
+        "def": "Standar token di Tron dan Ethereum. USDT ada di keduanya, dan jaringan tersebut tidak saling kompatibel."
+      },
+      {
+        "term": "USDT",
+        "def": "Stablecoin Tether yang dirancang bernilai satu dolar AS. Ada di beberapa jaringan dan penerbitnya dapat membekukan alamat."
+      },
+      {
+        "term": "Dompet",
+        "def": "Program yang menyimpan kunci Anda dan memungkinkan Anda mengirim serta menerima kripto."
+      }
+    ]
   }
 ]
