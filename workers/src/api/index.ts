@@ -6,7 +6,7 @@ import { runMonitor, type MonitorEnv } from "./monitor";
 import { openapi } from "./openapi";
 import { referencePrice } from "./price";
 import { createSwap, roomRequest } from "./swaps";
-import { handleTrocador, isTrocadorWebhook, purgeTrocador, trocadorWebhook } from "./trocador";
+import { handleTrocador, isTrocadorWebhook, purgeTrocador, sweepTrocador, trocadorWebhook } from "./trocador";
 import { handleP2P, p2pEnabled, sweepOrders } from "./p2p/index";
 import type { P2PEnv } from "./p2p/common";
 
@@ -115,6 +115,7 @@ export default {
   async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     ctx.waitUntil(runMonitor(env as MonitorEnv).then((r) => console.log("monitor", JSON.stringify(r))));
     ctx.waitUntil(purgeTrocador(env).then((n) => n && console.log("trocador purge", n)));
+    ctx.waitUntil(sweepTrocador(env).then((n) => n && console.log("trocador sweep", n)));
     if (p2pEnabled(env as P2PEnv)) ctx.waitUntil(sweepOrders(env as P2PEnv).then((n) => n && console.log("p2p timeouts", n)));
   },
 } satisfies ExportedHandler<Env>;

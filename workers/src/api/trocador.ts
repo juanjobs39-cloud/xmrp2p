@@ -199,7 +199,26 @@ async function rates(req: Request, env: Env, url: URL): Promise<Response> {
   if (!out.rate_id) throw new HttpError(502, "Trocador no devolvió cotizaciones");
   const res = json(out, 200, { "cache-control": `public, max-age=${RATE_CACHE_S}` });
   await cache.put(key, res.clone());
+  await quoteNotice(req, env, cache, who, out);
   return res;
+}
+
+/** Aviso de cotización al administrador: como mucho uno por persona cada 15 min (se cotiza al escribir). */
+async function quoteNotice(req: Request, env: Env, cache: Cache, who: string, r: TrocadorRates): Promise<void> {
+  if (!env.TELEGRAM_ADMIN_URL || !env.ADMIN_NOTIFY_KEY) return;
+  const mark = new Request(`https://cache.monerop2p.internal/trocador/admin-quote?u=${who}`);
+  if (await cache.match(mark)) return;
+  await cache.put(mark, new Response("1", { headers: { "cache-control": `public, max-age=${QUOTE_NOTICE_S}` } }));
+  await tellAdmin(env, quoteTxt(r) + "\n" + whoTxt(req));
+}
+
+/** «💬 Cotización · 50 USDT (TRC20) → XMR · mejor 0.0983 XMR (StealthEx)». */
+export function quoteTxt(r: Pick<TrocadorRates, "usdt" | "ticker" | "network" | "side" | "quotes">): string {
+  const best = r.quotes[0];
+  const coin = coinTxt(r.ticker, r.network);
+  const pairTxt = r.side === "buy" ? `${r.usdt} ${coin} → XMR` : `${r.usdt} XMR → ${coin}`;
+  const bestTxt = best ? ` · mejor ${best.amount_to} ${r.side === "buy" ? "XMR" : r.ticker.toUpperCase()} (${best.provider})` : " · sin ofertas";
+  return `💬 Cotización · ${pairTxt}${bestTxt}`;
 }
 
 interface TradeBody {
@@ -352,6 +371,9 @@ async function createTrade(req: Request, env: Env): Promise<Response> {
     throw e;
   });
   let trade = publicTrade(body);
+  // Si Trocador no repite el par, se completa con el que se pidió (para la app y los avisos).
+  const asked = pair(side, coin);
+  trade = { ...trade, ticker_from: trade.ticker_from || asked.ticker_from!, network_from: trade.network_from || asked.network_from!, ticker_to: trade.ticker_to || asked.ticker_to!, network_to: trade.network_to || asked.network_to! };
   if (!trade.trade_id || !trade.address_provider) throw new HttpError(502, "Trocador no devolvió la dirección de depósito");
   // new_trade no trae la hora de vencimiento; la consulta de estado sí (quotes.expiresAt). Una sola petición.
   if (!trade.expires_at) {
@@ -387,6 +409,8 @@ async function createTrade(req: Request, env: Env): Promise<Response> {
       notify,
     )
     .run();
+  const exp = trade.expires_at ? ` · vence ${new Date(trade.expires_at * 1000).toISOString().slice(11, 16)} UTC` : "";
+  await tellAdmin(env, `🟡 Operación abierta · ${trade.trade_id}\n${tradeTxt(trade)} · ${trade.provider}${exp}\n${whoTxt(req)} · ${account ? "con cuenta" : "sin cuenta"}`);
   return json(trade);
 }
 
@@ -420,7 +444,83 @@ async function saveStatus(env: Env, body: Record<string, unknown>, prev?: Return
     .bind(merged.trade_id, merged.status, Date.now(), merged.amount_to, JSON.stringify(merged))
     .run();
   if (notify && merged.status !== prev?.status) await tellTelegram(env, notify, merged.trade_id, merged.status);
+  if (merged.status !== prev?.status) {
+    const text = statusNotice(merged, Number(env.TROCADOR_MARKUP || "0"));
+    if (text) await tellAdmin(env, text);
+  }
   return merged;
+}
+
+const STABLE = new Set(["usdt", "usdc", "dai", "usde", "pyusd"]);
+const QUOTE_NOTICE_S = 900;
+/** «USDT (TRC20)»; la red se omite si es la principal de la moneda. */
+export const coinTxt = (ticker: string, network: string): string => `${ticker.toUpperCase()}${network && network !== "Mainnet" ? ` (${network})` : ""}`;
+type PublicTrade = ReturnType<typeof publicTrade>;
+/** «50 USDT (TRC20) → 0.0983 XMR». */
+export const tradeTxt = (t: Pick<PublicTrade, "ticker_from" | "network_from" | "ticker_to" | "network_to" | "amount_from" | "amount_to">): string =>
+  `${t.amount_from} ${coinTxt(t.ticker_from, t.network_from)} → ${t.amount_to || "?"} ${coinTxt(t.ticker_to, t.network_to)}`;
+
+/** Texto para el administrador cuando cambia el estado de un intercambio, o null si no se avisa. */
+export function statusNotice(t: PublicTrade, markupPct: number): string | null {
+  const head = (icon: string, label: string) => `${icon} ${label} · ${t.trade_id}\n${tradeTxt(t)} · ${t.provider}`;
+  switch (t.status) {
+    case "confirming":
+      return head("📥", "Depósito recibido");
+    case "finished": {
+      // Margen propio aproximado, solo cuando un lado es stablecoin (≈ dólares).
+      const usd = STABLE.has(t.ticker_from) ? Number(t.amount_from) : STABLE.has(t.ticker_to) ? Number(t.amount_to) : NaN;
+      const fee = markupPct > 0 && Number.isFinite(usd) ? ` · tu margen ≈ ${((usd * markupPct) / 100).toFixed(2)} USD (${markupPct} %)` : "";
+      return head("✅", "Completada") + fee;
+    }
+    case "expired":
+      return head("⏳", "No mandó") + "\nVenció sin depósito.";
+    case "failed":
+      return head("⚠️", "Falló");
+    case "refunded":
+      return head("⚠️", "Reembolsado");
+    case "halted":
+      return head("⚠️", "Detenido por el exchange");
+    case "paid partially":
+      return head("⚠️", "Pago parcial");
+    default:
+      return null;
+  }
+}
+
+/** «US · es-MX · Android Chrome · AS de la red · desde exchange». Solo para el administrador. */
+export function whoTxt(req: Request): string {
+  const cf = (req as Request & { cf?: { country?: string; asOrganization?: string } }).cf;
+  const lang = (req.headers.get("accept-language") ?? "").split(",")[0]?.trim() || "?";
+  const ua = req.headers.get("user-agent") ?? "";
+  const os = /android/i.test(ua) ? "Android" : /iphone|ipad/i.test(ua) ? "iPhone" : /windows/i.test(ua) ? "Windows" : /mac os/i.test(ua) ? "Mac" : /linux/i.test(ua) ? "Linux" : "";
+  const br = /edg\//i.test(ua) ? "Edge" : /opr\//i.test(ua) ? "Opera" : /firefox/i.test(ua) ? "Firefox" : /chrome/i.test(ua) ? "Chrome" : /safari/i.test(ua) ? "Safari" : "";
+  const bot = /bot|crawl|spider|curl|python|node-fetch|axios|headless|go-http/i.test(ua) ? "🤖 " : "";
+  const ref = req.headers.get("origin") || req.headers.get("referer") || "";
+  let host = "";
+  try {
+    host = ref ? new URL(ref).hostname : "";
+  } catch {
+    host = "";
+  }
+  const from = host === "fiat.monerop2p.app" ? "Fiat" : /(^|\.)monerop2p\.app$/.test(host) ? "exchange" : host || "API directa";
+  const net = cf?.asOrganization ? ` · ${cf.asOrganization.slice(0, 40)}` : "";
+  return `${cf?.country ?? "??"} · ${lang} · ${bot}${[os, br].filter(Boolean).join(" ") || ua.slice(0, 40) || "sin navegador"}${net} · desde ${from}`;
+}
+
+/** Manda un aviso al chat del administrador por el worker de Fiat. Nunca rompe el flujo. */
+async function tellAdmin(env: Env, text: string): Promise<void> {
+  if (!env.TELEGRAM_ADMIN_URL || !env.ADMIN_NOTIFY_KEY) return;
+  try {
+    const r = await fetch(env.TELEGRAM_ADMIN_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-admin-key": env.ADMIN_NOTIFY_KEY },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) console.warn("aviso admin", r.status, await r.text().catch(() => ""));
+  } catch (e) {
+    console.warn("aviso admin", String(e));
+  }
 }
 
 /** Avisa el cambio de estado al chat de Telegram que abrió el exchange. Solo viajan el código, el ID y el estado. */
@@ -526,6 +626,37 @@ export function isTrocadorWebhook(req: Request, url: URL): boolean {
   return url.pathname === "/v1/trocador/webhook" && req.method === "POST";
 }
 export { webhook as trocadorWebhook };
+
+/**
+ * Cron: intercambios que siguen abiertos 45 min después de crearse (el cliente cerró la pestaña y no llegó
+ * el webhook). Se consulta una vez cada 30 min como mucho, hasta 10 por pasada y solo los de las últimas 48 h,
+ * para que el aviso «No mandó» o «Completada» llegue de todos modos.
+ */
+export async function sweepTrocador(env: Env): Promise<number> {
+  if (!env.TROCADOR_API_KEY) return 0;
+  const t = Date.now();
+  const rows = await env.DB.prepare(
+    `SELECT trade_id, updated_at, data, notify FROM trocador_trades
+      WHERE status NOT IN ('finished','failed','refunded','expired','halted','paid partially')
+        AND created_at < ?1 AND created_at > ?2 AND updated_at < ?3
+      ORDER BY created_at LIMIT 10`,
+  )
+    .bind(t - 45 * 60_000, t - 48 * 3600_000, t - 30 * 60_000)
+    .all<{ trade_id: string; updated_at: number; data: string; notify: string | null }>();
+  let n = 0;
+  for (const row of rows.results) {
+    const claimed = await env.DB.prepare("UPDATE trocador_trades SET updated_at = ?2 WHERE trade_id = ?1 AND updated_at = ?3").bind(row.trade_id, t, row.updated_at).run();
+    if (!claimed.meta.changes) continue;
+    try {
+      const body = await trocador(env, "trade", { id: row.trade_id });
+      await saveStatus(env, (Array.isArray(body) ? body[0] : body) as Record<string, unknown>, JSON.parse(row.data), row.notify);
+      n++;
+    } catch (e) {
+      console.warn("trocador sweep", row.trade_id, String(e));
+    }
+  }
+  return n;
+}
 
 /** Borrado automático si se configura TROCADOR_RETENTION_DAYS (vacío = se conservan, como pide Trocador). */
 export async function purgeTrocador(env: Env): Promise<number> {

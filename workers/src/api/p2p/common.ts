@@ -23,6 +23,8 @@ export interface P2PEnv extends Env {
   P2P_TELEGRAM_TOKEN?: string;
   /** Secreto que Telegram manda en cada webhook (secreto de Cloudflare). */
   P2P_TELEGRAM_WEBHOOK_SECRET?: string;
+  /** Llave que comparte con la API del exchange para mandar avisos al administrador (secreto de Cloudflare). */
+  P2P_ADMIN_NOTIFY_KEY?: string;
 }
 
 export const now = () => Math.floor(Date.now() / 1000);

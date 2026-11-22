@@ -35,6 +35,9 @@ TROCADOR_MIN_KYC = "B"
 TROCADOR_MARKUP = "1"
 # Avisos de intercambios abiertos desde el bot de Telegram (los manda el worker de P2P Fiat).
 TELEGRAM_NOTIFY_URL = "https://fiat.monerop2p.app/v1/p2p/telegram/swap"
+# Avisos al administrador (cotizaciones e intercambios). La llave va como secreto: ADMIN_NOTIFY_KEY
+# en este worker y P2P_ADMIN_NOTIFY_KEY en el de Fiat (el mismo valor).
+TELEGRAM_ADMIN_URL = "https://fiat.monerop2p.app/v1/p2p/telegram/admin"
 # Días que se guardan IP/idioma/navegador de los intercambios por Trocador. Vacío = indefinido (lo que pide Trocador).
 TROCADOR_RETENTION_DAYS = ""
 # P2P Fiat (XMR ↔ dinero fiat). Apagado: "" (las rutas /v1/p2p responden 404). Solo se enciende en pruebas.

@@ -1,7 +1,7 @@
 import { env as baseEnv } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import worker from "../src/api/index";
-import { parseQuotes, statusGap, unixTime } from "../src/api/trocador";
+import { parseQuotes, quoteTxt, statusGap, statusNotice, tradeTxt, unixTime, whoTxt } from "../src/api/trocador";
 
 const XMR = "4" + "A".repeat(94);
 const env = { ...(baseEnv as object), TROCADOR_API_KEY: "k-test", TROCADOR_WEBHOOK_KEY: "wh-test", TROCADOR_LIMITER: undefined } as never;
@@ -194,5 +194,57 @@ describe("Trocador", () => {
       { token, trade_id: "trTg", status: "confirming" },
       { token, trade_id: "trTg", status: "finished" },
     ]);
+  });
+
+  it("avisos al administrador: textos de cotización, estados y cliente", () => {
+    const t = { trade_id: "abc", ticker_from: "usdt", network_from: "TRC20", ticker_to: "xmr", network_to: "Mainnet", amount_from: "50", amount_to: "0.0983", provider: "StealthEx", status: "finished" } as never;
+    expect(tradeTxt(t)).toBe("50 USDT (TRC20) → 0.0983 XMR");
+    expect(statusNotice(t, 1)).toBe("✅ Completada · abc\n50 USDT (TRC20) → 0.0983 XMR · StealthEx · tu margen ≈ 0.50 USD (1 %)");
+    expect(statusNotice({ ...(t as object), status: "expired" } as never, 1)).toContain("⏳ No mandó");
+    expect(statusNotice({ ...(t as object), status: "confirming" } as never, 1)).toContain("📥");
+    expect(statusNotice({ ...(t as object), status: "waiting" } as never, 1)).toBeNull();
+    // Sin stablecoin no se estima el margen.
+    expect(statusNotice({ ...(t as object), ticker_from: "btc", network_from: "Mainnet" } as never, 1)).not.toContain("margen");
+    expect(quoteTxt({ usdt: "50", ticker: "usdc", network: "SOL", side: "buy", quotes: [{ provider: "Best", amount_to: "0.1" }] } as never)).toBe("💬 Cotización · 50 USDC (SOL) → XMR · mejor 0.1 XMR (Best)");
+    expect(quoteTxt({ usdt: "0.2", ticker: "usdc", network: "Arbitrum", side: "sell", quotes: [] } as never)).toBe("💬 Cotización · 0.2 XMR → USDC (Arbitrum) · sin ofertas");
+    const req = new Request("https://api.test/x", { headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/130", "accept-language": "en-US,en;q=0.9", origin: "https://fiat.monerop2p.app" } });
+    expect(whoTxt(req)).toBe("?? · en-US · Linux Chrome · desde Fiat");
+    expect(whoTxt(new Request("https://api.test/x", { headers: { "user-agent": "python-requests/2.31" } }))).toContain("🤖");
+  });
+
+  it("avisos al administrador: cotización (una cada 15 min por persona), operación abierta y cambios de estado", async () => {
+    const ADMIN = "https://fiat.test/v1/p2p/telegram/admin";
+    const aenv = { ...(env as object), TELEGRAM_ADMIN_URL: ADMIN, ADMIN_NOTIFY_KEY: "key-test", TROCADOR_MARKUP: "1" } as never;
+    const texts: string[] = [];
+    const { spy } = mockTrocador();
+    const base = spy.getMockImplementation()!;
+    spy.mockImplementation(async (input, init) => {
+      const u = String(input instanceof Request ? input.url : input);
+      if (u === ADMIN) {
+        expect(new Headers(init?.headers).get("x-admin-key")).toBe("key-test");
+        texts.push(JSON.parse(String(init?.body)).text);
+        return Response.json({ ok: true });
+      }
+      return base(input, init);
+    });
+    const h = { "cf-connecting-ip": "10.9.9.9", origin: "https://monerop2p.app" };
+    await call("/v1/trocador/rates?usdt=51", { headers: h }, aenv);
+    await call("/v1/trocador/rates?usdt=52", { headers: h }, aenv); // misma persona: no se repite
+    expect(texts.filter((x) => x.startsWith("💬"))).toHaveLength(1);
+    expect(texts[0]).toContain("mejor 0.12 XMR (Best)");
+    expect(texts[0]).toContain("desde exchange");
+
+    const r = await call("/v1/trocador/trades", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ rate_id: "rate123", provider: "Best", fixed: true, usdt: "50", address: XMR }) }, aenv);
+    expect(r.status).toBe(200);
+    expect(texts.at(-1)).toMatch(/^🟡 Operación abierta · tr1\n50 .*→ 0\.12 .*· Best/);
+    expect(texts.at(-1)).toContain("sin cuenta");
+
+    const hook = (status: string) => call("/v1/trocador/webhook", { method: "POST", headers: { "webhook-key": "wh-test", "content-type": "application/json" }, body: JSON.stringify({ trade_id: "tr1", status }) }, aenv);
+    await hook("confirming");
+    await hook("confirming");
+    await hook("finished");
+    const rest = texts.slice(2);
+    expect(rest.map((x) => x.split(" ")[0])).toEqual(["📥", "✅"]);
+    expect(rest[1]).toContain("tu margen ≈ 0.50 USD (1 %)");
   });
 });

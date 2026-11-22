@@ -794,6 +794,19 @@ describe("P2P Fiat", () => {
     expect((await DB.prepare("SELECT count(*) AS n FROM p2p_tg_alerts WHERE chat_id = ?").bind(String(cOff)).first<{ n: number }>())!.n).toBe(0);
   });
 
+  it("telegram: avisos del administrador desde la API solo con la llave compartida", async () => {
+    const calls = mockTelegram();
+    const kenv = { ...(tenv as object), P2P_ADMIN_NOTIFY_KEY: "k".repeat(64) } as never;
+    const post = (key: string | null, body: unknown, e = kenv) =>
+      call("/v1/p2p/telegram/admin", { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", ...(key ? { "x-admin-key": key } : {}) } }, e);
+    expect((await post(null, { text: "hola" })).status).toBe(401);
+    expect((await post("x".repeat(64), { text: "hola" })).status).toBe(401);
+    expect((await post("k".repeat(64), { text: "hola" }, tenv)).status).toBe(401); // sin secreto configurado
+    expect((await post("k".repeat(64), { text: "  " })).status).toBe(400);
+    expect(calls.filter((c) => c.method === "sendMessage")).toHaveLength(0);
+    expect((await post("k".repeat(64), { text: "💬 Cotización de prueba" })).status).toBe(200);
+  });
+
   it("telegram: /swap abre el exchange con un código y los avisos del intercambio llegan solo con ese código", async () => {
     const calls = mockTelegram();
     const chat = 8_000_000 + Math.floor(Math.random() * 1e6);

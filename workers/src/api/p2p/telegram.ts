@@ -92,7 +92,7 @@ export const miniUrl = (env: P2PEnv, lang: Lang, route = "") => `${site(env)}/${
 const openBtn = (env: P2PEnv, lang: Lang, id: string, text = OPEN[lang]) => ({ text, web_app: { url: miniUrl(env, lang, `orden/${id}`) } });
 export const enabled = (env: P2PEnv) => !!env.P2P_TELEGRAM_TOKEN && !!env.P2P_TELEGRAM_WEBHOOK_SECRET;
 
-type TgResult = { ok: boolean; status: number; result?: Record<string, unknown> };
+type TgResult = { ok: boolean; status: number; result?: Record<string, unknown>; description?: string };
 
 /** Llamada a la API de bots. Nunca lanza: devuelve ok=false. */
 export async function tg(env: P2PEnv, method: string, body: Record<string, unknown>): Promise<TgResult> {
@@ -102,8 +102,11 @@ export async function tg(env: P2PEnv, method: string, body: Record<string, unkno
       headers: { "content-type": "application/json" },
       body: JSON.stringify(body),
     });
-    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; result?: Record<string, unknown> };
-    return { ok: r.ok && !!j.ok, status: r.status, result: j.result };
+    const j = (await r.json().catch(() => ({}))) as { ok?: boolean; result?: Record<string, unknown>; description?: string };
+    const ok = r.ok && !!j.ok;
+    // Antes los rechazos se perdían en silencio: así se ven con `wrangler tail`.
+    if (!ok) console.log("telegram rechazó", method, r.status, j.description ?? "");
+    return { ok, status: r.status, result: j.result, description: j.description };
   } catch (e) {
     console.log("telegram falló:", method, String(e));
     return { ok: false, status: 0 };
@@ -155,6 +158,20 @@ export async function telegramAdmin(env: P2PEnv, text: string, orderId?: string)
   } catch (e) {
     console.log("aviso admin falló:", String(e));
   }
+}
+
+/**
+ * POST /v1/p2p/telegram/admin {text} — avisos al administrador desde la API del exchange (cotizaciones e
+ * intercambios por Trocador). Lo autoriza la cabecera x-admin-key, un secreto que solo comparten los workers.
+ */
+export async function adminNotice(req: Request, env: P2PEnv): Promise<Response> {
+  const key = req.headers.get("x-admin-key") ?? "";
+  if (!env.P2P_ADMIN_NOTIFY_KEY || !sameSecret(key, env.P2P_ADMIN_NOTIFY_KEY)) throw new HttpError(401, "no autorizado");
+  const { data } = await readJson<Record<string, unknown>>(req);
+  const text = typeof data.text === "string" ? data.text.trim().slice(0, 1500) : "";
+  if (!text) throw new HttpError(400, "text vacío");
+  await telegramAdmin(env, text);
+  return json({ ok: true });
 }
 
 // ---------------------------------------------------------------- ligar y desligar
