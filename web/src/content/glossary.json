@@ -1324,5 +1324,107 @@
         "def": "برنامه‌ای که کلیدهای شما را نگه می‌دارد و امکان فرستادن و دریافت رمزارز را می‌دهد."
       }
     ]
+  },
+  {
+    "id": "tr",
+    "lang": "tr",
+    "items": [
+      {
+        "term": "Atomic swap",
+        "def": "Farklı zincirlerdeki iki kripto para arasında, ya iki transferin de tamamlandığı ya da hiçbirinin tamamlanmadığı aracısız bir takas."
+      },
+      {
+        "term": "Kurtarma dosyası",
+        "def": "Bir MoneroP2P takas anahtarının sizdeki yarısını tutan, şifreyle şifrelenmiş bir dosya. Devam etmenizi, XMR'yi almanızı veya iade almanızı sağlar."
+      },
+      {
+        "term": "Arbitrum",
+        "def": "Genellikle daha düşük ücretli bir Ethereum katman 2 ağı. Arbitrum Sepolia onun test ağıdır."
+      },
+      {
+        "term": "Katman 2 (L2)",
+        "def": "Güvenliğinin bir kısmını devralırken daha ucuz ve hızlı işlemler yapmak için başka bir ağın (Ethereum gibi) üzerine kurulan ağ."
+      },
+      {
+        "term": "Onay",
+        "def": "İşleminizi içeren bloktan sonra eklenen her blok. Daha fazla onay, geri alınmayacağına dair daha fazla kesinlik demektir."
+      },
+      {
+        "term": "Akıllı sözleşme",
+        "def": "Bir blok zincirinde yaşayan ve dağıtıldıktan sonra kimsenin değiştiremeyeceği herkese açık kurallarla çalışan bir program."
+      },
+      {
+        "term": "Saklama",
+        "def": "Başkasının fonları üzerindeki kontrol. MoneroP2P'de kimsenin saklaması yoktur: saklayıcının yerini bir sözleşme ve bölünmüş anahtarlar alır."
+      },
+      {
+        "term": "DLEQ",
+        "def": "Ayrık logaritma eşitliği kanıtı. Bir Monero anahtarının (ed25519) ve bir Ethereum anahtarının (secp256k1) arkasında, açığa çıkarmadan, aynı gizli anahtarın olduğunu gösterir."
+      },
+      {
+        "term": "Emanet (escrow)",
+        "def": "Teminat olarak tutulan bir yatırma. MoneroP2P'de USDT'yi tutan, takas başına ayrı bir sözleşmedir."
+      },
+      {
+        "term": "Gas",
+        "def": "İşlemleri ve sözleşmeleri çalıştırmak için ağın coininde (örneğin ETH) ödenen ücret."
+      },
+      {
+        "term": "Görüntüleme anahtarı",
+        "def": "Bir adresin aldığı ödemeleri, harcayamadan gösteren bir Monero anahtarı."
+      },
+      {
+        "term": "Maker",
+        "def": "USDT karşılığında XMR sunan ve takasları otomatik olarak yanıtlayan bir program çalıştıran kişi."
+      },
+      {
+        "term": "Monero (XMR)",
+        "def": "Her işlemin göndericisini, alıcısını ve tutarını varsayılan olarak gizleyen bir kripto para."
+      },
+      {
+        "term": "Permit (EIP-2612)",
+        "def": "Bir sözleşmenin, ayrı bir onay işlemi olmadan tokenlerinizi hareket ettirmesine izin veren imzalı bir yetkilendirme."
+      },
+      {
+        "term": "İade (refund)",
+        "def": "Alıcının USDT'sini sözleşmeden geri aldığı işlem; onaylamadan t0'dan önce veya t1'den itibaren."
+      },
+      {
+        "term": "Seed",
+        "def": "Bir cüzdanı geri yükleyen kelime listesi. Ona sahip olan fonları kontrol eder."
+      },
+      {
+        "term": "setReady",
+        "def": "Alıcının, XMR'nin doğru şekilde kilitlendiğine dair sözleşmedeki onayı; o andan itibaren maker talep edebilir."
+      },
+      {
+        "term": "Stagenet",
+        "def": "Ana ağı taklit eden Monero test ağı. XMR'sinin değeri yoktur."
+      },
+      {
+        "term": "t0 ve t1",
+        "def": "MoneroP2P sözleşmesinin iki süresi: t0'dan önce alıcı onaylar veya iade alır; t1'den itibaren maker talep etmediyse iade alabilir."
+      },
+      {
+        "term": "Taker (alıcı)",
+        "def": "Bir teklifi alan kişi: MoneroP2P'de USDT'si olan ve XMR isteyen kullanıcı."
+      },
+      {
+        "term": "Testnet",
+        "def": "Tokenlerin gerçek değeri olmayan bir test ağı."
+      },
+      {
+        "term": "TRC-20 / ERC-20",
+        "def": "Tron ve Ethereum'daki token standartları. USDT her iki ağda da bulunur ve bu ağlar birbiriyle uyumlu değildir."
+      },
+      {
+        "term": "USDT",
+        "def": "Bir ABD doları değerinde olmayı hedefleyen Tether stablecoin'i. Birkaç ağda bulunur ve ihraççısı adresleri dondurabilir."
+      },
+      {
+        "term": "Cüzdan",
+        "def": "Anahtarlarınızı saklayan ve kripto para gönderip almanızı sağlayan program."
+      }
+    ]
   }
 ]

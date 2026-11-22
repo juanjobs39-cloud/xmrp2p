@@ -960,5 +960,79 @@
         "a": "به کشورتان بستگی دارد. رعایت قوانین آن، از جمله قوانین مالیاتی، بر عهده خودتان است. ما مشاوره حقوقی نمی‌دهیم."
       }
     ]
+  },
+  {
+    "id": "tr",
+    "lang": "tr",
+    "items": [
+      {
+        "q": "MoneroP2P nedir?",
+        "a": "Tarayıcınızda çalışan atomic swap'larla USDT'yi Monero'ya (XMR) çevirmek için açık kaynaklı bir P2P platformudur. Fonlarınızı kimse tutmaz: bir sözleşme USDT'yi tutar ve ancak siz XMR'yi alabildiğinizde makera bırakır."
+      },
+      {
+        "q": "Hesap veya kimlik doğrulaması gerekir mi?",
+        "a": "Hayır. Hesap yoktur. USDT'li bir tarayıcı cüzdanına, bir Monero adresine ve kurtarma dosyanız için bir şifreye ihtiyacınız vardır."
+      },
+      {
+        "q": "Gerçek parayla kullanabilir miyim?",
+        "a": "Evet. Arbitrum One (USDT) ve Monero üzerinde, sözleşmenin kendisinin uyguladığı takas başına en fazla 100 USDT ile gerçek parayla çalışır. Sözleşme Halmos, Aderyn ve Slither ile doğrulanmıştır ve kaynağı Sourcify'da yayınlanmıştır. Testnet deneme modu da vardır."
+      },
+      {
+        "q": "MoneroP2P ne kadar ücret alır?",
+        "a": "Sözleşme, takas tamamlandığında USDT'nin bir yüzdesini alır. Yüzde, sözleşme dağıtılırken belirlenir ve kodda kimsenin değiştiremeyeceği %1'lik bir üst sınırla sınırlıdır. İadelerden ücret alınmaz. Ayrıca USDT ağında gas ve Monero ağ ücreti ödersiniz."
+      },
+      {
+        "q": "Fiyatı kim belirler?",
+        "a": "Her maker XMR başına USDT fiyatını yayınlar. Maker daemon'u fiyatı birkaç herkese açık kaynaktan ve marjından hesaplar. Uygulama, siz yatırmadan önce tam XMR tutarını gösterir."
+      },
+      {
+        "q": "Bir takas ne kadar sürer?",
+        "a": "Genellikle 30 ila 60 dakika; çoğunlukla uygulamanın sizden onay istemeden önce beklediği Monero ağ onayları yüzünden."
+      },
+      {
+        "q": "Maker XMR'yi göndermezse ne olur?",
+        "a": "Onaylamazsınız ve t0 süresinden önce USDT'nizi iade alırsınız. Bu süre yaklaşırken XMR doğrulanmadıysa uygulama bunu otomatik olarak ister."
+      },
+      {
+        "q": "Sekmeyi kapatırsam ne olur?",
+        "a": "Uygulamayı yeniden açın, Devam et'e tıklayın ve kurtarma dosyanızı şifrenizle kullanın. Bunu kısa sürede yapın: XMR gelmediyse t0'dan önce iade almalısınız."
+      },
+      {
+        "q": "Kurtarma dosyası nedir?",
+        "a": "Takas anahtarının sizdeki yarısını tutan, şifreyle şifrelenmiş bir dosyadır. Onunla herhangi bir tarayıcıdan takası bitirebilir, XMR'yi alabilir veya USDT'yi iade alabilirsiniz. O ve orijinal tarayıcı olmadan devam eden bir takasın fonları kurtarılamaz."
+      },
+      {
+        "q": "t0 ve t1 nedir?",
+        "a": "Sözleşmenin iki süresidir. t0'dan önce onaylayabilir veya iade alabilirsiniz. Onayladıktan sonra veya t0 ile t1 arasında maker talep edebilir. t1'den itibaren maker talep etmediyse iade alabilirsiniz."
+      },
+      {
+        "q": "Fonlarım dondurulabilir mi?",
+        "a": "USDT ihraççısı Tether adresleri dondurabilir. Her takas ayrı bir sözleşme kullanır, böylece bir dondurma diğerlerini etkilemez, ancak risk vardır. XMR bir ihraççı tarafından dondurulamaz."
+      },
+      {
+        "q": "Hangi USDT ağları destekleniyor?",
+        "a": "Arbitrum One'da USDT (USD₮0). Deneme modu Arbitrum Sepolia kullanır. Tron değerlendiriliyor; sözleşmesi zaten derleniyor ama hâlâ test edilmesi gerekiyor."
+      },
+      {
+        "q": "USDT'nin yanında ETH'ye de ihtiyacım var mı?",
+        "a": "Evet, yatırma, onay ve olası bir iadenin gas'ını ödemek için ağın coininden biraz (Arbitrum'da ETH)."
+      },
+      {
+        "q": "Anahtarlarım sunucularınızdan geçer mi?",
+        "a": "Hayır. Anahtarlar tarayıcınızda oluşturulur. Sunucu yalnızca herkese açık protokol mesajlarını iletir ve tam bir özel anahtar içeren her mesajı reddeder."
+      },
+      {
+        "q": "Kod açık kaynaklı mı?",
+        "a": "Evet, AGPL-3.0 lisansıyla github.com/juanjobs39-cloud/xmrp2p adresinde. Uygulamanın kodla eşleştiğini doğrulayabilmeniz için sitenin her dosyasının SHA-256 özetlerini yayınlarız."
+      },
+      {
+        "q": "Maker olabilir miyim?",
+        "a": "Evet. XMR'ye, maker daemon'unu çalıştıran sürekli açık bir makineye, monero-wallet-rpc'ye ve USDT ağında gas'lı bir hesaba ihtiyacınız vardır. Talimatlar Maker olun sayfasındadır."
+      },
+      {
+        "q": "Bu benim ülkemde yasal mı?",
+        "a": "Ülkenize bağlıdır. Vergi kuralları dahil yasalarına uymaktan siz sorumlusunuz. Hukuki tavsiye vermeyiz."
+      }
+    ]
   }
 ]

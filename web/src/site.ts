@@ -9,10 +9,10 @@ export const SITE = {
 };
 
 /** Página de P2P Fiat en el idioma pedido (ese sitio existe en español, inglés, portugués, ruso, alemán, francés e italiano). */
-export const fiatHref = (lang: string) => `${SITE.fiatUrl}/${["es", "pt", "ru", "de", "fr", "it"].includes(lang) ? lang : "en"}/`;
+export const fiatHref = (lang: string) => `${SITE.fiatUrl}/${["es", "pt", "ru", "de", "fr", "it", "tr", "uk"].includes(lang) ? lang : "en"}/`;
 
-export type Lang = "es" | "en" | "pt" | "ru" | "de" | "fr" | "it" | "uk" | "zh" | "ja" | "ko" | "hi" | "fa";
-export const LANGS: Lang[] = ["en", "es", "pt", "ru", "de", "fr", "it", "uk", "zh", "ja", "ko", "hi", "fa"];
+export type Lang = "es" | "en" | "pt" | "ru" | "de" | "fr" | "it" | "tr" | "uk" | "zh" | "ja" | "ko" | "hi" | "fa";
+export const LANGS: Lang[] = ["en", "es", "pt", "ru", "de", "fr", "it", "tr", "uk", "zh", "ja", "ko", "hi", "fa"];
 
 /** Nombre de cada idioma en su propio idioma (selector), locale de Open Graph y de fechas. */
 export const LANG_INFO: Record<Lang, { name: string; og: string; locale: string; rtl?: boolean }> = {
@@ -23,6 +23,7 @@ export const LANG_INFO: Record<Lang, { name: string; og: string; locale: string;
   de: { name: "Deutsch", og: "de_DE", locale: "de-DE" },
   fr: { name: "Français", og: "fr_FR", locale: "fr-FR" },
   it: { name: "Italiano", og: "it_IT", locale: "it-IT" },
+  tr: { name: "Türkçe", og: "tr_TR", locale: "tr-TR" },
   uk: { name: "Українська", og: "uk_UA", locale: "uk-UA" },
   zh: { name: "中文", og: "zh_CN", locale: "zh-CN" },
   ja: { name: "日本語", og: "ja_JP", locale: "ja-JP" },

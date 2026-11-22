@@ -1,0 +1,25 @@
+---
+key: contact
+lang: tr
+title: İletişim
+description: "MoneroP2P ekibine nasıl ulaşılır ve güvenlik açıkları gizlice nasıl bildirilir."
+updated: 2026-10-24
+---
+
+**Kısa cevap:** bize [EMAIL_CONTACTO] adresinden yazın. Güvenlik sorunları için e-posta veya herkese açık issue değil, GitHub'ın gizli bildirimini kullanın.
+
+## Kanallar
+
+| Konu | Kullanın |
+|---|---|
+| Genel sorular | [EMAIL_CONTACTO] |
+| Hatalar (güvenlik dışı) | [GitHub issues](https://github.com/juanjobs39-cloud/xmrp2p/issues) |
+| Güvenlik açıkları | Gizli bildirim: deponun *Security* sekmesi |
+
+## Asla istemeyeceğimiz şeyler
+
+- Kurtarma dosyanız veya şifresi.
+- Seed ifadeniz veya özel anahtarlarınız.
+- Bir takası "açmak" için para.
+
+Biri bizim adımıza bunlardan birini isterse dolandırıcılıktır.
