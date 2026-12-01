@@ -37,8 +37,10 @@ P2P_ADMIN_ADDRESS = "0x6d3428fefdc23d566e32f088de3c3195c19b1405"
 P2P_FEE_ADDRESS = "53arCcnbRwtX3BAyh6s6xMHUvnUt3iEkXbLqnR68FSffHj3L7wukBPSTu9Ga3RiPtBKNwLQz6s3bgECs8EG9Raip82H1Q2p"
 MONERO_NODE = "https://xmrp2p-node-proxy.xmrp2p.workers.dev"
 
+# Cron apagado (dic 2026): despertaba al árbitro cada minuto y el contenedor nunca se dormía (~$8/mes).
+# Para probar órdenes en beta, vuelve a poner crons = ["* * * * *"] y despliega.
 [triggers]
-crons = ["* * * * *"]
+crons = []
 
 [[d1_databases]]
 binding = "DB"
