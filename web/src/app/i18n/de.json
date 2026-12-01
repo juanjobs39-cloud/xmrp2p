@@ -67,7 +67,7 @@
   "quick_over": "Für {usdt} USDT sind hier Sofort-Börsen über Trocador:",
   "quick_bad": "Gib einen gültigen Betrag ein.",
   "troc_title": "{n} Sofort-Börsen über Trocador für {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "fester Kurs",
   "troc_float": "variabler Kurs",
   "troc_expired": "Die Kurse sind abgelaufen. Drücke „Tauschen“, um sie zu aktualisieren.",

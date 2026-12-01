@@ -67,7 +67,7 @@
   "quick_over": "Для {usdt} USDT ось миттєві обмінники через Trocador:",
   "quick_bad": "Введіть коректну суму.",
   "troc_title": "Миттєвих обмінників через Trocador для {usdt} {coin}: {n}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "фіксований курс",
   "troc_float": "плаваючий курс",
   "troc_expired": "Котирування застаріли. Натисніть «Обміняти», щоб оновити їх.",

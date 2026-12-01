@@ -3,7 +3,7 @@ key: trust
 lang: it
 title: "MoneroP2P è affidabile e sicuro? Come verificarlo da solo"
 description: "Cosa puoi verificare da solo prima di fidarti di MoneroP2P: contratto, codice, commissioni e limiti. E cosa manca ancora, come un audit esterno."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "MoneroP2P è affidabile?"
     a: "MoneroP2P è una piattaforma open source e senza custodia che funziona con denaro reale dal 26 ottobre 2026. Il suo contratto di swap non ha funzioni di amministrazione e il codice è verificato su Sourcify, quindi le affermazioni principali si possono controllare su fonti pubbliche. È un progetto giovane senza audit esterno, per questo ogni atomic swap è limitato a 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Gli exchange istantanei hanno custodia.** Gli swap da BTC, ETH e altre monete passano da exchange terzi tramite Trocador: l'exchange scelto custodisce i fondi per qualche minuto e la quotazione include un margine dell'1% per MoneroP2P.
 - **P2P Fiat protegge gli XMR, non il pagamento bancario.** Il pagamento in valuta avviene fuori dalla piattaforma. I metodi reversibili come PayPal o le carte sono più rischiosi, e le controversie le decide l'arbitro, gestito da noi.
 - **Sei responsabile delle tue chiavi.** Se perdi il file di recupero o la password dell'account, non possiamo ripristinarli.
-- **Nessuna garanzia aziendale.** Non c'è assicurazione sui depositi né assistenza telefonica. Leggi l'[avviso sui rischi](/it/risk-notice/).
+- **Garanzia solo sull’exchange istantaneo.** Gli scambi istantanei e l’annuncio ufficiale hanno la [Garanzia MoneroP2P](/it/terms/#guarantee): se non ricevi ciò che hai comprato e l’exchange non ti rimborsa, ti restituiamo ciò che hai inviato. Gli atomic swap e gli ordini P2P tra utenti sono protetti dal contratto o dall’escrow, non da un’assicurazione. Non c’è assicurazione sui depositi; il supporto è su [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Leggi l’[avviso sui rischi](/it/risk-notice/).
 
 ## Chi c'è dietro e come contattarci
 

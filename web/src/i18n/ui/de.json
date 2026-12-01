@@ -266,5 +266,16 @@
   "Practice (testnet)": "Übung (Testnet)",
   "MoneroP2P guarantee:": "MoneroP2P-Garantie:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "Alle Transaktionen sind durch die Plattform abgesichert. Wenn du nicht erhältst, was du gekauft hast, und keine Erstattung bekommst, zahlt dir MoneroP2P dein Geld zurück.",
-  "Contact us with the swap ID": "Schreib uns mit der Tausch-ID"
+  "Contact us with the swap ID": "Schreib uns mit der Tausch-ID",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "Wenn du nicht erhältst, was du gekauft hast, und die Börse nicht erstattet, zahlt dir MoneroP2P zurück, was du gesendet hast.",
+  "Conditions": "Bedingungen",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "So geht es weiter: Wir geben dir eine Einzahlungsadresse, du sendest den Betrag und die Börse schickt die Coins an deine Adresse, meist in 10 bis 30 Minuten. MoneroP2P verwahrt nie deine Gelder.",
+  "QR code of the deposit address": "QR-Code der Einzahlungsadresse",
+  "You will get approx.": "Du erhältst ca.",
+  "Exchange ID:": "ID bei der Börse:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "Link zum Verfolgen deines Tauschs. Bewahre ihn auf: Damit holst du den Tausch zurück und kannst bei Bedarf die Garantie beanspruchen.",
+  "Copy link": "Link kopieren",
+  "Something off? Message us with the ID through": "Stimmt etwas nicht? Schreib uns mit der ID über den",
+  "MoneroP2P support on Telegram": "MoneroP2P-Support auf Telegram",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "Der Status aktualisiert sich selbst, und wenn du die Seite neu lädst, erscheint der Tausch wieder."
 }

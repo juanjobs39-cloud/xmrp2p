@@ -199,8 +199,27 @@ async function rates(req: Request, env: Env, url: URL): Promise<Response> {
   if (!out.rate_id) throw new HttpError(502, "Trocador no devolvió cotizaciones");
   const res = json(out, 200, { "cache-control": `public, max-age=${RATE_CACHE_S}` });
   await cache.put(key, res.clone());
+  await logQuote(req, env, cache, who, out);
   await quoteNotice(req, env, cache, who, out);
   return res;
+}
+
+/** Guarda la cotización para medir el embudo: como mucho una por persona cada 15 min. Nunca rompe el flujo. */
+async function logQuote(req: Request, env: Env, cache: Cache, who: string, r: TrocadorRates): Promise<void> {
+  try {
+    const mark = new Request(`https://cache.monerop2p.internal/trocador/quote-log?u=${who}`);
+    if (await cache.match(mark)) return;
+    await cache.put(mark, new Response("1", { headers: { "cache-control": `public, max-age=${QUOTE_NOTICE_S}` } }));
+    const cf = (req as Request & { cf?: { country?: string } }).cf;
+    await env.DB.prepare(
+      `INSERT INTO trocador_quotes (created_at, who, country, client, side, ticker, network, amount, best_provider, n_quotes)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(r.created_at, who, cf?.country ?? null, whoTxt(req).slice(0, 200), r.side, r.ticker, r.network, r.usdt, r.quotes[0]?.provider ?? null, r.quotes.length)
+      .run();
+  } catch (e) {
+    console.warn("registro de cotización", String(e));
+  }
 }
 
 /** Aviso de cotización al administrador: como mucho uno por persona cada 15 min (se cotiza al escribir). */
@@ -641,7 +660,7 @@ export async function sweepTrocador(env: Env): Promise<number> {
         AND created_at < ?1 AND created_at > ?2 AND updated_at < ?3
       ORDER BY created_at LIMIT 10`,
   )
-    .bind(t - 45 * 60_000, t - 48 * 3600_000, t - 30 * 60_000)
+    .bind(t - 45 * 60_000, t - 60 * 86_400_000, t - 30 * 60_000)
     .all<{ trade_id: string; updated_at: number; data: string; notify: string | null }>();
   let n = 0;
   for (const row of rows.results) {
@@ -660,6 +679,8 @@ export async function sweepTrocador(env: Env): Promise<number> {
 
 /** Borrado automático si se configura TROCADOR_RETENTION_DAYS (vacío = se conservan, como pide Trocador). */
 export async function purgeTrocador(env: Env): Promise<number> {
+  // Las cotizaciones solo sirven para medir: se borran a los 90 días siempre.
+  await env.DB.prepare("DELETE FROM trocador_quotes WHERE created_at < ?1").bind(Date.now() - 90 * 86_400_000).run().catch(() => undefined);
   const days = Number(env.TROCADOR_RETENTION_DAYS || "0");
   if (!(days > 0)) return 0;
   const r = await env.DB.prepare("DELETE FROM trocador_trades WHERE created_at < ?1").bind(Date.now() - days * 86_400_000).run();

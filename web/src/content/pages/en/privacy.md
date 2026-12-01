@@ -3,7 +3,7 @@ key: privacy
 lang: en
 title: Privacy policy
 description: "What data MoneroP2P processes (almost none), what is public on-chain, what the node proxy sees and how to reduce exposure."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **Short answer:** we have no accounts, use no cookies or analytics and do not store your keys. Some data is public by nature (transactions on the USDT chain) and our servers process minimal technical data to work. The exception is instant exchanges via Trocador, explained below.
@@ -61,4 +61,4 @@ You can also connect the P2P Fiat Telegram bot from "Account". We store only the
 
 ## Contact
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

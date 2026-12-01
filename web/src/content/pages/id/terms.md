@@ -2,39 +2,69 @@
 key: terms
 lang: id
 title: Ketentuan penggunaan
-description: "Syarat menggunakan MoneroP2P: perangkat lunak eksperimental non-kustodian, tanggung jawab pengguna, biaya, dan batasan tanggung jawab."
-updated: 2026-10-24
+description: "Ketentuan MoneroP2P: swap tanpa kustodi, tukar instan dengan jaminan MoneroP2P, P2P Fiat, biaya dan tanggung jawab."
+updated: 2026-12-01
 ---
 
-**Ringkasan:** MoneroP2P adalah perangkat lunak eksperimental non-kustodian. Anda menggunakannya dengan risiko sendiri dan bertanggung jawab atas kunci, file pemulihan, serta kepatuhan pada hukum negara Anda. Teks ini adalah templat dan harus ditinjau pengacara sebelum menangani uang sungguhan.
+**Ringkasan:** MoneroP2P menyediakan tiga layanan: atomic swap tanpa kustodi, tukar instan dengan exchange mitra lewat Trocador, dan pasar P2P Fiat. Tukar instan dilindungi **Jaminan MoneroP2P**: jika Anda tidak menerima yang dibeli dan exchange tidak mengembalikan dana, kami mengembalikan yang Anda kirim. Anda bertanggung jawab atas kunci, alamat Anda, dan kepatuhan pada hukum negara Anda. Jika ada perbedaan, versi bahasa Inggris yang berlaku.
 
 ## Layanan
 
-MoneroP2P menyediakan antarmuka web dan perangkat lunak sumber terbuka untuk melakukan atomic swap antara USDT dan Monero dengan pihak lawan independen (maker). Kami bukan pihak dalam transaksi, tidak memegang dana, dan tidak dapat membatalkan transaksi.
+- **Atomic swap (USDT ↔ XMR).** Antarmuka web dan perangkat lunak sumber terbuka untuk bertukar dengan pihak independen (maker). Kami bukan pihak dalam pertukaran, tidak menyimpan dana, dan tidak dapat membatalkan transaksi.
+- **Tukar instan (kripto ↔ XMR).** Kami meminta penawaran dari exchange mitra lewat Trocador dan membuat pertukaran untuk Anda. Exchange yang Anda pilih menerima setoran dan mengirim koin; selama beberapa menit dana dipegang exchange, bukan MoneroP2P.
+- **P2P Fiat (fiat.monerop2p.app).** Pasar antarorang untuk membeli dan menjual XMR dengan uang lokal. Setiap order memakai escrow multisig Monero 2 dari 3 dengan arbiter yang dioperasikan MoneroP2P. Pembayaran uang terjadi di luar platform. Setiap order dibatasi 1000 USD atau setaranya. Iklan resmi MoneroP2P di pasar itu memakai tukar instan.
 
 ## Status pengujian
 
-Layanan berjalan dengan uang sungguhan di Arbitrum One (USDT) dan Monero, maksimal 100 USDT per swap yang ditegakkan oleh kontrak. Tersedia juga mode latihan di jaringan uji (testnet); token uji tidak bernilai. Kontrak telah diverifikasi dengan alat otomatis (Halmos, Aderyn, Slither) tetapi belum diaudit pihak eksternal; Anda menggunakan layanan ini dengan risiko sendiri.
+Atomic swap berjalan dengan uang nyata di Arbitrum One (USDT) dan Monero, maksimal 100 USDT per swap yang diterapkan kontrak. Ada juga mode latihan di jaringan uji (testnet); token uji tidak bernilai. Kontrak diperiksa dengan alat otomatis (Halmos, Aderyn, Slither) tetapi belum diaudit pihak luar.
+
+<a id="guarantee"></a>
+
+## Jaminan MoneroP2P
+
+**Yang dicakup.** Tukar instan yang dibuat di exchange monerop2p.app dan di iklan resmi MoneroP2P di P2P Fiat.
+
+**Kapan berlaku.** Jika Anda mengirim setoran sesuai petunjuk pertukaran, tidak menerima yang dibeli, dan exchange tidak mengembalikan dana, MoneroP2P mengembalikan yang Anda kirim. Tidak ada batas maksimum. Kami membayar dengan koin yang sama atau setaranya dalam koin lain yang disepakati dengan Anda, ke alamat milik Anda.
+
+**Cara mengajukan klaim.**
+
+1. Hubungi kami dalam **30 hari** sejak pertukaran dibuat lewat [dukungan Telegram](https://t.me/MoneroP2PFiatBot?start=support) (perintah /support).
+2. Sertakan **ID pertukaran** dan, jika ada, hash setoran Anda.
+3. Kami lebih dulu mengurus kasus dengan exchange dan Trocador. Jika exchange tidak mengirim maupun mengembalikan dana, kami yang membayar.
+
+**Yang tidak dicakup.**
+
+- Alamat tujuan atau pengembalian yang salah Anda ketik.
+- Setoran dengan koin atau jaringan lain, dikirim setelah kedaluwarsa atau dengan jumlah berbeda, bila exchange tidak bisa mengembalikannya karena hal itu.
+- Dana yang ditahan selama exchange menjalankan pemeriksaannya sendiri (misalnya kepatuhan). Kami menunggu hingga selesai; jika akhirnya tidak dikirim maupun dikembalikan, jaminan berlaku.
+- Dana dari sumber ilegal, orang atau alamat yang terkena sanksi, atau upaya penyalahgunaan.
+- Atomic swap dan order P2P antarpengguna, yang dilindungi kontrak atau escrow dan bandingnya, bukan oleh jaminan ini.
+
+## Data tukar instan
+
+Exchange yang terdaftar di Trocador mewajibkan kami, saat pertukaran dibuat, menyimpan alamat IP, bahasa, dan data browser Anda yang terkait dengan ID pertukaran. Rinciannya ada di [kebijakan privasi](/id/privacy/).
 
 ## Tanggung jawab Anda
 
-- Simpan file pemulihan dan kata sandinya dengan aman.
-- Periksa alamat yang Anda masukkan.
-- Bertindak dalam tenggat kontrak (atau biarkan aplikasi tetap terbuka agar bisa melakukannya).
-- Patuhi hukum negara Anda, termasuk aturan pajak dan kontrol devisa.
-- Tidak menggunakan layanan untuk kegiatan melanggar hukum.
+- Menyimpan file pemulihan dan kata sandinya.
+- Memeriksa alamat yang Anda masukkan.
+- Bertindak dalam batas waktu kontrak, pertukaran, atau order.
+- Mematuhi hukum negara Anda, termasuk pajak dan pengendalian devisa.
+- Tidak menggunakan layanan untuk kegiatan ilegal.
 
 ## Biaya
 
-Kontrak memungut biaya persentase pada setiap swap yang selesai, dibatasi 1% di dalam kode. Jaringan juga memungut biaya sendiri (gas di jaringan USDT dan biaya jaringan Monero).
+- **Atomic swap:** kontrak memungut biaya persentase pada setiap swap yang selesai, maksimal 1 % menurut kode.
+- **Tukar instan:** penawaran sudah termasuk biaya exchange dan margin 1 % untuk MoneroP2P. Jumlah yang Anda lihat adalah yang Anda terima (perkiraan bila kurs mengambang).
+- Jaringan juga memungut biayanya sendiri.
 
-## Tanpa jaminan
+## Tidak ada jaminan lain
 
-Perangkat lunak disediakan "apa adanya", tanpa jaminan apa pun. Mungkin ada bug. Harga ditentukan maker dan dapat berubah.
+Selain Jaminan MoneroP2P di atas, perangkat lunak disediakan "apa adanya", tanpa jaminan apa pun. Bisa mengandung kesalahan. Harga ditetapkan maker, pengiklan, atau exchange dan dapat berubah.
 
 ## Batasan tanggung jawab
 
-Sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penggunaan perangkat lunak, kesalahan pengguna, tenggat yang terlewat, pembekuan dana oleh penerbit USDT, gangguan jaringan atau node, maupun tindakan maker atau pihak ketiga lainnya.
+Selain Jaminan MoneroP2P, dan sejauh diizinkan hukum, kami tidak bertanggung jawab atas kerugian akibat penggunaan perangkat lunak, kesalahan pengguna, batas waktu yang terlewat, pembekuan dana oleh penerbit USDT, gangguan jaringan atau node, maupun tindakan maker, pengiklan, atau pihak ketiga lain.
 
 ## Pembatasan wilayah
 
@@ -42,8 +72,8 @@ Kami dapat memblokir akses dari negara tertentu karena alasan hukum.
 
 ## Perubahan
 
-Kami dapat memperbarui ketentuan ini. Tanggal "Terakhir diperbarui" menunjukkan versi yang berlaku.
+Kami dapat memperbarui ketentuan ini. Tanggal "Terakhir diperbarui" menunjukkan versi yang berlaku. Perubahan tidak pernah mengurangi jaminan pertukaran yang dibuat sebelumnya.
 
 ## Kontak
 
-[EMAIL_CONTACTO]
+[Dukungan Telegram](https://t.me/MoneroP2PFiatBot?start=support) atau [halaman kontak](/id/contact/).

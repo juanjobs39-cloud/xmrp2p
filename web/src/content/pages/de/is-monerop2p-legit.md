@@ -3,7 +3,7 @@ key: trust
 lang: de
 title: "Ist MoneroP2P seriös und sicher? So prüfst du es selbst"
 description: "Was du selbst prüfen kannst, bevor du MoneroP2P vertraust: Vertrag, Code, Gebühren und Limits. Und was noch fehlt, etwa ein externes Audit."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "Ist MoneroP2P seriös?"
     a: "MoneroP2P ist eine quelloffene Plattform ohne Verwahrung, die seit dem 26. Oktober 2026 mit echtem Geld läuft. Der Swap-Vertrag hat keine Admin-Funktionen und sein Quellcode ist auf Sourcify verifiziert, sodass die wichtigsten Aussagen anhand öffentlicher Quellen prüfbar sind. Es ist ein junges Projekt ohne externes Audit, deshalb ist jeder Atomic Swap auf 100 USDT begrenzt."
@@ -34,7 +34,7 @@ faq:
 - **Sofort-Börsen verwahren.** Swaps von BTC, ETH und anderen Coins laufen über Drittbörsen via Trocador: Die gewählte Börse hält die Coins ein paar Minuten, und der Kurs enthält 1 % Marge für MoneroP2P.
 - **P2P Fiat schützt das XMR, nicht die Bankzahlung.** Die Fiat-Zahlung erfolgt außerhalb der Plattform. Umkehrbare Methoden wie PayPal oder Karten sind riskanter, und Streitfälle entscheidet die Schiedsstelle, die wir betreiben.
 - **Du bist für deine Schlüssel verantwortlich.** Wenn du deine Wiederherstellungsdatei oder dein Kontopasswort verlierst, können wir sie nicht wiederherstellen.
-- **Keine Firmengarantie.** Es gibt keine Einlagensicherung und keine Support-Hotline. Lies den [Risikohinweis](/de/risk-notice/).
+- **Garantie nur beim Sofort-Exchange.** Für Sofort-Tausche und die offizielle Anzeige gilt die [MoneroP2P-Garantie](/de/terms/#guarantee): Erhältst du nicht, was du gekauft hast, und erstattet die Börse nicht, zahlen wir zurück, was du gesendet hast. Atomic Swaps und P2P-Orders zwischen Nutzern schützt ihr Vertrag bzw. Treuhandkonto, keine Versicherung. Es gibt keine Einlagensicherung; Support läuft über [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Lies den [Risikohinweis](/de/risk-notice/).
 
 ## Wer dahintersteht und wie du uns erreichst
 

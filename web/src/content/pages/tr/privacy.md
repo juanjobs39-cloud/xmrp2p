@@ -3,7 +3,7 @@ key: privacy
 lang: tr
 title: Gizlilik politikası
 description: "MoneroP2P hangi verileri işler (neredeyse hiç), zincirde neler herkese açıktır, düğüm vekili neyi görür ve maruziyet nasıl azaltılır."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **Kısa cevap:** hesabımız yok, çerez veya analitik kullanmayız ve anahtarlarınızı saklamayız. Bazı veriler doğası gereği herkese açıktır (USDT zincirindeki işlemler) ve sunucularımız çalışmak için asgari teknik verileri işler. İstisna, aşağıda açıklanan Trocador üzerinden anlık borsalardır.
@@ -61,4 +61,4 @@ fiat.monerop2p.app'te bildirimleri açarsanız, uygulama kapalıyken siparişler
 
 ## İletişim
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

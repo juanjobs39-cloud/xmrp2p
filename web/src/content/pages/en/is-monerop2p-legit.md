@@ -3,7 +3,7 @@ key: trust
 lang: en
 title: "Is MoneroP2P legit and safe? How to verify it yourself"
 description: "What you can check on your own before trusting MoneroP2P: contract, code, fees and limits. And what it still lacks, such as an external audit."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "Is MoneroP2P legit?"
     a: "MoneroP2P is an open-source, non-custodial platform that has run with real money since October 26, 2026. Its swap contract has no admin functions and its source is verified on Sourcify, so the main claims can be checked on public sources. It is a young project with no external audit yet, which is why each atomic swap is capped at 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Instant exchanges are custodial.** Swaps from BTC, ETH and other coins go through third-party exchanges via Trocador: the exchange you pick holds the coins for a few minutes, and the quote includes a 1% margin for MoneroP2P.
 - **P2P Fiat protects the XMR, not the bank payment.** The fiat payment happens outside the platform. Reversible methods such as PayPal or cards carry more risk, and disputes are decided by the arbiter, which we operate.
 - **You are responsible for your keys.** If you lose your recovery file or your account password, we cannot restore them.
-- **No company guarantee.** There is no deposit insurance and no customer-support hotline. Read the [risk notice](/en/risk-notice/).
+- **Guarantee on the instant exchange only.** Instant swaps and the official listing carry the [MoneroP2P Guarantee](/en/terms/#guarantee): if you don't receive what you bought and the exchange doesn't refund you, we pay back what you sent. Atomic swaps and person-to-person P2P orders are protected by their contract or escrow, not by insurance. There is no deposit insurance; support is on [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Read the [risk notice](/en/risk-notice/).
 
 ## Who is behind it and how to reach us
 

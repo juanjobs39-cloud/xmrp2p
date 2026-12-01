@@ -3,16 +3,16 @@ key: contact
 lang: ru
 title: Контакты
 description: "Как связаться с командой MoneroP2P и как конфиденциально сообщить об уязвимости."
-updated: 2026-10-24
+updated: 2026-12-01
 ---
 
-**Коротко:** пишите на [EMAIL_CONTACTO]. О проблемах безопасности сообщайте через приватные отчёты GitHub, а не по почте и не в публичных issues.
+**Коротко:** пишите в поддержку в Telegram [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) командой /support. О проблемах безопасности сообщайте через приватные отчёты GitHub, а не в чат поддержки и не в публичных issues.
 
 ## Каналы
 
 | Для чего | Куда |
 |---|---|
-| Общие вопросы | [EMAIL_CONTACTO] |
+| Общие вопросы | [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support) |
 | Ошибки (не связанные с безопасностью) | [Issues на GitHub](https://github.com/juanjobs39-cloud/xmrp2p/issues) |
 | Уязвимости | Приватный отчёт: вкладка *Security* репозитория |
 

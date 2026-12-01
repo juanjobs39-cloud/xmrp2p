@@ -807,6 +807,34 @@ describe("P2P Fiat", () => {
     expect((await post("k".repeat(64), { text: "💬 Cotización de prueba" })).status).toBe(200);
   });
 
+  it("telegram: /soporte llega al admin, con espera entre mensajes, y solo el admin responde con /r", async () => {
+    await DB.prepare("INSERT OR REPLACE INTO p2p_settings (key, value) VALUES ('telegram_bot', 'TestFiatBot')").run();
+    const calls = mockTelegram();
+    const aChat = await linkTelegram(admin);
+    const user = 9_000_000 + Math.floor(Math.random() * 1e6);
+    const other = user + 1;
+    const to = (c: number) => calls.filter((x) => x.method === "sendMessage" && x.body.chat_id === String(c)).map((x) => String(x.body.text));
+
+    await hook(msg(user, "/soporte"));
+    expect(to(user).at(-1)).toContain("Escribe /soporte");
+    await hook({ message: { text: "/soporte No me llegó el XMR, intercambio AbC123xyz", chat: { id: user, type: "private" }, from: { language_code: "es", username: "pepe" } } });
+    expect(to(user).at(-1)).toContain("Recibimos tu mensaje");
+    const got = to(aChat).at(-1)!;
+    expect(got).toContain(`chat ${user}`);
+    expect(got).toContain("@pepe");
+    expect(got).toContain("AbC123xyz");
+    // Un segundo mensaje inmediato espera.
+    await hook(msg(user, "/soporte otra cosa"));
+    expect(to(user).at(-1)).toContain("Espera unos segundos");
+
+    // Solo el admin puede responder con /r.
+    await hook(msg(other, `/r ${user} hola`));
+    expect(to(user).some((t) => t.includes("hola"))).toBe(false);
+    await hook(msg(aChat, `/r ${user} Ya lo revisamos con el exchange.`));
+    expect(to(user).at(-1)).toContain("Ya lo revisamos con el exchange.");
+    expect(to(aChat).at(-1)).toContain(`Enviado a ${user}`);
+  });
+
   it("telegram: /swap abre el exchange con un código y los avisos del intercambio llegan solo con ese código", async () => {
     const calls = mockTelegram();
     const chat = 8_000_000 + Math.floor(Math.random() * 1e6);

@@ -3,7 +3,7 @@ key: trust
 lang: vi
 title: "MoneroP2P có uy tín và an toàn không? Cách tự kiểm chứng"
 description: "Những gì bạn có thể tự kiểm tra trước khi tin MoneroP2P: hợp đồng, mã, phí và giới hạn. Và những gì dự án còn thiếu, như kiểm toán bên ngoài."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "MoneroP2P có uy tín không?"
     a: "MoneroP2P là nền tảng mã nguồn mở, không lưu ký, chạy bằng tiền thật từ ngày 26/10/2026. Hợp đồng hoán đổi không có chức năng quản trị và mã nguồn được xác minh trên Sourcify, nên các tuyên bố chính có thể kiểm tra trên nguồn công khai. Đây là dự án non trẻ chưa có kiểm toán bên ngoài, vì vậy mỗi atomic swap bị giới hạn ở 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Sàn tức thì là có lưu ký.** Giao dịch từ BTC, ETH và coin khác đi qua sàn bên thứ ba thông qua Trocador: sàn bạn chọn giữ coin trong vài phút, và báo giá đã bao gồm biên 1% cho MoneroP2P.
 - **P2P Fiat bảo vệ XMR, không bảo vệ khoản thanh toán ngân hàng.** Thanh toán fiat diễn ra bên ngoài nền tảng. Phương thức có thể đảo ngược như PayPal hay thẻ có rủi ro cao hơn, và tranh chấp do trọng tài quyết định, mà trọng tài do chúng tôi vận hành.
 - **Bạn chịu trách nhiệm về khóa của mình.** Nếu bạn mất tệp khôi phục hoặc mật khẩu tài khoản, chúng tôi không thể khôi phục.
-- **Không có bảo đảm của công ty.** Không có bảo hiểm tiền gửi và không có đường dây hỗ trợ khách hàng. Đọc [cảnh báo rủi ro](/vi/risk-notice/).
+- **Chỉ sàn đổi tức thì có bảo đảm.** Giao dịch đổi tức thì và tin đăng chính thức có [Bảo đảm MoneroP2P](/vi/terms/#guarantee): nếu bạn không nhận được thứ đã mua và sàn không hoàn tiền, chúng tôi trả lại số bạn đã gửi. Atomic swap và lệnh P2P giữa người dùng được bảo vệ bằng hợp đồng hoặc ký quỹ, không phải bảo hiểm. Không có bảo hiểm tiền gửi; hỗ trợ qua [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Đọc [cảnh báo rủi ro](/vi/risk-notice/).
 
 ## Ai đứng sau và cách liên hệ
 

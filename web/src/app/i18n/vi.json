@@ -67,7 +67,7 @@
   "quick_over": "Với {usdt} USDT, đây là các sàn hoán đổi tức thì qua Trocador:",
   "quick_bad": "Hãy nhập số tiền hợp lệ.",
   "troc_title": "{n} sàn hoán đổi tức thì qua Trocador cho {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "tỷ giá cố định",
   "troc_float": "tỷ giá thả nổi",
   "troc_expired": "Báo giá đã hết hạn. Bấm “Hoán đổi” để làm mới.",

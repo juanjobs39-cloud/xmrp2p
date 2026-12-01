@@ -219,10 +219,61 @@ function sameSecret(a: string, b: string): boolean {
 }
 
 const HELP: Record<Lang, string> = {
-  es: "Este bot manda avisos de tus órdenes de MoneroP2P Fiat y te deja aceptar o rechazar solicitudes. El botón «P2P» abre el mercado dentro de Telegram: tu cuenta y el escrow se firman en tu celular, el bot nunca ve llaves ni datos de pago y nunca te pedirá pagos ni contraseñas. Para recibir avisos de tus órdenes: Cuenta → Conectar Telegram. /alertas te avisa de anuncios nuevos (no necesitas cuenta); /swap abre el exchange (cripto ↔ XMR) y te avisa aquí cuando avance; /ordenes lista tus órdenes abiertas; /stop apaga todo.",
-  en: "This bot sends notifications about your MoneroP2P Fiat orders and lets you accept or decline requests. The “P2P” button opens the market inside Telegram: your account and the escrow are signed on your phone, the bot never sees keys or payment details and will never ask you for payments or passwords. To get notifications about your orders: Account → Connect Telegram. /alerts tells you about new ads (no account needed); /swap opens the exchange (crypto ↔ XMR) and tells you here as it progresses; /orders lists your open orders; /stop turns everything off.",
+  es: "Este bot manda avisos de tus órdenes de MoneroP2P Fiat y te deja aceptar o rechazar solicitudes. El botón «P2P» abre el mercado dentro de Telegram: tu cuenta y el escrow se firman en tu celular, el bot nunca ve llaves ni datos de pago y nunca te pedirá pagos ni contraseñas. Para recibir avisos de tus órdenes: Cuenta → Conectar Telegram. /alertas te avisa de anuncios nuevos (no necesitas cuenta); /swap abre el exchange (cripto ↔ XMR) y te avisa aquí cuando avance; /ordenes lista tus órdenes abiertas; /soporte te pone en contacto con nosotros; /stop apaga todo.",
+  en: "This bot sends notifications about your MoneroP2P Fiat orders and lets you accept or decline requests. The “P2P” button opens the market inside Telegram: your account and the escrow are signed on your phone, the bot never sees keys or payment details and will never ask you for payments or passwords. To get notifications about your orders: Account → Connect Telegram. /alerts tells you about new ads (no account needed); /swap opens the exchange (crypto ↔ XMR) and tells you here as it progresses; /orders lists your open orders; /support puts you in touch with us; /stop turns everything off.",
 };
 const MARKET: Record<Lang, string> = { es: "🛒 Abrir P2P", en: "🛒 Open P2P" };
+
+// ---------------------------------------------------------------- soporte
+
+/** Un mensaje de soporte por chat cada 30 s, para que nadie llene el chat del administrador. */
+const SUPPORT_GAP = 30;
+const SUPPORT: Record<Lang, { ask: string; sent: string; wait: string; off: string }> = {
+  es: {
+    ask: "🆘 Soporte de MoneroP2P. Escribe /soporte seguido de tu mensaje en un solo envío. Si es por un intercambio o una orden, incluye su ID (para la garantía, el ID del intercambio). Nunca te pediremos tu semilla, contraseñas ni pagos para «desbloquear» nada.",
+    sent: "✅ Recibimos tu mensaje. Te respondemos aquí mismo, normalmente en menos de 24 h.",
+    wait: "Espera unos segundos antes de mandar otro mensaje.",
+    off: "El soporte por aquí no está disponible ahora mismo. Inténtalo más tarde.",
+  },
+  en: {
+    ask: "🆘 MoneroP2P support. Type /support followed by your message in a single send. If it is about a swap or an order, include its ID (for the guarantee, the swap ID). We will never ask for your seed, passwords or payments to “unlock” anything.",
+    sent: "✅ We got your message. We will reply right here, usually within 24 h.",
+    wait: "Wait a few seconds before sending another message.",
+    off: "Support here is not available right now. Please try again later.",
+  },
+};
+
+/** Chat del administrador (el que ligó la cuenta P2P_ADMIN_ADDRESS), o null. */
+async function adminChat(env: P2PEnv): Promise<string | null> {
+  if (!env.P2P_ADMIN_ADDRESS) return null;
+  const row = await env.DB.prepare("SELECT chat_id FROM p2p_telegram WHERE user_id = ?").bind(env.P2P_ADMIN_ADDRESS.toLowerCase()).first<{ chat_id: string }>();
+  return row?.chat_id ?? null;
+}
+
+/** /soporte <mensaje>: se reenvía al administrador, que responde con /r <chat> <texto>. */
+async function supportCommand(env: P2PEnv, chat: string, lang: Lang, body: string, from?: { username?: string; first_name?: string }) {
+  const s = SUPPORT[lang];
+  const text = body.trim().slice(0, 1500);
+  if (!text) return send(env, chat, s.ask);
+  const admin = await adminChat(env);
+  if (!admin) return send(env, chat, s.off);
+  const key = new Request(`https://tg-support.internal/${chat}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache && (await cache.match(key))) return send(env, chat, s.wait);
+  await cache?.put(key, new Response("1", { headers: { "cache-control": `max-age=${SUPPORT_GAP}` } }));
+  const who = [from?.first_name, from?.username ? `@${from.username}` : ""].filter(Boolean).join(" ");
+  await send(env, admin, `🆘 Soporte · chat ${chat}${who ? ` · ${who}` : ""} · ${lang}\n\n${text}\n\nResponder: /r ${chat} tu mensaje`.slice(0, 4000));
+  return send(env, chat, s.sent);
+}
+
+/** /r <chat> <texto>: solo desde el chat del administrador; manda la respuesta al usuario. */
+async function supportReply(env: P2PEnv, chat: string, to: string, text: string): Promise<boolean> {
+  const admin = await adminChat(env);
+  if (!admin || admin !== chat) return false;
+  await send(env, to, `💬 Soporte MoneroP2P:\n\n${text.trim().slice(0, 3500)}\n\n/soporte para responder · /support to reply`);
+  await send(env, chat, `↪️ Enviado a ${to}.`);
+  return true;
+}
 const EXCHANGE: Record<Lang, string> = { es: "💱 Abrir Exchange", en: "💱 Open Exchange" };
 
 /** Código de aviso: vence a las 48 h y admite 10 avisos. */
@@ -273,7 +324,7 @@ export async function swapNotice(req: Request, env: P2PEnv): Promise<Response> {
 }
 
 type Update = {
-  message?: { text?: string; chat?: { id?: number; type?: string }; from?: { language_code?: string } };
+  message?: { text?: string; chat?: { id?: number; type?: string }; from?: { language_code?: string; username?: string; first_name?: string } };
   callback_query?: { id?: string; data?: string; message?: { message_id?: number; chat?: { id?: number } }; from?: { language_code?: string } };
 };
 
@@ -299,6 +350,10 @@ async function onMessage(env: P2PEnv, m: NonNullable<Update["message"]>) {
   const text = (m.text ?? "").trim();
   const alerts = /^\/(?:alertas|alerts)(?:@\w+)?(?:\s+(.*))?$/.exec(text) ?? /^\/start\s+(?:alertas|alerts)$/.exec(text);
   if (alerts) return alertsCommand(env, chat, guess, alerts[1] ?? "");
+  const support = /^\/(soporte|support|ayuda)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(text) ?? /^\/start\s+(soporte|support)$/.exec(text);
+  if (support) return supportCommand(env, chat, support[1] === "support" ? "en" : support[1] === "soporte" || support[1] === "ayuda" ? "es" : guess, support[2] ?? "", m.from);
+  const reply = /^\/r\s+(-?\d{1,20})\s+([\s\S]+)$/.exec(text);
+  if (reply && (await supportReply(env, chat, reply[1]!, reply[2]!))) return;
   const start = /^\/start(?:\s+([0-9a-f]{32}))?$/.exec(text);
   if (start?.[1]) {
     const t = now();
@@ -430,7 +485,7 @@ export async function setupWebhook(env: P2PEnv): Promise<void> {
   if (!enabled(env)) return;
   const url = `${site(env)}/v1/p2p/telegram/webhook`;
   // «v4» cambia cuando cambia lo que se registra (comandos, botón de menú): así se vuelve a registrar.
-  const sig = (await sha256Hex(`v4|${env.P2P_TELEGRAM_TOKEN}|${env.P2P_TELEGRAM_WEBHOOK_SECRET}|${url}`)).slice(0, 32);
+  const sig = (await sha256Hex(`v5|${env.P2P_TELEGRAM_TOKEN}|${env.P2P_TELEGRAM_WEBHOOK_SECRET}|${url}`)).slice(0, 32);
   const cur = await env.DB.prepare("SELECT value FROM p2p_settings WHERE key = 'telegram_hook'").first<{ value: string }>();
   if (cur?.value === sig) return;
   const me = await tg(env, "getMe", {});
@@ -451,6 +506,7 @@ export async function setupWebhook(env: P2PEnv): Promise<void> {
       { command: "alertas", description: "Alertas de anuncios nuevos / New ad alerts" },
       { command: "swap", description: "Exchange: cripto ↔ XMR / Exchange: crypto ↔ XMR" },
       { command: "ordenes", description: "Mis órdenes abiertas / My open orders" },
+      { command: "soporte", description: "Soporte y garantía / Support and guarantee" },
       { command: "help", description: "Qué hace este bot / What this bot does" },
       { command: "stop", description: "Apagar avisos y alertas / Turn notifications and alerts off" },
     ],

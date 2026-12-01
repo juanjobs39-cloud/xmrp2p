@@ -72,6 +72,21 @@ describe("Trocador", () => {
     expect(seen.filter((u) => u.pathname === "/new_rate")).toHaveLength(1);
   });
 
+  it("guarda la cotización para medir el embudo: una por persona cada 15 min y sin IP", async () => {
+    mockTrocador();
+    const DB = (env as { DB: D1Database }).DB;
+    const n = async () => (await DB.prepare("SELECT COUNT(*) AS n FROM trocador_quotes").first<{ n: number }>())!.n;
+    const before = await n();
+    const h = { "cf-connecting-ip": "5.6.7.8", "accept-language": "es-MX", "user-agent": "Mozilla/5.0 (Linux; Android 14) Chrome/120", origin: "https://monerop2p.app" };
+    await call("/v1/trocador/rates?usdt=60", { headers: h });
+    await call("/v1/trocador/rates?usdt=61", { headers: h });
+    expect(await n()).toBe(before + 1);
+    const row = await DB.prepare("SELECT * FROM trocador_quotes ORDER BY id DESC LIMIT 1").first<Record<string, unknown>>();
+    expect(row).toMatchObject({ side: "buy", ticker: "usdt", amount: "60", best_provider: "Best", n_quotes: 2 });
+    expect(String(row!.client)).toContain("Android Chrome");
+    expect(JSON.stringify(row)).not.toContain("5.6.7.8");
+  });
+
   it("crea el intercambio, guarda los datos exigidos y no los expone", async () => {
     const { seen } = mockTrocador();
     const r = await call("/v1/trocador/trades", {

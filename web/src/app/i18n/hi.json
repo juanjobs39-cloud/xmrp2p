@@ -67,7 +67,7 @@
   "quick_over": "{usdt} USDT के लिए Trocador के ज़रिए ये इंस्टेंट एक्सचेंज हैं:",
   "quick_bad": "सही राशि डालें.",
   "troc_title": "{usdt} {coin} के लिए Trocador के ज़रिए {n} इंस्टेंट एक्सचेंज",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "फ़िक्स्ड दर",
   "troc_float": "फ़्लोटिंग दर",
   "troc_expired": "कोटेशन की समय-सीमा ख़त्म हो गई. उन्हें ताज़ा करने के लिए «बदलें» दबाएँ.",

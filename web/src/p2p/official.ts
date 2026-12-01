@@ -265,6 +265,7 @@ const TXT = {
     "satın aldığınızı almazsanız ve borsa size iade etmezse, MoneroP2P ödemenizi geri öder.",
     "якщо ви не отримаєте купленого, а біржа не поверне кошти, MoneroP2P поверне вам оплату.",
   ],
+  guarLink: ["Condiciones", "Conditions", "Condições", "Условия", "Bedingungen", "Conditions", "Condizioni", "Koşullar", "Умови"],
   contact: [
     "Escríbenos con el ID del intercambio",
     "Contact us with the swap ID",
@@ -1037,6 +1038,9 @@ const langIdx = (): number => {
 export const ot = (k: Key, ...args: string[]): string =>
   args.reduce((s, a, i) => s.replaceAll(`{${i}}`, a), TXT[k][langIdx()]!);
 const pageLang = () => LANGS[langIdx()]!;
+/** Condiciones de la garantía en los términos del sitio principal. */
+const termsUrl = () => `https://monerop2p.app/${pageLang()}/${pageLang() === "es" ? "terminos" : "terms"}/#guarantee`;
+const guarLink = () => h("a", { href: termsUrl(), target: "_blank", rel: "noopener noreferrer" }, ot("guarLink"));
 export const contactUrl = () =>
   `https://monerop2p.app/${pageLang()}/${pageLang() === "es" ? "contacto" : "contact"}/`;
 
@@ -1543,7 +1547,7 @@ export function officialSheet(
       kv([
         [
           ot("exchange"),
-          h("span", {}, logo, ` ${q.provider} · KYC ${q.kycrating}`),
+          h("span", {}, logo, ` ${q.provider}`),
         ],
         [ot("eta"), q.eta ? `~${Math.round(q.eta)} min` : "10–60 min"],
         [ot("depTime"), ot("depTimeVal")],
@@ -1734,7 +1738,7 @@ export function officialSheet(
         "p",
         { class: "p2p-escrow-note" },
         icon("shield"),
-        h("span", {}, h("strong", {}, ot("guarTitle") + ": "), ot("guarText")),
+        h("span", {}, h("strong", {}, ot("guarTitle") + ": "), ot("guarText"), " ", guarLink()),
       ),
       practice ? h("p", { class: "notice warn" }, ot("onlyReal")) : null,
       msg,
@@ -1869,7 +1873,7 @@ export async function officialView(app: P2PApp, id: string): Promise<void> {
     "section",
     { class: "card p2p-box p2p-official-side" },
     h("h3", {}, icon("shield"), " ", ot("guarTitle")),
-    h("p", {}, ot("guarText")),
+    h("p", {}, ot("guarText"), " ", guarLink()),
     h(
       "p",
       {},

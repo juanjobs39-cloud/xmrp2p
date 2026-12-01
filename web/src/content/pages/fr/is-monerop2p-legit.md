@@ -3,7 +3,7 @@ key: trust
 lang: fr
 title: "MoneroP2P est-il fiable et sûr ? Comment le vérifier toi-même"
 description: "Ce que tu peux vérifier toi-même avant de faire confiance à MoneroP2P : contrat, code, frais et limites. Et ce qui manque encore, comme un audit externe."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "MoneroP2P est-il fiable ?"
     a: "MoneroP2P est une plateforme open source et non custodial qui fonctionne avec de l'argent réel depuis le 26 octobre 2026. Son contrat de swap n'a aucune fonction d'administration et son code source est vérifié sur Sourcify, donc les principales affirmations se vérifient sur des sources publiques. C'est un projet jeune sans audit externe, c'est pourquoi chaque atomic swap est limité à 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Les échanges instantanés sont custodial.** Les swaps depuis BTC, ETH et d'autres cryptos passent par des plateformes tierces via Trocador : la plateforme choisie détient les fonds quelques minutes, et la cotation inclut une marge de 1 % pour MoneroP2P.
 - **P2P Fiat protège le XMR, pas le paiement bancaire.** Le paiement en monnaie fiat se fait hors de la plateforme. Les moyens réversibles comme PayPal ou les cartes sont plus risqués, et les litiges sont tranchés par l'arbitre, que nous gérons.
 - **Tu es responsable de tes clés.** Si tu perds ton fichier de récupération ou le mot de passe de ton compte, nous ne pouvons pas les restaurer.
-- **Aucune garantie d'entreprise.** Pas d'assurance des dépôts ni de hotline. Lis l'[avertissement sur les risques](/fr/risk-notice/).
+- **Garantie seulement sur l’échange instantané.** Les échanges instantanés et l’annonce officielle bénéficient de la [Garantie MoneroP2P](/fr/terms/#guarantee) : si tu ne reçois pas ce que tu as acheté et que la plateforme ne te rembourse pas, nous te rendons ce que tu as envoyé. Les atomic swaps et les ordres P2P entre utilisateurs sont protégés par leur contrat ou leur séquestre, pas par une assurance. Pas d’assurance des dépôts ; le support se fait sur [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Lis l’[avertissement sur les risques](/fr/risk-notice/).
 
 ## Qui est derrière et comment nous joindre
 

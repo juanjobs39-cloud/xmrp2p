@@ -267,5 +267,16 @@
   "Open source (AGPL-3.0)": "Código aberto (AGPL-3.0)",
   "MoneroP2P guarantee:": "Garantia MoneroP2P:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "todas as transações são respaldadas pela plataforma. Se você não receber o que comprou e não for reembolsado, a MoneroP2P devolve seu pagamento.",
-  "Contact us with the swap ID": "Fale conosco com o ID da troca"
+  "Contact us with the swap ID": "Fale conosco com o ID da troca",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "se você não receber o que comprou e a exchange não reembolsar, a MoneroP2P devolve o que você enviou.",
+  "Conditions": "Condições",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "O que acontece depois: damos um endereço de depósito, você envia o valor e a exchange manda as moedas para o seu endereço, normalmente em 10 a 30 minutos. A MoneroP2P nunca guarda seus fundos.",
+  "QR code of the deposit address": "Código QR do endereço de depósito",
+  "You will get approx.": "Você receberá aprox.",
+  "Exchange ID:": "ID na exchange:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "Link para acompanhar sua troca. Guarde-o: com ele você retoma a troca e reclama a garantia se precisar.",
+  "Copy link": "Copiar link",
+  "Something off? Message us with the ID through": "Algo estranho? Fale conosco com o ID pelo",
+  "MoneroP2P support on Telegram": "suporte da MoneroP2P no Telegram",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "O status se atualiza sozinho e, se você recarregar a página, a troca volta a aparecer."
 }

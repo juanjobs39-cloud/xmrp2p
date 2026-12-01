@@ -18,6 +18,7 @@ import { decryptRecovery, encryptRecovery, recoveryFilename, type RecoveryFile }
 import { cryptoLib, xmrLib } from "./libs";
 import { attention, setStage, startLoading, type Stage } from "./ui";
 import { initTelegram } from "../p2p/tg";
+import { qrSvg } from "../p2p/qr";
 
 interface PublicMessage {
   spend_public_ed25519: string;
@@ -177,6 +178,7 @@ export class SwapApp {
       void this.guard(() => this.trocCreate(), (e as SubmitEvent).submitter);
     });
     $("troc-copy").addEventListener("click", () => void navigator.clipboard?.writeText($("troc-addr").textContent ?? ""));
+    $("troc-link-copy").addEventListener("click", () => void navigator.clipboard?.writeText($("troc-link").textContent ?? ""));
     $("troc-hash-copy").addEventListener("click", () => void navigator.clipboard?.writeText($("troc-hash").textContent ?? ""));
     $("troc-close").addEventListener("click", () => this.trocClose());
     this.xmrAddressLabel = $("troc-address-label").textContent ?? "";
@@ -252,7 +254,6 @@ export class SwapApp {
     this.trocRates = rates;
     $("quick-why").textContent = why;
     $("quick-why").hidden = false;
-    $("quick-troc-note").hidden = false;
     $("quick-title").textContent = t(this.lang, "troc_title", { n: rates.quotes.length, usdt: raw, coin: side === "sell" ? "XMR" : coin.label });
     $("quick-list").replaceChildren(
       ...rates.quotes.map((q, i) => {
@@ -269,7 +270,7 @@ export class SwapApp {
         meta.className = "meta";
         // Tiempo estimado que manda Trocador para ese exchange (minutos).
         const eta = q.eta && q.eta > 0 ? ` · ~${Math.round(q.eta)} min` : "";
-        meta.textContent = t(this.lang, "troc_meta", { provider: q.provider, kyc: q.kycrating, kind: t(this.lang, q.fixed ? "troc_fixed" : "troc_float") }) + eta;
+        meta.textContent = t(this.lang, "troc_meta", { provider: q.provider, kind: t(this.lang, q.fixed ? "troc_fixed" : "troc_float") }) + eta;
         if (q.logo) {
           const logo = document.createElement("img");
           logo.className = "prov-logo";
@@ -391,6 +392,22 @@ export class SwapApp {
     $("troc-addr").textContent = trade.address_provider;
     $("troc-provider").textContent = trade.provider;
     $("troc-id").textContent = trade.trade_id;
+    $("troc-pid").textContent = trade.id_provider || "";
+    $("troc-pid-box").hidden = !trade.id_provider;
+    // Lo que llega (aprox.), el QR del depósito y el enlace para retomarlo o reclamar la garantía.
+    $("troc-get").textContent = trade.amount_to ? (view.gets === "XMR" ? Number(trade.amount_to).toFixed(6) : fmtAmount(trade.amount_to)) : "";
+    $("troc-get-ticker").textContent = view.gets;
+    $("troc-get-box").hidden = !trade.amount_to;
+    const qr = $("troc-qr");
+    qr.replaceChildren();
+    if (trade.address_provider) {
+      try {
+        qr.append(qrSvg(trade.address_provider, qr.dataset.label ?? "QR"));
+      } catch {
+        /* dirección demasiado larga para un QR: queda el texto y el botón de copiar */
+      }
+    }
+    $("troc-link").textContent = `${location.origin}${location.pathname}?trade=${encodeURIComponent(trade.trade_id)}`;
     $("troc-deposit").hidden = false;
     $("troc-hash-box").hidden = true;
     $("troc-close").textContent = t(this.lang, "troc_close");
@@ -547,7 +564,6 @@ export class SwapApp {
     troc.hidden = true;
     $("quick-troc-pay").hidden = true;
     $("quick-why").hidden = true;
-    $("quick-troc-note").hidden = true;
     const cap = this.net.maxUsdt;
     // Otra moneda: no hay makers, directo a los exchanges instantáneos de Trocador.
     if (!viaMakers) {

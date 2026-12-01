@@ -3,7 +3,7 @@ key: privacy
 lang: ja
 title: プライバシーポリシー
 description: "MoneroP2Pが処理するデータ（ほぼなし）、オンチェーンで公開される情報、ノードプロキシに見えるもの、露出を減らす方法。"
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **要点：** アカウントはなく、Cookieや解析ツールも使わず、あなたの鍵も保存しません。一部のデータは性質上公開されており（USDTのチェーン上の取引）、サーバーは動作に必要な最小限の技術データだけを処理します。例外はTrocador経由のインスタント交換で、下で説明します。
@@ -61,4 +61,4 @@ fiat.monerop2p.app で通知をオンにすると、アプリを閉じていて�
 
 ## お問い合わせ
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

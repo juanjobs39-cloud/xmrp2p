@@ -3,16 +3,16 @@ key: contact
 lang: ko
 title: 문의
 description: "MoneroP2P 팀에 연락하는 방법과 취약점을 비공개로 제보하는 방법."
-updated: 2026-10-24
+updated: 2026-12-01
 ---
 
-**짧은 답:** [EMAIL_CONTACTO]로 메일을 보내 주세요. 보안 문제는 메일이나 공개 이슈 대신 GitHub 비공개 제보를 이용하세요.
+**짧은 답:** Telegram 지원 [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support)에서 /support 명령으로 연락해 주세요. 보안 문제는 지원 채팅이나 공개 이슈 대신 GitHub 비공개 제보를 이용하세요.
 
 ## 연락 창구
 
 | 용도 | 방법 |
 |---|---|
-| 일반 문의 | [EMAIL_CONTACTO] |
+| 일반 문의 | [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support) |
 | 버그(보안 제외) | [GitHub 이슈](https://github.com/juanjobs39-cloud/xmrp2p/issues) |
 | 취약점 | 비공개 제보: 저장소의 *Security* 탭 |
 

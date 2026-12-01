@@ -266,5 +266,16 @@
   "Practice (testnet)": "Latihan (testnet)",
   "MoneroP2P guarantee:": "Garansi MoneroP2P:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "setiap transaksi dijamin oleh platform. Jika Anda tidak menerima yang Anda beli dan tidak mendapat pengembalian dana, MoneroP2P akan mengganti pembayaran Anda.",
-  "Contact us with the swap ID": "Hubungi kami dengan ID swap"
+  "Contact us with the swap ID": "Hubungi kami dengan ID swap",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "jika Anda tidak menerima yang dibeli dan exchange tidak mengembalikan dana, MoneroP2P mengembalikan yang Anda kirim.",
+  "Conditions": "Ketentuan",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "Selanjutnya: kami memberi alamat setoran, Anda mengirim jumlahnya dan exchange mengirim koin ke alamat Anda, biasanya dalam 10–30 menit. MoneroP2P tidak pernah menyimpan dana Anda.",
+  "QR code of the deposit address": "Kode QR alamat setoran",
+  "You will get approx.": "Anda akan menerima sekitar",
+  "Exchange ID:": "ID di exchange:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "Tautan untuk memantau pertukaran Anda. Simpan: dengan tautan ini Anda bisa membuka lagi pertukaran dan mengklaim jaminan bila perlu.",
+  "Copy link": "Salin tautan",
+  "Something off? Message us with the ID through": "Ada yang janggal? Kirim ID ke kami lewat",
+  "MoneroP2P support on Telegram": "dukungan MoneroP2P di Telegram",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "Status diperbarui sendiri, dan jika halaman dimuat ulang, pertukaran muncul lagi."
 }

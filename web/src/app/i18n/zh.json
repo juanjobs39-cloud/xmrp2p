@@ -67,7 +67,7 @@
   "quick_over": "对于 {usdt} USDT，以下是通过 Trocador 的即时兑换平台：",
   "quick_bad": "请输入有效的金额。",
   "troc_title": "{usdt} {coin} 共有 {n} 个通过 Trocador 的即时兑换平台",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "固定汇率",
   "troc_float": "浮动汇率",
   "troc_expired": "报价已过期。请点击「兑换」刷新。",

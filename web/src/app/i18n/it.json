@@ -67,7 +67,7 @@
   "quick_over": "Per {usdt} USDT, ecco gli exchange istantanei tramite Trocador:",
   "quick_bad": "Inserisci un importo valido.",
   "troc_title": "{n} exchange istantanei tramite Trocador per {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "tasso fisso",
   "troc_float": "tasso variabile",
   "troc_expired": "Le quotazioni sono scadute. Premi «Scambia» per aggiornarle.",

@@ -3,7 +3,7 @@ key: trust
 lang: tr
 title: "MoneroP2P güvenilir ve güvenli mi? Kendiniz nasıl doğrularsınız"
 description: "MoneroP2P'ye güvenmeden önce kendi başınıza kontrol edebilecekleriniz: sözleşme, kod, ücretler ve limitler. Ve henüz eksik olanlar, örneğin harici denetim."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "MoneroP2P güvenilir mi?"
     a: "MoneroP2P, 26 Ekim 2026'dan beri gerçek parayla çalışan açık kaynaklı ve saklamasız bir platformdur. Takas sözleşmesinin yönetici fonksiyonu yoktur ve kaynak kodu Sourcify'da doğrulanmıştır; bu yüzden temel iddialar herkese açık kaynaklarda kontrol edilebilir. Henüz harici denetimi olmayan genç bir projedir; bu nedenle her atomic swap 100 USDT ile sınırlıdır."
@@ -34,7 +34,7 @@ faq:
 - **Anlık borsalar saklamalıdır.** BTC, ETH ve diğer coinlerden takaslar Trocador üzerinden üçüncü taraf borsalardan geçer: seçtiğiniz borsa coinleri birkaç dakika tutar ve teklif MoneroP2P için %1'lik bir marj içerir.
 - **P2P Fiat XMR'yi korur, banka ödemesini değil.** Fiat ödemesi platform dışında gerçekleşir. PayPal veya kart gibi geri alınabilir yöntemler daha risklidir ve itirazlara, işlettiğimiz hakem karar verir.
 - **Anahtarlarınızdan siz sorumlusunuz.** Kurtarma dosyanızı veya hesap şifrenizi kaybederseniz geri getiremeyiz.
-- **Şirket güvencesi yok.** Mevduat sigortası ve müşteri destek hattı yoktur. [Risk bildirimini](/tr/risk-notice/) okuyun.
+- **Garanti yalnızca anında takasta.** Anında takaslar ve resmi ilan [MoneroP2P Garantisi](/tr/terms/#guarantee) kapsamındadır: satın aldığınızı almazsanız ve borsa iade etmezse, gönderdiğinizi geri öderiz. Atomic swap’ları ve kullanıcılar arası P2P siparişlerini sigorta değil, sözleşme veya emanet korur. Mevduat sigortası yoktur; destek [Telegram](https://t.me/MoneroP2PFiatBot?start=support) üzerindendir. [Risk bildirimini](/tr/risk-notice/) okuyun.
 
 ## Arkasında kim var ve bize nasıl ulaşılır
 

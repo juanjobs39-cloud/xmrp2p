@@ -67,7 +67,7 @@
   "quick_over": "Para {usdt} USDT, veja exchanges instantâneas via Trocador:",
   "quick_bad": "Digite um valor válido.",
   "troc_title": "{n} exchanges instantâneas via Trocador para {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "taxa fixa",
   "troc_float": "taxa variável",
   "troc_expired": "As cotações expiraram. Toque em «Trocar» para atualizá-las.",

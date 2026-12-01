@@ -263,5 +263,16 @@
   "Open source (AGPL-3.0)": "オープンソース (AGPL-3.0)",
   "MoneroP2P guarantee:": "MoneroP2P 保証：",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "すべての取引はプラットフォームが保証します。購入したものを受け取れず返金もされない場合、MoneroP2P が支払いを返金します。",
-  "Contact us with the swap ID": "交換IDを添えてお問い合わせください"
+  "Contact us with the swap ID": "交換IDを添えてお問い合わせください",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "購入したものを受け取れず取引所も返金しない場合、MoneroP2P が送金分をお返しします。",
+  "Conditions": "条件",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "次の流れ：入金アドレスをお伝えし、金額を送ると、取引所があなたのアドレスへコインを送ります（通常 10〜30 分）。MoneroP2P が資金を預かることはありません。",
+  "QR code of the deposit address": "入金アドレスの QR コード",
+  "You will get approx.": "受取予定（概算）",
+  "Exchange ID:": "取引所の ID：",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "交換を確認するリンクです。保存してください。交換を再表示でき、必要なときは保証の申請に使えます。",
+  "Copy link": "リンクをコピー",
+  "Something off? Message us with the ID through": "問題がありますか？ID を添えてこちらから連絡してください：",
+  "MoneroP2P support on Telegram": "Telegram の MoneroP2P サポート",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "状態は自動で更新され、ページを再読み込みしても交換が再表示されます。"
 }

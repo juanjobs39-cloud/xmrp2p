@@ -3,16 +3,16 @@ key: contact
 lang: fa
 title: تماس
 description: "چگونه با تیم MoneroP2P تماس بگیرید و آسیب‌پذیری‌ها را به‌صورت خصوصی گزارش کنید."
-updated: 2026-10-24
+updated: 2026-12-01
 ---
 
-**پاسخ کوتاه:** به [EMAIL_CONTACTO] ایمیل بزنید. برای مشکلات امنیتی از گزارش خصوصی GitHub استفاده کنید، نه ایمیل یا issue عمومی.
+**پاسخ کوتاه:** از طریق پشتیبانی تلگرام [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) و دستور /support به ما پیام دهید. برای مشکلات امنیتی از گزارش خصوصی GitHub استفاده کنید، نه چت پشتیبانی یا issue عمومی.
 
 ## راه‌های ارتباط
 
 | برای | راه |
 |---|---|
-| پرسش‌های عمومی | [EMAIL_CONTACTO] |
+| پرسش‌های عمومی | [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support) |
 | باگ‌ها (غیر امنیتی) | [issueهای GitHub](https://github.com/juanjobs39-cloud/xmrp2p/issues) |
 | آسیب‌پذیری‌ها | گزارش خصوصی: زبانه *Security* مخزن |
 

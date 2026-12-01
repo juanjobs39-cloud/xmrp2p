@@ -67,7 +67,7 @@
   "quick_over": "Untuk {usdt} USDT, berikut exchange instan lewat Trocador:",
   "quick_bad": "Masukkan jumlah yang valid.",
   "troc_title": "{n} exchange instan lewat Trocador untuk {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "kurs tetap",
   "troc_float": "kurs mengambang",
   "troc_expired": "Penawaran sudah kedaluwarsa. Tekan “Tukar” untuk memperbaruinya.",

@@ -3,7 +3,7 @@ key: privacy
 lang: ko
 title: 개인정보 처리방침
 description: "MoneroP2P가 처리하는 데이터(거의 없음), 온체인에 공개되는 정보, 노드 프록시가 보는 것, 노출을 줄이는 방법."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **짧은 답:** 계정이 없고, 쿠키나 분석 도구를 쓰지 않으며, 여러분의 키를 저장하지 않습니다. 일부 데이터는 본래 공개되어 있고(USDT 체인의 거래), 서버는 작동에 필요한 최소한의 기술 데이터만 처리합니다. 예외는 Trocador를 통한 즉시 교환이며, 아래에서 설명합니다.
@@ -61,4 +61,4 @@ fiat.monerop2p.app에서 알림을 켜면, 앱이 닫혀 있어도 요청과 주
 
 ## 문의
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

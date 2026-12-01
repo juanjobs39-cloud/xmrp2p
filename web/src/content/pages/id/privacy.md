@@ -3,7 +3,7 @@ key: privacy
 lang: id
 title: Kebijakan privasi
 description: "Data apa yang diproses MoneroP2P (hampir tidak ada), apa yang publik on-chain, apa yang dilihat proxy node, dan cara mengurangi paparan."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **Jawaban singkat:** kami tidak memakai akun, cookie, atau analitik dan tidak menyimpan kunci Anda. Sebagian data memang publik secara alami (transaksi di rantai USDT) dan server kami memproses data teknis minimal agar bisa berjalan. Pengecualiannya adalah exchange instan lewat Trocador, dijelaskan di bawah.
@@ -61,4 +61,4 @@ Anda juga bisa menghubungkan bot Telegram P2P Fiat dari "Akun". Kami hanya menyi
 
 ## Kontak
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

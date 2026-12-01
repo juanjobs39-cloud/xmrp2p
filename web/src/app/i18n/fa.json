@@ -67,7 +67,7 @@
   "quick_over": "برای {usdt} USDT، این‌ها صرافی‌های فوری از طریق Trocador هستند:",
   "quick_bad": "مقدار معتبری وارد کنید.",
   "troc_title": "{n} صرافی فوری از طریق Trocador برای {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "نرخ ثابت",
   "troc_float": "نرخ شناور",
   "troc_expired": "پیشنهادهای قیمت منقضی شدند. برای به‌روزرسانی، «تبدیل» را بزنید.",

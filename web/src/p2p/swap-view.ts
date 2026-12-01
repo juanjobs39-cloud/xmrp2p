@@ -256,7 +256,7 @@ export async function swapView(app: P2PApp): Promise<void> {
           "div",
           {},
           h("p", { class: "quick-amount" }, coinIcon(sel.to, 20), ` ${q.amount_to} ${ticker(sel.to)}`, i ? null : h("span", { class: "badge ok" }, t("Mejor precio", "Best rate"))),
-          h("p", { class: "meta" }, logo, `${q.provider} · KYC ${q.kycrating} · ${q.fixed ? t("precio fijo", "fixed rate") : t("precio flotante", "floating rate")}${q.eta ? ` · ~${Math.round(q.eta)} min` : ""}`),
+          h("p", { class: "meta" }, logo, `${q.provider} · ${q.fixed ? t("precio fijo", "fixed rate") : t("precio flotante", "floating rate")}${q.eta ? ` · ~${Math.round(q.eta)} min` : ""}`),
         ),
         choose,
       );
@@ -264,7 +264,6 @@ export async function swapView(app: P2PApp): Promise<void> {
     stage.replaceChildren(
       h("h4", {}, t(`Cotizaciones para ${amount} ${l.from}`, `Quotes for ${amount} ${l.from}`)),
       h("ul", { class: "quick-list" }, rows),
-      h("p", {}, h("small", { class: "muted" }, t("La letra KYC es la calificación de Trocador: A casi nunca pide identificación; C o D pueden retener el cambio y pedirla. Solo se muestran exchanges con B o mejor.", "The KYC letter is Trocador's rating: A almost never asks for ID; C or D may hold the swap and ask for it. Only exchanges rated B or better are shown."))),
     );
   }
 
@@ -314,7 +313,7 @@ export async function swapView(app: P2PApp): Promise<void> {
         [t("Envías", "You send"), h("span", {}, h("strong", {}, `${amount} ${l.from}`), h("small", { class: "muted" }, " · " + (pay ? t("desde tu wallet", "from your wallet") : t("desde tu wallet externa", "from your external wallet"))))],
         [t("Recibes (aprox.)", "You get (approx.)"), h("strong", {}, `${q.amount_to} ${l.to}`)],
         [plan.receiveIn ? t("En tu wallet", "In your wallet") : t("En tu dirección", "At your address"), h("code", { class: "p2p-addr" }, receive)],
-        [t("Exchange", "Exchange"), `${q.provider} · KYC ${q.kycrating} · ${q.fixed ? t("precio fijo", "fixed rate") : t("precio flotante", "floating rate")}`],
+        [t("Exchange", "Exchange"), `${q.provider} · ${q.fixed ? t("precio fijo", "fixed rate") : t("precio flotante", "floating rate")}`],
         ...feeRow,
       ]),
       h("p", { class: "row wrap" }, go, back),

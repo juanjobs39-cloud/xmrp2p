@@ -3,7 +3,7 @@ key: trust
 lang: es
 title: "¿MoneroP2P es confiable y seguro? Cómo comprobarlo tú mismo"
 description: "Lo que puedes verificar por tu cuenta antes de confiar en MoneroP2P: contrato, código, comisiones y límites. Y lo que aún le falta, como una auditoría externa."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "¿MoneroP2P es confiable?"
     a: "MoneroP2P es una plataforma de código abierto y sin custodia que funciona con dinero real desde el 26 de octubre de 2026. Su contrato no tiene funciones de administrador y su código está verificado en Sourcify, así que lo principal se puede comprobar en fuentes públicas. Es un proyecto joven y aún sin auditoría externa; por eso cada atomic swap tiene un tope de 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Los exchanges instantáneos sí custodian.** Los cambios desde BTC, ETH y otras monedas pasan por exchanges de terceros vía Trocador: el exchange que elijas tiene las monedas unos minutos, y la cotización incluye un margen de 1 % para MoneroP2P.
 - **P2P Fiat protege el XMR, no el pago bancario.** El pago en dinero ocurre fuera de la plataforma. Los métodos reversibles, como PayPal o tarjetas, tienen más riesgo, y las apelaciones las resuelve el árbitro, que operamos nosotros.
 - **Tú eres responsable de tus llaves.** Si pierdes tu archivo de recuperación o la contraseña de tu cuenta, no podemos restaurarlos.
-- **Sin garantía de empresa.** No hay seguro de depósitos ni línea de atención. Lee el [aviso de riesgos](/es/aviso-de-riesgos/).
+- **Garantía solo en el exchange instantáneo.** Los intercambios instantáneos y el anuncio oficial tienen la [Garantía MoneroP2P](/es/terminos/#guarantee): si no recibes lo que compraste y el exchange no te reembolsa, te devolvemos lo que enviaste. Los atomic swaps y las órdenes P2P entre usuarios se protegen con su contrato o su escrow, no con un seguro. No hay seguro de depósitos; el soporte es por [Telegram](https://t.me/MoneroP2PFiatBot?start=soporte). Lee el [aviso de riesgos](/es/aviso-de-riesgos/).
 
 ## Quién está detrás y cómo contactarnos
 

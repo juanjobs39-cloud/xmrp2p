@@ -3,16 +3,16 @@ key: contact
 lang: en
 title: Contact
 description: "How to reach the MoneroP2P team and how to report vulnerabilities privately."
-updated: 2026-10-24
+updated: 2026-12-01
 ---
 
-**Short answer:** email us at [EMAIL_CONTACTO]. For security issues use GitHub private reporting, not email or public issues.
+**Short answer:** message us through Telegram support, [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support), with the /support command. For security issues use GitHub private reporting, not the support chat or public issues.
 
 ## Channels
 
 | For | Use |
 |---|---|
-| General questions | [EMAIL_CONTACTO] |
+| General questions | [@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support) |
 | Bugs (not security) | [GitHub issues](https://github.com/juanjobs39-cloud/xmrp2p/issues) |
 | Vulnerabilities | Private report: the repository's *Security* tab |
 

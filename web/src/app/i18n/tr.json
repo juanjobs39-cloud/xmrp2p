@@ -67,7 +67,7 @@
   "quick_over": "{usdt} USDT için Trocador üzerinden anlık borsalar:",
   "quick_bad": "Geçerli bir tutar girin.",
   "troc_title": "{usdt} {coin} için Trocador üzerinden {n} anlık borsa",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "sabit kur",
   "troc_float": "değişken kur",
   "troc_expired": "Tekliflerin süresi doldu. Güncellemek için «Takas et»e basın.",

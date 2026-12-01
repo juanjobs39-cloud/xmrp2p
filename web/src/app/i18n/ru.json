@@ -67,7 +67,7 @@
   "quick_over": "Для {usdt} USDT вот мгновенные обменники через Trocador:",
   "quick_bad": "Введите корректную сумму.",
   "troc_title": "Мгновенных обменников через Trocador для {usdt} {coin}: {n}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "фиксированный курс",
   "troc_float": "плавающий курс",
   "troc_expired": "Котировки устарели. Нажмите «Обменять», чтобы обновить их.",

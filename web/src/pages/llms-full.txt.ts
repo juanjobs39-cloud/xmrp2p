@@ -11,8 +11,8 @@ export const GET: APIRoute = async ({ site }) => {
 
 Source: ${site?.href}
 Summary: ${abs("/llms.txt")}
-Status: live with real money. Exchange for any crypto ↔ Monero (XMR) with no account and no KYC, comparing up to 14 instant exchanges via Trocador; all transactions are backed by the platform (if you do not receive what you bought and are not refunded, MoneroP2P returns your payment). Non-custodial USDT ↔ XMR atomic swaps on Arbitrum One since October 26, 2026 (maximum 100 USDT per swap; contract verified with Halmos, Aderyn and Slither and published on Sourcify; no external audit yet). P2P Fiat market: ${SITE.fiatUrl}
-Estado: en funcionamiento con dinero real. Exchange de cualquier cripto ↔ Monero (XMR) sin cuenta ni KYC que compara hasta 14 exchanges instantáneos vía Trocador; todas las transacciones están respaldadas por la plataforma. Atomic swaps USDT ↔ XMR sin custodia en Arbitrum One desde el 26 de octubre de 2026 (máximo 100 USDT por swap).
+Status: live with real money. Exchange for any crypto ↔ Monero (XMR) with no account and no KYC, comparing up to 14 instant exchanges via Trocador; instant swaps carry the MoneroP2P Guarantee (if you do not receive what you bought and the exchange does not refund you, MoneroP2P pays back what you sent; claim within 30 days via Telegram /support; conditions: ${abs("/en/terms/#guarantee")}). Non-custodial USDT ↔ XMR atomic swaps on Arbitrum One since October 26, 2026 (maximum 100 USDT per swap; contract verified with Halmos, Aderyn and Slither and published on Sourcify; no external audit yet). P2P Fiat market: ${SITE.fiatUrl}
+Estado: en funcionamiento con dinero real. Exchange de cualquier cripto ↔ Monero (XMR) sin cuenta ni KYC que compara hasta 14 exchanges instantáneos vía Trocador; los intercambios instantáneos tienen la Garantía MoneroP2P: si no recibes lo que compraste y el exchange no te reembolsa, MoneroP2P te devuelve lo que enviaste (condiciones: ${abs("/es/terminos/#guarantee")}). Atomic swaps USDT ↔ XMR sin custodia en Arbitrum One desde el 26 de octubre de 2026 (máximo 100 USDT por swap).
 Languages / idiomas: ${LANGS.join(", ")}.
 `,
   ];

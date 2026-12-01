@@ -67,7 +67,7 @@
   "quick_over": "{usdt} USDT라면 Trocador를 통한 즉시 교환소는 다음과 같습니다:",
   "quick_bad": "올바른 금액을 입력하세요.",
   "troc_title": "{usdt} {coin}에 맞는 Trocador 즉시 교환소 {n}곳",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "고정 환율",
   "troc_float": "변동 환율",
   "troc_expired": "견적이 만료되었습니다. «교환하기»를 눌러 새로 받으세요.",

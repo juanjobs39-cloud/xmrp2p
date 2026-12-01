@@ -266,5 +266,16 @@
   "Practice (testnet)": "Deneme (testnet)",
   "MoneroP2P guarantee:": "MoneroP2P garantisi:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "her işlem platform tarafından güvence altındadır. Satın aldığınızı almazsanız ve iade edilmezseniz, MoneroP2P paranızı geri öder.",
-  "Contact us with the swap ID": "Takas kimliğiyle bize yazın"
+  "Contact us with the swap ID": "Takas kimliğiyle bize yazın",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "satın aldığınızı almazsanız ve borsa iade etmezse, MoneroP2P gönderdiğinizi geri öder.",
+  "Conditions": "Koşullar",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "Sonra ne olur: size bir yatırma adresi veririz, tutarı gönderirsiniz ve borsa coinleri adresinize yollar, genellikle 10-30 dakikada. MoneroP2P fonlarınızı asla tutmaz.",
+  "QR code of the deposit address": "Yatırma adresinin QR kodu",
+  "You will get approx.": "Yaklaşık alacağınız:",
+  "Exchange ID:": "Borsadaki ID:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "Takasınızı takip etme bağlantısı. Saklayın: takasa geri dönmenizi ve gerekirse garantiyi talep etmenizi sağlar.",
+  "Copy link": "Bağlantıyı kopyala",
+  "Something off? Message us with the ID through": "Bir sorun mu var? ID ile bize şuradan yazın:",
+  "MoneroP2P support on Telegram": "Telegram’daki MoneroP2P desteği",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "Durum kendiliğinden güncellenir; sayfayı yenilerseniz takas yeniden görünür."
 }

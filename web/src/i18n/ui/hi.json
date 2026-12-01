@@ -263,5 +263,16 @@
   "Open source (AGPL-3.0)": "ओपन सोर्स (AGPL-3.0)",
   "MoneroP2P guarantee:": "MoneroP2P गारंटी:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "सभी लेन-देन प्लेटफ़ॉर्म द्वारा समर्थित हैं। अगर आपको खरीदी गई चीज़ नहीं मिलती और रिफ़ंड नहीं होता, तो MoneroP2P आपका भुगतान लौटा देगा।",
-  "Contact us with the swap ID": "स्वैप ID के साथ हमसे संपर्क करें"
+  "Contact us with the swap ID": "स्वैप ID के साथ हमसे संपर्क करें",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "अगर आपको खरीदी चीज़ नहीं मिली और एक्सचेंज ने रिफंड नहीं किया, तो MoneroP2P आपका भेजा हुआ लौटाएगा।",
+  "Conditions": "शर्तें",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "आगे क्या होगा: हम एक जमा पता देते हैं, आप राशि भेजते हैं और एक्सचेंज आपके पते पर कॉइन भेजता है, आमतौर पर 10–30 मिनट में। MoneroP2P आपके फंड कभी नहीं रखता।",
+  "QR code of the deposit address": "जमा पते का QR कोड",
+  "You will get approx.": "आपको लगभग मिलेगा",
+  "Exchange ID:": "एक्सचेंज ID:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "आपके एक्सचेंज को ट्रैक करने का लिंक। इसे सहेजें: इससे एक्सचेंज फिर खुलता है और ज़रूरत हो तो गारंटी का दावा कर सकते हैं।",
+  "Copy link": "लिंक कॉपी करें",
+  "Something off? Message us with the ID through": "कुछ गड़बड़ है? ID के साथ हमें यहां लिखें:",
+  "MoneroP2P support on Telegram": "Telegram पर MoneroP2P सपोर्ट",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "स्थिति अपने आप अपडेट होती है, और पेज दोबारा लोड करने पर एक्सचेंज फिर दिखता है।"
 }

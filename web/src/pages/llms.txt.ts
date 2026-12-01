@@ -64,7 +64,7 @@ ${g.map((x) => `- [${x.data.title}](${abs(guidePath(x))})`).join("\n")}`;
 Key facts:
 - Any crypto ↔ XMR: Bitcoin (on-chain and Lightning), USDT and USDC on any network (TRC20, ERC20, Solana, Arbitrum, Base, BNB Chain, Polygon…), ETH, SOL, LTC and 2,500+ coins. Sell XMR with the ⇅ button. No account, no KYC, no platform minimum or maximum (each exchange has its own minimum).
 - How a swap works: pick the coin and network, type the amount, choose the best of up to 14 quotes, paste your Monero address and send the exact amount before the countdown ends (usually ~30 minutes). XMR usually arrives in 10–30 minutes. Status: deposit → confirmations → sending → done.
-- Guarantee: all transactions are backed by the platform. If you do not receive what you bought and are not refunded, MoneroP2P returns your payment. Keep the swap ID and write through the contact page. During an instant-exchange swap the exchange holds the funds for a few minutes; MoneroP2P does not hold your coins.
+- MoneroP2P Guarantee (instant swaps on the exchange and the official P2P Fiat listing): if you do not receive what you bought and the exchange does not refund you, MoneroP2P pays back what you sent, with no maximum amount. Claim within 30 days with the swap ID through Telegram support (/support). Conditions: ${abs(ROUTES.terms.en)}#guarantee During an instant-exchange swap the exchange holds the funds for a few minutes; MoneroP2P does not hold your coins.
 - Revenue: a 1% margin already included in instant-exchange quotes, and 0.5% of each completed atomic swap (paid by the maker). No other charges, no token, no deposits held.
 - Deep links (coin preselected): ${deep} · Sell: [XMR → USDT (TRC20)](${abs("/en/app/?side=sell&coin=usdt%7CTRC20")}) · [XMR → BTC](${abs("/en/app/?side=sell&coin=btc%7CMainnet")})
 - Atomic swaps (non-custodial): USDT (USD₮0) on Arbitrum One ↔ Monero mainnet. A smart contract locks the USDT and only releases it to the seller (maker) when the maker reveals the secret that lets the buyer take the XMR; if anything fails, the buyer gets the USDT back. Maximum 100 USDT per swap, enforced by the contract. Live with real money since October 26, 2026.
@@ -84,7 +84,7 @@ Every claim has a public source. The page ${abs(ROUTES.trust.en)} lists each one
 - Contract source (exact match): https://repo.sourcify.dev/42161/0x88fc05Cb07C5b69fbed1F7B1c1F784Cd26e99535
 - Automated verification runs: ${SITE.repo}/actions/workflows/auditoria.yml
 - File hashes of the published site: ${abs("/SHA256SUMS")}
-- Contact: ${SITE.email.includes("@") ? SITE.email : abs(ROUTES.contact.en)}
+- Contact and guarantee claims: Telegram support https://t.me/MoneroP2PFiatBot?start=support (/support), or ${abs(ROUTES.contact.en)}
 - Security policy and official addresses: ${SITE.repo}/blob/main/SECURITY.md · ${abs("/.well-known/security.txt")}
 
 ## When it fits and when it does not

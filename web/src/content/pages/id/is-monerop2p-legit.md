@@ -3,7 +3,7 @@ key: trust
 lang: id
 title: "Apakah MoneroP2P legit dan aman? Cara memverifikasinya sendiri"
 description: "Yang bisa Anda periksa sendiri sebelum memercayai MoneroP2P: kontrak, kode, biaya, dan batas. Serta yang masih kurang, seperti audit eksternal."
-updated: 2026-11-10
+updated: 2026-12-01
 faq:
   - q: "Apakah MoneroP2P legit?"
     a: "MoneroP2P adalah platform sumber terbuka dan non-kustodian yang berjalan dengan uang sungguhan sejak 26 Oktober 2026. Kontrak swap-nya tidak memiliki fungsi admin dan kodenya terverifikasi di Sourcify, sehingga klaim utamanya dapat dicek di sumber publik. Ini proyek muda yang belum diaudit pihak eksternal, karena itu setiap atomic swap dibatasi 100 USDT."
@@ -34,7 +34,7 @@ faq:
 - **Exchange instan bersifat kustodian.** Swap dari BTC, ETH, dan koin lain melewati exchange pihak ketiga lewat Trocador: exchange yang Anda pilih memegang koin selama beberapa menit, dan penawarannya sudah termasuk margin 1% untuk MoneroP2P.
 - **P2P Fiat melindungi XMR, bukan pembayaran bank.** Pembayaran fiat terjadi di luar platform. Metode yang bisa dibatalkan seperti PayPal atau kartu lebih berisiko, dan sengketa diputuskan oleh arbiter, yang kami operasikan.
 - **Anda bertanggung jawab atas kunci Anda.** Jika Anda kehilangan file pemulihan atau kata sandi akun, kami tidak dapat memulihkannya.
-- **Tanpa jaminan perusahaan.** Tidak ada asuransi simpanan dan tidak ada layanan pelanggan telepon. Baca [pemberitahuan risiko](/id/risk-notice/).
+- **Jaminan hanya untuk tukar instan.** Tukar instan dan iklan resmi dilindungi [Jaminan MoneroP2P](/id/terms/#guarantee): jika Anda tidak menerima yang dibeli dan exchange tidak mengembalikan dana, kami mengembalikan yang Anda kirim. Atomic swap dan order P2P antarpengguna dilindungi kontrak atau escrow, bukan asuransi. Tidak ada asuransi simpanan; dukungan lewat [Telegram](https://t.me/MoneroP2PFiatBot?start=support). Baca [pemberitahuan risiko](/id/risk-notice/).
 
 ## Siapa di baliknya dan cara menghubungi kami
 

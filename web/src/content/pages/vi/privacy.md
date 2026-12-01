@@ -3,7 +3,7 @@ key: privacy
 lang: vi
 title: Chính sách quyền riêng tư
 description: "MoneroP2P xử lý dữ liệu gì (gần như không có), điều gì công khai trên chuỗi, proxy node thấy gì và cách giảm mức độ lộ thông tin."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **Trả lời ngắn:** chúng tôi không có tài khoản, không dùng cookie hay công cụ phân tích và không lưu khóa của bạn. Một số dữ liệu vốn công khai (giao dịch trên chuỗi USDT) và máy chủ của chúng tôi xử lý dữ liệu kỹ thuật tối thiểu để hoạt động. Ngoại lệ là các sàn tức thì qua Trocador, được giải thích bên dưới.
@@ -61,4 +61,4 @@ Bạn cũng có thể kết nối bot Telegram của P2P Fiat từ "Tài khoản
 
 ## Liên hệ
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

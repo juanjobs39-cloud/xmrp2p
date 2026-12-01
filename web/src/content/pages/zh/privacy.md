@@ -3,7 +3,7 @@ key: privacy
 lang: zh
 title: 隐私政策
 description: "MoneroP2P 处理哪些数据（几乎没有）、哪些信息在链上公开、节点代理能看到什么，以及如何减少暴露。"
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **简短回答：** 我们没有账户，不使用 Cookie 或分析工具，也不存储你的密钥。有些数据天然公开（USDT 链上的交易），我们的服务器只处理运行所需的最少技术数据。例外是通过 Trocador 的即时兑换，详见下文。
@@ -61,4 +61,4 @@ updated: 2026-11-09
 
 ## 联系我们
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

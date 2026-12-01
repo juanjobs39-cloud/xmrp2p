@@ -3,7 +3,7 @@ key: privacy
 lang: de
 title: Datenschutzerklärung
 description: "Welche Daten MoneroP2P verarbeitet (fast keine), was on-chain öffentlich ist, was der Node-Proxy sieht und wie du deine Spuren verringerst."
-updated: 2026-11-09
+updated: 2026-12-01
 ---
 
 **Kurz gesagt:** Wir haben keine Konten, nutzen keine Cookies oder Analysen und speichern deine Schlüssel nicht. Manche Daten sind von Natur aus öffentlich (Transaktionen auf der USDT-Chain), und unsere Server verarbeiten minimale technische Daten, um zu funktionieren. Die Ausnahme sind Sofort-Börsen über Trocador, unten erklärt.
@@ -61,4 +61,4 @@ Du kannst auch den Telegram-Bot von P2P Fiat unter „Konto“ verbinden. Wir sp
 
 ## Kontakt
 
-[EMAIL_CONTACTO]
+[@MoneroP2PFiatBot](https://t.me/MoneroP2PFiatBot?start=support) (/support)

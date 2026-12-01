@@ -67,7 +67,7 @@
   "quick_over": "{usdt} USDTなら、Trocador経由のインスタント交換所はこちら：",
   "quick_bad": "正しい金額を入力してください。",
   "troc_title": "{usdt} {coin}に対応するTrocador経由のインスタント交換所：{n}件",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "固定レート",
   "troc_float": "変動レート",
   "troc_expired": "見積もりの有効期限が切れました。「交換する」を押して更新してください。",

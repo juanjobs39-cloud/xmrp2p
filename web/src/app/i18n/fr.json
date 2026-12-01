@@ -67,7 +67,7 @@
   "quick_over": "Pour {usdt} USDT, voici des échanges instantanés via Trocador :",
   "quick_bad": "Saisis un montant valide.",
   "troc_title": "{n} échanges instantanés via Trocador pour {usdt} {coin}",
-  "troc_meta": "{provider} · KYC {kyc} · {kind}",
+  "troc_meta": "{provider} · {kind}",
   "troc_fixed": "taux fixe",
   "troc_float": "taux variable",
   "troc_expired": "Les cotations ont expiré. Appuie sur « Échanger » pour les actualiser.",

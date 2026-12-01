@@ -266,5 +266,16 @@
   "Practice (testnet)": "Thử nghiệm (testnet)",
   "MoneroP2P guarantee:": "Bảo đảm MoneroP2P:",
   "every transaction is backed by the platform. If you don't receive what you bought and you aren't refunded, MoneroP2P pays you back.": "mọi giao dịch đều được nền tảng bảo đảm. Nếu bạn không nhận được thứ đã mua và không được hoàn tiền, MoneroP2P sẽ trả lại cho bạn.",
-  "Contact us with the swap ID": "Liên hệ chúng tôi kèm ID giao dịch"
+  "Contact us with the swap ID": "Liên hệ chúng tôi kèm ID giao dịch",
+  "if you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent.": "nếu bạn không nhận được thứ đã mua và sàn không hoàn tiền, MoneroP2P trả lại số bạn đã gửi.",
+  "Conditions": "Điều kiện",
+  "What happens next: we give you a deposit address, you send the amount and the exchange sends the coins to your address, usually within 10 to 30 minutes. MoneroP2P never holds your funds.": "Tiếp theo: chúng tôi đưa bạn địa chỉ nạp, bạn gửi số tiền và sàn gửi coin về địa chỉ của bạn, thường trong 10–30 phút. MoneroP2P không bao giờ giữ tiền của bạn.",
+  "QR code of the deposit address": "Mã QR của địa chỉ nạp",
+  "You will get approx.": "Bạn sẽ nhận khoảng",
+  "Exchange ID:": "ID trên sàn:",
+  "Link to follow your exchange. Keep it: it brings the exchange back and lets you claim the guarantee if needed.": "Liên kết theo dõi giao dịch. Hãy lưu lại: dùng để mở lại giao dịch và yêu cầu bảo đảm khi cần.",
+  "Copy link": "Sao chép liên kết",
+  "Something off? Message us with the ID through": "Có gì không ổn? Nhắn cho chúng tôi kèm ID qua",
+  "MoneroP2P support on Telegram": "hỗ trợ MoneroP2P trên Telegram",
+  "The status refreshes by itself, and if you reload the page the exchange comes back.": "Trạng thái tự cập nhật, và nếu bạn tải lại trang, giao dịch sẽ hiện lại."
 }
