@@ -1,12 +1,14 @@
 /**
  * Worker de la beta de P2P Fiat (separado de la API de producción): misma API (/v1/p2p/*), su propia base
  * de datos, las páginas del sitio como archivos estáticos y el árbitro en un Cloudflare Container.
- * Cada minuto el cron despierta al árbitro; el contenedor se duerme solo cuando no hay tareas.
+ * Cada minuto el cron revisa si hay órdenes que necesiten al árbitro y solo entonces lo despierta;
+ * sin órdenes activas el contenedor se duerme a los 15 min (sleepAfter) y no cuesta.
  */
 import { Container, getContainer } from "@cloudflare/containers";
 import api, { MakerInbox, P2POrderRoom, SwapRoom } from "./api/index";
 import { p2pEnabled, sweepOrders } from "./api/p2p/index";
 import { sendAdAlerts } from "./api/p2p/alerts";
+import { arbiterHasWork } from "./api/p2p/admin";
 import { setupWebhook } from "./api/p2p/telegram";
 import type { P2PEnv } from "./api/p2p/common";
 import type { Env } from "./api/env";
@@ -44,9 +46,10 @@ export class ArbiterContainer extends Container<BetaEnv> {
   }
 }
 
-/** Despierta al árbitro (una sola instancia) para que revise sus tareas. */
+/** Despierta al árbitro (una sola instancia) para que revise sus tareas, solo si hay órdenes que lo necesiten. */
 async function wakeArbiter(env: BetaEnv) {
   if (!env.P2P_ARBITER_TOKEN || !env.ARBITER_STATE_KEY) return console.log("árbitro sin secretos: no se despierta");
+  if (!(await arbiterHasWork(env.DB))) return;
   const r = await getContainer(env.ARBITER, "arbiter").fetch(
     new Request("http://arbiter/tick", { method: "POST", headers: { authorization: `Bearer ${env.P2P_ARBITER_TOKEN}` } }),
   );

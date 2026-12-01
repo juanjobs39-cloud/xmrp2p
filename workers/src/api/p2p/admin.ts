@@ -175,6 +175,18 @@ async function requireArbiter(req: Request, env: P2PEnv): Promise<void> {
   await env.DB.prepare("INSERT INTO p2p_settings (key, value) VALUES ('arbiter_seen', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(String(now())).run();
 }
 
+/** Estados de orden en los que el árbitro tiene trabajo ("requested" sale en tasks, pero como "none"). */
+export const ARBITER_STATUSES = ["setup", "awaiting_deposit", "confirming", "releasing", "refunding", "resolving"] as const;
+
+/** ¿Hay alguna orden que necesite al árbitro? Si no, el cron no lo despierta y el contenedor se duerme solo. */
+export async function arbiterHasWork(db: D1Database): Promise<boolean> {
+  const row = await db
+    .prepare(`SELECT 1 AS x FROM p2p_orders WHERE status IN (${ARBITER_STATUSES.map(() => "?").join(", ")}) LIMIT 1`)
+    .bind(...ARBITER_STATUSES)
+    .first<{ x: number }>();
+  return !!row;
+}
+
 /** Lo que el árbitro tiene que hacer: armar escrows, vigilar depósitos y firmar salidas. */
 async function tasks(env: P2PEnv) {
   const r = await env.DB.prepare(

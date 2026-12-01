@@ -7,6 +7,7 @@ import { sweepOrders } from "../src/api/p2p/orders";
 import { sendAdAlerts } from "../src/api/p2p/alerts";
 import { setupWebhook } from "../src/api/p2p/telegram";
 import { addressMessage } from "../src/api/p2p/addresses";
+import { arbiterHasWork } from "../src/api/p2p/admin";
 import { verifyMessage } from "viem";
 
 // Llaves generadas en cada corrida: ninguna llave privada vive en el repositorio.
@@ -224,6 +225,20 @@ describe("P2P Fiat", () => {
     expect(msgs.filter((m: { from: string }) => m.from === "system").map((m: { body: { status?: string } }) => m.body.status).filter(Boolean)).toEqual([
       "setup", "awaiting_deposit", "confirming", "awaiting_payment", "paid", "releasing", "released",
     ]);
+  });
+
+  it("el cron solo despierta al árbitro si hay órdenes que lo necesiten", async () => {
+    const seller = await newUser();
+    const buyer = await newUser();
+    const ad = (await signed(seller, "POST", "/v1/p2p/ads", sellAd())).body;
+    const o = (await signed(buyer, "POST", "/v1/p2p/orders", { ad_id: ad.id, fiat_amount: "1000", xmr_address: STAGENET("B") })).body;
+    const db = (baseEnv as unknown as { DB: D1Database }).DB;
+    expect(await arbiterHasWork(db)).toBe(true); // setup: armar el escrow
+    await db.prepare("UPDATE p2p_orders SET status = 'released' WHERE id != ?").bind(o.id).run();
+    for (const [status, work] of [["requested", false], ["awaiting_payment", false], ["paid", false], ["awaiting_deposit", true], ["releasing", true], ["refunding", true], ["resolving", true], ["cancelled", false]] as const) {
+      await db.prepare("UPDATE p2p_orders SET status = ? WHERE id = ?").bind(status, o.id).run();
+      expect(await arbiterHasWork(db), status).toBe(work);
+    }
   });
 
   it("cancelar antes del depósito devuelve el XMR al anuncio y cuenta en contra de quien cancela", async () => {
