@@ -39,7 +39,7 @@ faq:
   - q: "Ne kadar tutar?"
     a: "Alış ücretsizdir. Satıcı serbest bırakırken tutarın %0,5'ini XMR olarak, artı Monero ağ ücretini öder. Her ilan veren kendi fiyatını belirler."
   - q: "Sipariş başına limit nedir?"
-    a: "Sipariş başına 1000 USD veya karşılığı ve kullanıcı başına en fazla 3 açık sipariş."
+    a: "Sipariş başına üst sınır yok: her ilan kendi minimum ve maksimumunu belirler. Kullanıcı başına en fazla 3 açık sipariş."
   - q: "Satıcı yatırmazsa veya serbest bırakmazsa ne olur?"
     a: "30 dakika içinde yatırmazsa sipariş iptal edilir ve hiçbir şey ödememiş olursunuz, çünkü sohbet ve ödeme bilgileri kilitli kalır. Ödediyseniz ve serbest bırakmazsa 15 dakika sonra itiraz edebilirsiniz; destek kanıtları inceler ve emaneti haklı tarafla imzalar."
   - q: "LocalMonero alternatifi mi?"
@@ -98,7 +98,7 @@ Tam ipuçları [güvenlik](https://fiat.monerop2p.app/tr/safety/) sayfasında.
 |---|---|
 | Alış | Ücretsiz |
 | Satış | Serbest bırakırken tutarın %0,5'i XMR olarak, artı ağ ücreti |
-| Sipariş başına üst sınır | 1000 USD veya karşılığı |
+| Sipariş başına üst sınır | Yok (her ilan kendi sınırını koyar) |
 | Açık siparişler | Kullanıcı başına en fazla 3 |
 | Yatırma süresi | 30 dakika |
 | Onaylar | 10 (~20 dakika) |
@@ -122,7 +122,7 @@ Hayır. Hesabınız tarayıcınızda oluşturulan, bir şifre ve indirilebilir b
 Alış ücretsizdir. Satıcı serbest bırakırken %0,5, artı Monero ağ ücretini öder.
 
 ### Sipariş başına limit nedir?
-1000 USD veya karşılığı ve kullanıcı başına en fazla 3 açık sipariş.
+Sipariş başına üst sınır yok: her ilan kendi minimum ve maksimumunu belirler. Kullanıcı başına en fazla 3 açık sipariş.
 
 ### Satıcı yatırmazsa veya serbest bırakmazsa ne olur?
 30 dakika içinde yatırmazsa sipariş iptal edilir ve hiçbir şey ödememiş olursunuz. Ödediyseniz ve serbest bırakmazsa 15 dakika sonra itiraz edebilirsiniz ve destek kanıtlarla karar verir.

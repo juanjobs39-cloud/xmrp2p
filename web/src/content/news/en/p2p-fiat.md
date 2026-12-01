@@ -39,7 +39,7 @@ faq:
   - q: "How much does it cost?"
     a: "Buying is free. The seller pays 0.5% of the amount in XMR on release, plus the Monero network fee. Each advertiser sets their own price."
   - q: "What is the limit per order?"
-    a: "1000 USD or the equivalent per order, and up to 3 open orders per user."
+    a: "There is no cap per order: each ad sets its own minimum and maximum. Up to 3 open orders per user."
   - q: "What if the seller does not deposit or does not release?"
     a: "If they do not deposit within 30 minutes, the order is cancelled and you have paid nothing, because the chat and their payment details stay locked. If you paid and they do not release, you can appeal after 15 minutes; support reviews the proofs and signs the escrow with the party in the right."
   - q: "Is it a LocalMonero alternative?"
@@ -98,7 +98,7 @@ There are guides to buy XMR with [Zelle](https://fiat.monerop2p.app/en/buy-moner
 |---|---|
 | Buying | Free |
 | Selling | 0.5% of the amount in XMR, on release, plus the network fee |
-| Cap per order | 1000 USD or equivalent |
+| Cap per order | None (each ad sets its own) |
 | Open orders | Up to 3 per user |
 | Deposit window | 30 minutes |
 | Confirmations | 10 (~20 minutes) |
@@ -122,7 +122,7 @@ No. Your account is a key generated in your browser, protected with a password a
 Buying is free. The seller pays 0.5% on release, plus the Monero network fee.
 
 ### What is the limit per order?
-1000 USD or the equivalent, and up to 3 open orders per user.
+No cap per order: each ad sets its own minimum and maximum. Up to 3 open orders per user.
 
 ### What if the seller does not deposit or does not release?
 If they do not deposit within 30 minutes, the order is cancelled and you have paid nothing. If you paid and they do not release, you can appeal after 15 minutes and support decides with the proofs.

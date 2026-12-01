@@ -39,7 +39,7 @@ faq:
   - q: "Berapa biayanya?"
     a: "Membeli gratis. Penjual membayar 0,5% dari jumlah dalam XMR saat pelepasan, ditambah biaya jaringan Monero. Setiap pengiklan menentukan harganya sendiri."
   - q: "Berapa batas per order?"
-    a: "1000 USD atau setaranya per order, dan hingga 3 order terbuka per pengguna."
+    a: "Tidak ada batas per order: setiap iklan menetapkan minimum dan maksimumnya. Hingga 3 order terbuka per pengguna."
   - q: "Bagaimana jika penjual tidak menyetor atau tidak melepaskan?"
     a: "Jika mereka tidak menyetor dalam 30 menit, order dibatalkan dan Anda belum membayar apa pun, karena chat dan detail pembayaran tetap terkunci. Jika Anda sudah membayar dan mereka tidak melepaskan, Anda bisa banding setelah 15 menit; dukungan meninjau bukti dan menandatangani escrow bersama pihak yang benar."
   - q: "Apakah ini alternatif LocalMonero?"
@@ -98,7 +98,7 @@ Ada panduan membeli XMR dengan [Zelle](https://fiat.monerop2p.app/en/buy-monero-
 |---|---|
 | Membeli | Gratis |
 | Menjual | 0,5% dari jumlah dalam XMR, saat pelepasan, ditambah biaya jaringan |
-| Maksimum per order | 1000 USD atau setara |
+| Maksimum per order | Tanpa batas (ditetapkan tiap iklan) |
 | Order terbuka | Hingga 3 per pengguna |
 | Batas waktu setoran | 30 menit |
 | Konfirmasi | 10 (~20 menit) |
@@ -122,7 +122,7 @@ Tidak. Akun Anda adalah kunci yang dibuat di browser, dilindungi kata sandi dan 
 Membeli gratis. Penjual membayar 0,5% saat pelepasan, ditambah biaya jaringan Monero.
 
 ### Berapa batas per order?
-1000 USD atau setaranya, dan hingga 3 order terbuka per pengguna.
+Tanpa batas per order: setiap iklan menetapkan minimum dan maksimumnya. Hingga 3 order terbuka per pengguna.
 
 ### Bagaimana jika penjual tidak menyetor atau tidak melepaskan?
 Jika mereka tidak menyetor dalam 30 menit, order dibatalkan dan Anda belum membayar apa pun. Jika Anda sudah membayar dan mereka tidak melepaskan, Anda bisa banding setelah 15 menit dan dukungan memutuskan berdasarkan bukti.

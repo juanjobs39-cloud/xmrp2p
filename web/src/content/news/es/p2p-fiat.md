@@ -39,7 +39,7 @@ faq:
   - q: "¿Cuánto cuesta?"
     a: "Comprar no tiene comisión. El vendedor paga 0.5 % del monto en XMR al liberar, más la comisión de la red de Monero. El precio lo pone cada anunciante."
   - q: "¿Cuál es el límite por orden?"
-    a: "1000 USD o su equivalente por orden, y hasta 3 órdenes abiertas por usuario."
+    a: "No hay tope por orden: cada anuncio pone su mínimo y máximo. Hasta 3 órdenes abiertas por usuario."
   - q: "¿Qué pasa si el vendedor no deposita o no libera?"
     a: "Si no deposita en 30 minutos, la orden se cancela y tú no pagaste nada, porque el chat y sus datos de pago siguen cerrados. Si ya pagaste y no libera, abres una apelación a los 15 minutos; soporte revisa los comprobantes y firma el escrow con la parte que tiene la razón."
   - q: "¿Es una alternativa a LocalMonero?"
@@ -98,7 +98,7 @@ Hay guías para comprar XMR con [SPEI](https://fiat.monerop2p.app/es/comprar-mon
 |---|---|
 | Comprar | Gratis |
 | Vender | 0.5 % del monto en XMR, al liberar, más la comisión de red |
-| Tope por orden | 1000 USD o equivalente |
+| Tope por orden | Sin tope (lo pone cada anuncio) |
 | Órdenes abiertas | Hasta 3 por usuario |
 | Plazo de depósito | 30 minutos |
 | Confirmaciones | 10 (~20 minutos) |
@@ -122,7 +122,7 @@ No. Tu cuenta es una llave que genera tu navegador, protegida con contraseña y 
 Comprar es gratis. El vendedor paga 0.5 % al liberar, más la comisión de la red de Monero.
 
 ### ¿Cuál es el límite por orden?
-1000 USD o su equivalente, y hasta 3 órdenes abiertas por usuario.
+Sin tope por orden: cada anuncio pone su mínimo y máximo. Hasta 3 órdenes abiertas por usuario.
 
 ### ¿Qué pasa si el vendedor no deposita o no libera?
 Si no deposita en 30 minutos, la orden se cancela y tú no pagaste nada. Si ya pagaste y no libera, abres una apelación a los 15 minutos y soporte resuelve con los comprobantes.

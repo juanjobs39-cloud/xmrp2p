@@ -62,7 +62,7 @@ export async function handleAdmin(req: Request, env: P2PEnv, url: URL): Promise<
     if (req.method !== "PUT") throw new HttpError(405, "usa GET o PUT");
     const allowed: Record<string, (v: unknown) => string> = {
       fee_bps: (v) => intIn(v, 0, 300, "fee_bps"),
-      cap_usd: (v) => intIn(v, 10, 100000, "cap_usd"),
+      cap_usd: (v) => intIn(v, 0, 1000000, "cap_usd"), // 0 = sin tope
       deposit_window_min: (v) => intIn(v, 10, 240, "deposit_window_min"),
       dispute_after_min: (v) => intIn(v, 0, 240, "dispute_after_min"),
       blocked_methods: (v) => {

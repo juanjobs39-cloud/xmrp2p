@@ -39,7 +39,7 @@ faq:
   - q: "Quanto custa?"
     a: "Comprar é grátis. O vendedor paga 0,5 % do valor em XMR ao liberar, mais a taxa da rede Monero. Cada anunciante define seu preço."
   - q: "Qual é o limite por ordem?"
-    a: "1000 USD ou o equivalente por ordem, e até 3 ordens abertas por usuário."
+    a: "Não há limite por ordem: cada anúncio define mínimo e máximo. Até 3 ordens abertas por usuário."
   - q: "E se o vendedor não depositar ou não liberar?"
     a: "Se ele não depositar em 30 minutos, a ordem é cancelada e você não pagou nada, porque o chat e os dados de pagamento continuam bloqueados. Se você pagou e ele não libera, pode abrir uma apelação após 15 minutos; o suporte analisa os comprovantes e assina o escrow com a parte que tem razão."
   - q: "É uma alternativa ao LocalMonero?"
@@ -89,7 +89,7 @@ Guias: [comprar Monero com Pix](https://fiat.monerop2p.app/en/buy-monero-with-pi
 |---|---|
 | Comprar | Grátis |
 | Vender | 0,5 % do valor em XMR, ao liberar, mais a taxa da rede |
-| Limite por ordem | 1000 USD ou equivalente |
+| Limite por ordem | Sem limite (cada anúncio define o seu) |
 | Ordens abertas | Até 3 por usuário |
 | Prazo de depósito | 30 minutos |
 | Confirmações | 10 (~20 minutos) |
@@ -108,7 +108,7 @@ Não. Sua conta é uma chave gerada no navegador, protegida por senha e com back
 Comprar é grátis. O vendedor paga 0,5 % ao liberar, mais a taxa da rede Monero.
 
 ### Qual é o limite por ordem?
-1000 USD ou o equivalente, e até 3 ordens abertas por usuário.
+Sem limite por ordem: cada anúncio define mínimo e máximo. Até 3 ordens abertas por usuário.
 
 ### E se o vendedor não depositar ou não liberar?
 Sem depósito em 30 minutos, a ordem é cancelada e você não pagou nada. Se você pagou e ele não libera, abra uma apelação após 15 minutos.

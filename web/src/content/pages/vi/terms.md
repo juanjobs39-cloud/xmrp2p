@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 - **Atomic swap (USDT ↔ XMR).** Giao diện web và phần mềm mã nguồn mở để giao dịch với các đối tác độc lập (maker). Chúng tôi không phải một bên của giao dịch, không giữ tiền và không thể đảo ngược giao dịch.
 - **Sàn đổi tức thì (crypto ↔ XMR).** Chúng tôi lấy báo giá từ các sàn đối tác qua Trocador và tạo giao dịch cho bạn. Sàn bạn chọn nhận khoản nạp và gửi coin; trong vài phút sàn giữ tiền, không phải MoneroP2P.
-- **P2P Fiat (fiat.monerop2p.app).** Chợ giữa người với người để mua bán XMR bằng tiền địa phương. Mỗi lệnh dùng ký quỹ multisig Monero 2 trên 3 với trọng tài do MoneroP2P vận hành. Việc trả tiền diễn ra ngoài nền tảng. Mỗi lệnh tối đa 1000 USD hoặc tương đương. Tin đăng chính thức của MoneroP2P trên chợ này dùng sàn đổi tức thì.
+- **P2P Fiat (fiat.monerop2p.app).** Chợ giữa người với người để mua bán XMR bằng tiền địa phương. Mỗi lệnh dùng ký quỹ multisig Monero 2 trên 3 với trọng tài do MoneroP2P vận hành. Việc trả tiền diễn ra ngoài nền tảng. Không có giới hạn mỗi lệnh: mỗi tin đăng tự đặt mức tối thiểu và tối đa. Tin đăng chính thức của MoneroP2P trên chợ này dùng sàn đổi tức thì.
 
 ## Tình trạng thử nghiệm
 

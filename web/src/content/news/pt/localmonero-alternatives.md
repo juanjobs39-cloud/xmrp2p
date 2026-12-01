@@ -88,7 +88,7 @@ Funciona como você lembra: procura um anúncio na sua moeda, abre uma ordem, pa
 - **O chat e os dados de pagamento abrem depois do depósito.** Se o vendedor não depositar em 30 minutos, a ordem é cancelada e você não pagou nada.
 - **Sem KYC nem e-mail.** Sua conta é uma chave gerada pelo seu navegador, protegida por senha.
 - **Taxas claras.** Comprar não custa nada. O vendedor paga **0,5 %** ao liberar, mais a taxa da rede.
-- **Limites.** Até 1000 USD (ou o equivalente) por ordem e 3 ordens abertas por usuário.
+- **Limites.** Sem limite por ordem (cada anúncio define mínimo e máximo) e até 3 ordens abertas por usuário.
 - **Anúncios ativos.** Se o anunciante está offline e o anúncio dele aceita solicitações, sua ordem espera por ele (de 1 a 12 horas) e ele recebe um aviso; você não paga nada até o XMR estar no escrow. Os anúncios de quem está há mais de 24 horas sem se conectar ficam ocultos automaticamente (7 dias se aceitam solicitações).
 - **Apelações.** Se você pagou e o vendedor não libera, abre uma apelação após 15 minutos; o suporte analisa os comprovantes e assina com quem tem razão.
 

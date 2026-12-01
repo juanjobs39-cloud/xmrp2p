@@ -39,7 +39,7 @@ faq:
   - q: "Quanto costa?"
     a: "Comprare è gratis. Il venditore paga lo 0,5% dell'importo in XMR al rilascio, più la commissione della rete Monero. Ogni inserzionista fissa il proprio prezzo."
   - q: "Qual è il limite per ordine?"
-    a: "1000 USD o equivalente per ordine, e fino a 3 ordini aperti per utente."
+    a: "Nessun limite per ordine: ogni annuncio fissa minimo e massimo. Fino a 3 ordini aperti per utente."
   - q: "E se il venditore non deposita o non rilascia?"
     a: "Se non deposita entro 30 minuti, l'ordine si annulla e non hai pagato nulla, perché chat e dati di pagamento restano bloccati. Se hai pagato e non rilascia, puoi fare ricorso dopo 15 minuti; il supporto esamina le prove e firma l'escrow con la parte che ha ragione."
   - q: "È un'alternativa a LocalMonero?"
@@ -98,7 +98,7 @@ Ci sono guide per comprare XMR con [SEPA](https://fiat.monerop2p.app/it/buy-mone
 |---|---|
 | Comprare | Gratis |
 | Vendere | 0,5% dell'importo in XMR, al rilascio, più la commissione di rete |
-| Tetto per ordine | 1000 USD o equivalente |
+| Tetto per ordine | Nessuno (lo fissa ogni annuncio) |
 | Ordini aperti | Fino a 3 per utente |
 | Tempo per il deposito | 30 minuti |
 | Conferme | 10 (~20 minuti) |
@@ -122,7 +122,7 @@ No. Il tuo account è una chiave generata nel tuo browser, protetta da una passw
 Comprare è gratis. Il venditore paga lo 0,5% al rilascio, più la commissione della rete Monero.
 
 ### Qual è il limite per ordine?
-1000 USD o equivalente, e fino a 3 ordini aperti per utente.
+Nessun limite per ordine: ogni annuncio fissa minimo e massimo. Fino a 3 ordini aperti per utente.
 
 ### E se il venditore non deposita o non rilascia?
 Se non deposita entro 30 minuti, l'ordine si annulla e non hai pagato nulla. Se hai pagato e non rilascia, puoi fare ricorso dopo 15 minuti e il supporto decide con le prove.

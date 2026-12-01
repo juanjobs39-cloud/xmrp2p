@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 - **Swaps atômicos (USDT ↔ XMR).** Interface web e software de código aberto para trocar com contrapartes independentes (makers). Não somos parte da troca, não custodiamos fundos e não podemos reverter transações.
 - **Exchange instantânea (cripto ↔ XMR).** Pedimos cotações a exchanges parceiras pelo Trocador e criamos a troca para você. A exchange escolhida recebe seu depósito e envia as moedas; por alguns minutos ela guarda os fundos, não o MoneroP2P.
-- **P2P Fiat (fiat.monerop2p.app).** Mercado entre pessoas para comprar e vender XMR com dinheiro local. Cada ordem usa um escrow multisig 2 de 3 do Monero com um árbitro operado pelo MoneroP2P. O pagamento em dinheiro acontece fora da plataforma. Cada ordem tem limite de 1000 USD ou equivalente. O anúncio oficial do MoneroP2P nesse mercado usa a exchange instantânea.
+- **P2P Fiat (fiat.monerop2p.app).** Mercado entre pessoas para comprar e vender XMR com dinheiro local. Cada ordem usa um escrow multisig 2 de 3 do Monero com um árbitro operado pelo MoneroP2P. O pagamento em dinheiro acontece fora da plataforma. Não há limite por ordem: cada anúncio define seu mínimo e máximo. O anúncio oficial do MoneroP2P nesse mercado usa a exchange instantânea.
 
 ## Estado de testes
 

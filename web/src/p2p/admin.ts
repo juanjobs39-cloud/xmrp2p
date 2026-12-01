@@ -117,7 +117,7 @@ export async function adminSettings(app: P2PApp, body: HTMLElement) {
   const out = h("div");
   const num = (id: string, v: string) => h("input", { id, type: "text", inputMode: "decimal", value: v });
   const fee = num("adm-fee", String(Number(s.fee_bps ?? 50) / 100));
-  const cap = num("adm-cap", s.cap_usd ?? "1000");
+  const cap = num("adm-cap", s.cap_usd ?? "0");
   const dep = num("adm-dep", s.deposit_window_min ?? "30");
   const dis = num("adm-dis", s.dispute_after_min ?? "15");
   const blocked = h("input", { id: "adm-blocked", type: "text", value: (JSON.parse(s.blocked_methods ?? "[]") as string[]).join(", "), placeholder: "Western Union, …" });
@@ -173,7 +173,7 @@ export async function adminSettings(app: P2PApp, body: HTMLElement) {
       "section",
       { class: "card p2p-form" },
       h("h3", {}, app.t("Reglas del mercado", "Market rules")),
-      h("div", { class: "p2p-grid" }, app.field(app.t("Comisión del vendedor (%)", "Seller fee (%)"), fee, "0 – 3"), app.field(app.t("Tope por orden (USD)", "Cap per order (USD)"), cap)),
+      h("div", { class: "p2p-grid" }, app.field(app.t("Comisión del vendedor (%)", "Seller fee (%)"), fee, "0 – 3"), app.field(app.t("Tope por orden (USD, 0 = sin tope)", "Cap per order (USD, 0 = no cap)"), cap)),
       h("div", { class: "p2p-grid" }, app.field(app.t("Tiempo para depositar (min)", "Time to deposit (min)"), dep), app.field(app.t("Minutos antes de poder apelar", "Minutes before an appeal"), dis)),
       app.field(app.t("Métodos de pago bloqueados (separados por coma)", "Blocked payment methods (comma separated)"), blocked),
       h("p", {}, save),

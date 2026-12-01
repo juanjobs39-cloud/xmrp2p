@@ -20,7 +20,7 @@ faq:
   - q: "O que aconteceu com o LocalMonero?"
     a: "O LocalMonero fechou em 2024. O P2P Fiat do MoneroP2P cobre o mesmo uso, mas a plataforma não guarda o XMR: ele fica em um multisig 2 de 3."
   - q: "Há limites?"
-    a: "P2P Fiat: até 1000 USD ou equivalente por ordem. Troca de USDT: até 100 USDT por troca. As exchanges instantâneas têm seus próprios mínimos e máximos."
+    a: "P2P Fiat: sem limite por ordem, cada anúncio define mínimo e máximo. Troca de USDT: até 100 USDT por troca. As exchanges instantâneas têm seus próprios mínimos e máximos."
 howto:
   name: "Como comprar Monero (XMR) sem KYC"
   totalTime: PT45M
@@ -45,7 +45,7 @@ howto:
 | **Como** | Pessoa para pessoa, com escrow multisig 2 de 3 | Atomic swap: um contrato e seu navegador | Exchange instantânea via Trocador |
 | **Custódia** | Ninguém sozinho: 2 de 3 assinaturas | Sem custódia | A exchange, durante a troca |
 | **Taxa** | Comprar: 0 %. O vendedor paga 0,5 % | 0,5 % (paga o maker) + gás | A da exchange (inclusa na cotação) |
-| **Limite** | 1000 USD por ordem | 100 USDT por troca | Depende da exchange |
+| **Limite** | Definido por cada anúncio | 100 USDT por troca | Depende da exchange |
 
 ## 1. Comprar Monero P2P com Pix ou moeda local
 
@@ -82,6 +82,6 @@ Com o [P2P Fiat](https://fiat.monerop2p.app/pt/): você paga por Pix quando o XM
 Fechou em 2024. O P2P Fiat cobre o mesmo uso, com o XMR em um multisig 2 de 3.
 
 ### Há limites?
-P2P Fiat: 1000 USD por ordem. Troca de USDT: 100 USDT por troca.
+P2P Fiat: sem limite por ordem. Troca de USDT: 100 USDT por troca.
 
 Antes de comprar, leia o [aviso de riscos](/pt/risk-notice/). Novo no Monero? Comece por [este guia](/pt/guides/what-is-monero/).

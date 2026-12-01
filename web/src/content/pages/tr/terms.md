@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 - **Atomic swap'lar (USDT ↔ XMR).** Bağımsız karşı taraflarla (maker'lar) takas için web arayüzü ve açık kaynaklı yazılım. Takasın tarafı değiliz, fon tutmayız ve işlemleri geri alamayız.
 - **Anında takas (kripto ↔ XMR).** Trocador üzerinden ortak borsalardan fiyat alır ve takası sizin için oluştururuz. Seçtiğiniz borsa yatırdığınızı alır ve coinleri gönderir; birkaç dakika boyunca fonlar MoneroP2P'de değil, borsadadır.
-- **P2P Fiat (fiat.monerop2p.app).** Yerel parayla XMR alıp satmak için kişiden kişiye pazar. Her sipariş, MoneroP2P'nin işlettiği bir hakemle 3'te 2 Monero multisig emanet kullanır. Para ödemesi platform dışında yapılır. Her sipariş 1000 USD veya karşılığı ile sınırlıdır. MoneroP2P'nin bu pazardaki resmi ilanı anında takası kullanır.
+- **P2P Fiat (fiat.monerop2p.app).** Yerel parayla XMR alıp satmak için kişiden kişiye pazar. Her sipariş, MoneroP2P'nin işlettiği bir hakemle 3'te 2 Monero multisig emanet kullanır. Para ödemesi platform dışında yapılır. Sipariş başına üst sınır yoktur: her ilan kendi minimum ve maksimumunu belirler. MoneroP2P'nin bu pazardaki resmi ilanı anında takası kullanır.
 
 ## Test durumu
 

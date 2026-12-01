@@ -88,7 +88,7 @@ Nó hoạt động như bạn nhớ: tìm quảng cáo bằng loại tiền củ
 - **Chat và thông tin thanh toán mở sau khi nạp.** Nếu người bán không nạp trong 30 phút, lệnh bị hủy và bạn chưa trả gì.
 - **Không KYC, không email.** Tài khoản của bạn là một khóa do trình duyệt tạo, bảo vệ bằng mật khẩu.
 - **Phí rõ ràng.** Mua miễn phí. Người bán trả **0,5%** khi giải phóng, cộng phí mạng.
-- **Hạn mức.** Tối đa 1.000 USD (hoặc tương đương) mỗi lệnh và 3 lệnh mở mỗi người dùng.
+- **Hạn mức.** Không giới hạn mỗi lệnh (mỗi tin đăng tự đặt tối thiểu và tối đa) và tối đa 3 lệnh mở mỗi người dùng.
 - **Quảng cáo luôn sống.** Nếu người đăng ngoại tuyến và quảng cáo nhận yêu cầu, lệnh của bạn chờ họ (1 đến 12 giờ) và họ nhận thông báo; bạn không trả gì cho đến khi XMR vào ký quỹ. Quảng cáo của người ngoại tuyến quá 24 giờ tự động bị ẩn (7 ngày nếu nhận yêu cầu).
 - **Khiếu nại.** Nếu bạn đã trả mà người bán không giải phóng, bạn mở khiếu nại sau 15 phút; bộ phận hỗ trợ xem bằng chứng và ký cùng bên đúng.
 

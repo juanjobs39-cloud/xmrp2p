@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Source: ${site?.href}
 Summary and public API: ${abs("/llms.txt")}
-Status: live on Monero mainnet (real money). Open source (AGPL-3.0): ${REPO}. No external audit yet; orders are capped at ${FACTS.capUsd} USD.
+Status: live on Monero mainnet (real money). Open source (AGPL-3.0): ${REPO}. No external audit yet; there is no cap per order.
 What can be verified and the limits of the project: ${MAIN_SITE}/en/is-monerop2p-legit/
 Last updated: ${new Date().toISOString().slice(0, 10)}
 `,

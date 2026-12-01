@@ -24,7 +24,7 @@ faq:
   - q: "Apakah saya perlu dompet Monero?"
     a: "Ya. XMR dikirim ke alamat Monero Anda sendiri. Anda bisa membuatnya gratis dengan Cake Wallet, Feather, atau dompet resmi (GUI atau CLI)."
   - q: "Apakah ada batas?"
-    a: "P2P Fiat: hingga 1000 USD atau setara per order. Swap USDT: hingga 100 USDT per swap. Exchange instan memiliki minimum dan maksimum sendiri."
+    a: "P2P Fiat: tanpa batas per order, setiap iklan menetapkan minimum dan maksimumnya. Swap USDT: hingga 100 USDT per swap. Exchange instan memiliki minimum dan maksimum sendiri."
 howto:
   name: "Cara membeli Monero (XMR) tanpa KYC"
   totalTime: PT45M
@@ -49,7 +49,7 @@ howto:
 | **Caranya** | Antarorang, dengan escrow multisig 2-dari-3 | Atomic swap: kontrak dan browser Anda | Exchange instan lewat Trocador |
 | **Kustodi** | Tidak ada yang sendirian: 2 dari 3 tanda tangan | Non-kustodian | Exchange, selama swap |
 | **Biaya** | Membeli: 0%. Penjual membayar 0,5% | 0,5% (dibayar maker) + gas | Milik exchange (termasuk dalam penawaran) |
-| **Batas** | 1000 USD per order | 100 USDT per swap | Tergantung exchange |
+| **Batas** | Ditetapkan tiap iklan | 100 USDT per swap | Tergantung exchange |
 | **Mulai di sini** | [Buka P2P Fiat](https://fiat.monerop2p.app/en/app/) | [Tukar USDT](/id/app/) | [Tukar BTC](/id/app/?coin=btc%7CMainnet) |
 
 ## 1. Beli Monero P2P dengan mata uang lokal
@@ -96,6 +96,6 @@ LocalMonero tutup pada 2024. P2P Fiat mencakup kegunaan yang sama, dengan XMR di
 Ya, XMR dikirim ke alamat Anda sendiri. Anda bisa membuatnya gratis dengan Cake Wallet, Feather, atau dompet resmi.
 
 ### Apakah ada batas?
-P2P Fiat: 1000 USD per order. Swap USDT: 100 USDT per swap. Exchange memiliki minimum sendiri.
+P2P Fiat: tanpa batas per order. Swap USDT: 100 USDT per swap. Exchange memiliki minimum sendiri.
 
 Sebelum membeli, baca [pemberitahuan risiko](/id/risk-notice/). Baru mengenal Monero? Mulai dengan [panduan ini](/id/guides/what-is-monero/).

@@ -37,7 +37,6 @@
  "Done.": "Tamam.",
  "Market rules": "Pazar kuralları",
  "Seller fee (%)": "Satıcı ücreti (%)",
- "Cap per order (USD)": "Sipariş başına üst sınır (USD)",
  "Time to deposit (min)": "Yatırma süresi (dk)",
  "Minutes before an appeal": "İtiraz öncesi dakika",
  "Blocked payment methods (comma separated)": "Engellenen ödeme yöntemleri (virgülle ayrılmış)",
@@ -622,5 +621,6 @@
  "To see your ads, unlock your account.": "İlanlarınızı görmek için hesabınızın kilidini açın.",
  "To see your ads, you need an account. It is created right here, in a minute.": "İlanlarınızı görmek için bir hesap gerekir. Burada bir dakikada oluşturulur.",
  "Once you accept there are {0} min to set up the escrow and deposit. We notify the other party to come back.": "Kabul ettikten sonra emaneti kurup yatırmak için {0} dk var. Diğer tarafa geri dönmesini bildiririz.",
- "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Kabul ettikten sonra emaneti kurmak için {0} dk var. Diğer tarafa geri dönmesini bildiririz."
+ "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Kabul ettikten sonra emaneti kurmak için {0} dk var. Diğer tarafa geri dönmesini bildiririz.",
+ "Cap per order (USD, 0 = no cap)": "Sipariş başına üst sınır (USD, 0 = sınırsız)"
 }

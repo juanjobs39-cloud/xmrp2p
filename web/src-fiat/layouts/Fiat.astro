@@ -122,12 +122,12 @@ const nav: [RouteKey, string][] = [
         <p class="notice warn">
           {REAL
             ? t(
-                "⚠️ Dinero real. Tope de 1000 USD por orden. Las transacciones de cripto son irreversibles, el precio es volátil y tú eres responsable de cumplir las leyes de tu país.",
-                "⚠️ Real money. 1000 USD cap per order. Crypto transactions are irreversible, prices are volatile and you are responsible for complying with your country's laws.",
+                "⚠️ Dinero real. Las transacciones de cripto son irreversibles, el precio es volátil y tú eres responsable de cumplir las leyes de tu país.",
+                "⚠️ Real money. Crypto transactions are irreversible, prices are volatile and you are responsible for complying with your country's laws.",
               )
             : t(
-                "⚠️ Beta en red de prueba (Monero stagenet): no uses dinero real. Tope de 1000 USD por orden.",
-                "⚠️ Beta on the test network (Monero stagenet): do not use real money. 1000 USD cap per order.",
+                "⚠️ Beta en red de prueba (Monero stagenet): no uses dinero real.",
+                "⚠️ Beta on the test network (Monero stagenet): do not use real money.",
               )}{" "}
           <a href={legal.risks}>{t("Aviso de riesgos", "Risk notice")}</a>
         </p>

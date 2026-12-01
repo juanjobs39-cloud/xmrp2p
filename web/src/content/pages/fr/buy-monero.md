@@ -25,7 +25,7 @@ faq:
   - q: "Ai-je besoin d'un portefeuille Monero ?"
     a: "Oui. Le XMR est envoyé à ta propre adresse Monero. Tu peux en créer une gratuitement avec Cake Wallet, Feather ou le portefeuille officiel (GUI ou CLI)."
   - q: "Y a-t-il des limites ?"
-    a: "P2P Fiat : jusqu'à 1000 USD ou l'équivalent par ordre. Swap USDT : jusqu'à 100 USDT par swap. Les échanges instantanés ont leurs propres minimums et maximums."
+    a: "P2P Fiat : pas de plafond par ordre, chaque annonce fixe son minimum et son maximum. Swap USDT : jusqu'à 100 USDT par swap. Les échanges instantanés ont leurs propres minimums et maximums."
 howto:
   name: "Comment acheter du Monero (XMR) sans KYC"
   totalTime: PT45M
@@ -50,7 +50,7 @@ howto:
 | **Comment** | De personne à personne, avec séquestre multisig 2 sur 3 | Atomic swap : un contrat et ton navigateur | Échange instantané via Trocador |
 | **Garde des fonds** | Personne seul : 2 signatures sur 3 | Non custodial | La plateforme, pendant l'échange |
 | **Frais** | Achat : 0 %. Le vendeur paie 0,5 % | 0,5 % (payés par le maker) + gas | Ceux de la plateforme (inclus dans la cotation) |
-| **Limite** | 1000 USD par ordre | 100 USDT par swap | Selon la plateforme |
+| **Limite** | Fixé par chaque annonce | 100 USDT par swap | Selon la plateforme |
 | **Commencer** | [Ouvrir P2P Fiat](https://fiat.monerop2p.app/fr/app/) | [Échanger de l'USDT](/fr/app/) | [Échanger du BTC](/fr/app/?coin=btc%7CMainnet) |
 
 ## 1. Acheter du Monero en P2P avec la monnaie locale
@@ -97,6 +97,6 @@ Il a fermé en 2024. P2P Fiat couvre le même usage, avec le XMR dans un multisi
 Oui, le XMR va à ta propre adresse. Tu peux en créer une gratuitement avec Cake Wallet, Feather ou le portefeuille officiel.
 
 ### Y a-t-il des limites ?
-P2P Fiat : 1000 USD par ordre. Swap USDT : 100 USDT par swap. Les plateformes ont leurs propres minimums.
+P2P Fiat : pas de plafond par ordre. Swap USDT : 100 USDT par swap. Les plateformes ont leurs propres minimums.
 
 Avant d'acheter, lis l'[avertissement sur les risques](/fr/risk-notice/). Nouveau sur Monero ? Commence par [ce guide](/fr/guides/what-is-monero/).

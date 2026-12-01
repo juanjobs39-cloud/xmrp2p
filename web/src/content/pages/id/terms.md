@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 - **Atomic swap (USDT ↔ XMR).** Antarmuka web dan perangkat lunak sumber terbuka untuk bertukar dengan pihak independen (maker). Kami bukan pihak dalam pertukaran, tidak menyimpan dana, dan tidak dapat membatalkan transaksi.
 - **Tukar instan (kripto ↔ XMR).** Kami meminta penawaran dari exchange mitra lewat Trocador dan membuat pertukaran untuk Anda. Exchange yang Anda pilih menerima setoran dan mengirim koin; selama beberapa menit dana dipegang exchange, bukan MoneroP2P.
-- **P2P Fiat (fiat.monerop2p.app).** Pasar antarorang untuk membeli dan menjual XMR dengan uang lokal. Setiap order memakai escrow multisig Monero 2 dari 3 dengan arbiter yang dioperasikan MoneroP2P. Pembayaran uang terjadi di luar platform. Setiap order dibatasi 1000 USD atau setaranya. Iklan resmi MoneroP2P di pasar itu memakai tukar instan.
+- **P2P Fiat (fiat.monerop2p.app).** Pasar antarorang untuk membeli dan menjual XMR dengan uang lokal. Setiap order memakai escrow multisig Monero 2 dari 3 dengan arbiter yang dioperasikan MoneroP2P. Pembayaran uang terjadi di luar platform. Tidak ada batas per order: setiap iklan menetapkan minimum dan maksimumnya sendiri. Iklan resmi MoneroP2P di pasar itu memakai tukar instan.
 
 ## Status pengujian
 

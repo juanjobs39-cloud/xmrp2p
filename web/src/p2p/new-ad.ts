@@ -178,7 +178,7 @@ export async function newAdView(app: P2PApp) {
           ? h("p", { class: "notice warn" }, t("Tu precio se aleja más de 5% del mercado: tu anuncio quedará al fondo de la lista.", "Your price is more than 5% away from the market: your ad will sit at the bottom of the list."))
           : null,
     ));
-    const capFiat = mkt ? app.cfg.cap_usd * mkt.rate : null;
+    const capFiat = mkt && app.cfg.cap_usd > 0 ? app.cfg.cap_usd * mkt.rate : null;
     capHint.textContent = capFiat ? t(`Tope por orden: ${app.cfg.cap_usd} USD ≈ ${fmtFiat(Math.floor(capFiat), app.lang)} ${fiat.value}`, `Cap per order: ${app.cfg.cap_usd} USD ≈ ${fmtFiat(Math.floor(capFiat), app.lang)} ${fiat.value}`) : "";
     const a = Number(amount.value.replace(",", "."));
     const mx = Number(max.value.replace(",", "."));

@@ -108,7 +108,7 @@ describe("P2P Fiat", () => {
 
   it("catálogo: config, monedas, métodos sugeridos y precio en fiat", async () => {
     const cfg = await call("/v1/p2p/config");
-    expect(cfg.body).toMatchObject({ xmr_network: "stagenet", fee_bps: 50, cap_usd: 1000 });
+    expect(cfg.body).toMatchObject({ xmr_network: "stagenet", fee_bps: 50, cap_usd: 0 });
     const f = await call("/v1/p2p/fiats");
     expect(f.body.popular.slice(0, 3)).toEqual(["MXN", "USD", "EUR"]);
     expect(f.body.all.length).toBeGreaterThan(140);
@@ -288,14 +288,19 @@ describe("P2P Fiat", () => {
     expect((await call(`/v1/p2p/users/${seller.address}`)).body).toMatchObject({ orders_done: 0, completion_pct: 0 });
   });
 
-  it("tope de 1,000 USD por orden y métodos reversibles con historial mínimo", async () => {
+  it("sin tope por orden salvo que el admin ponga uno; métodos reversibles con historial mínimo", async () => {
     const seller = await newUser();
     const buyer = await newUser();
     const ad = (await signed(seller, "POST", "/v1/p2p/ads", sellAd({ max_fiat: "50000", amount_xmr: "10" }))).body;
     // 4000 MXN/XMR y 200 USD/XMR: 20,100 MXN ≈ 5.025 XMR ≈ 1,005 USD.
-    const big = await signed(buyer, "POST", "/v1/p2p/orders", { ad_id: ad.id, fiat_amount: "20100", xmr_address: STAGENET("B") });
+    const order = { ad_id: ad.id, fiat_amount: "20100", xmr_address: STAGENET("B") };
+    expect((await signed(admin, "PUT", "/v1/p2p/admin/settings", { cap_usd: 1000 })).status).toBe(200);
+    const big = await signed(buyer, "POST", "/v1/p2p/orders", order);
     expect(big.status).toBe(400);
     expect(big.body.error).toMatch(/1000 USD/);
+    expect((await signed(admin, "PUT", "/v1/p2p/admin/settings", { cap_usd: 0 })).status).toBe(200);
+    const ok = await signed(await newUser(), "POST", "/v1/p2p/orders", order);
+    expect(ok.status).toBe(201);
     const paypal = await signed(buyer, "POST", "/v1/p2p/orders", { ad_id: ad.id, fiat_amount: "500", method_index: 1, xmr_address: STAGENET("B") });
     expect(paypal.status).toBe(403);
     expect((await signed(buyer, "POST", "/v1/p2p/orders", { ad_id: ad.id, fiat_amount: "500", method_index: 0, xmr_address: MAINNET })).status).toBe(400);

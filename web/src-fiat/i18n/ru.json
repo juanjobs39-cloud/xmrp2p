@@ -3,7 +3,6 @@
  "How the 2-of-3 escrow works to buy and sell Monero": "Как работает эскроу 2 из 3 при покупке и продаже Monero",
  "Step by step: no-KYC account, ad, Monero multisig escrow, off-platform payment, release and appeals.": "Пошагово: аккаунт без KYC, объявление, мультисиг-эскроу Monero, оплата вне платформы, отпуск средств и апелляции.",
  "Fees and limits": "Комиссии и лимиты",
- "Buying Monero is free; sellers pay 0.5%. 1000 USD cap per order, deposit and payment windows.": "Покупать Monero бесплатно; продавец платит 0,5%. Лимит 1000 USD на ордер, сроки депозита и оплаты.",
  "Safety and common P2P scams": "Безопасность и частые схемы мошенничества в P2P",
  "How to buy and sell Monero P2P without falling for scams: reversible payments, fake screenshots, third-party payments and in-person meetings.": "Как покупать и продавать Monero P2P и не попасться мошенникам: отзывные платежи, поддельные скриншоты, платежи от третьих лиц и личные встречи.",
  "Frequently asked questions": "Частые вопросы",
@@ -44,7 +43,6 @@
  "Open market": "Открыть рынок",
  "Language": "Язык",
  "Breadcrumbs": "Навигационная цепочка",
- "⚠️ Real money. 1000 USD cap per order. Crypto transactions are irreversible, prices are volatile and you are responsible for complying with your country's laws.": "⚠️ Реальные деньги. Лимит 1000 USD на ордер. Криптотранзакции необратимы, цена волатильна, и вы обязаны соблюдать законы своей страны.",
  "Risk notice": "Предупреждение о рисках",
  "Countries": "Страны",
  "Terms of use": "Условия использования",
@@ -93,7 +91,6 @@
  "How much does it cost?": "Сколько это стоит?",
  "Buying is free. The seller pays 0.5% of the amount in XMR, plus the Monero network fee (cents). Each advertiser sets their own price, usually as a percentage over the market price.": "Покупка бесплатна. Продавец платит 0,5% суммы в XMR плюс комиссию сети Monero (центы). Каждый продавец задаёт свою цену, обычно как процент к рыночной.",
  "How much can I buy or sell?": "Сколько можно купить или продать?",
- "Up to the equivalent of 1000 USD per order and 3 open orders at a time. Each ad also has its own minimum and maximum.": "До эквивалента 1000 USD за ордер и 3 открытых ордера одновременно. У каждого объявления также есть свой минимум и максимум.",
  "When do I pay? What if the seller does not deposit?": "Когда платить? Что если продавец не внесёт депозит?",
  "You pay only when the app says the XMR is locked in the escrow (after 10 confirmations, about 20 minutes). If the seller does not deposit within 30 minutes, the order cancels itself and you lose nothing. A seller who misses 2 deposits in 24 hours gets their ads paused.": "Платите только когда приложение покажет, что XMR заблокирован в эскроу (после 10 подтверждений, около 20 минут). Если продавец не внесёт депозит за 30 минут, ордер отменяется сам, и вы ничего не теряете. У продавца, пропустившего 2 депозита за 24 часа, объявления приостанавливаются.",
  "I paid and the seller does not release. What do I do?": "Я заплатил, а продавец не отпускает XMR. Что делать?",
@@ -188,5 +185,10 @@
  "Safety and common scams": "Безопасность и частые схемы мошенничества",
  "Project": "Проект",
  "Open source": "Открытый код",
- "Buy and sell <em>Monero</em> for local money, person to person": "Покупайте и продавайте <em>Monero</em> за местные деньги, напрямую между людьми"
+ "Buy and sell <em>Monero</em> for local money, person to person": "Покупайте и продавайте <em>Monero</em> за местные деньги, напрямую между людьми",
+ "Buying Monero is free; sellers pay 0.5%. No cap per order: each ad sets its own minimum and maximum. Deposit and payment windows.": "Покупка Monero бесплатна; продавец платит 0,5%. Лимита на ордер нет: каждое объявление задаёт свой минимум и максимум. Сроки депозита и оплаты.",
+ "⚠️ Real money. Crypto transactions are irreversible, prices are volatile and you are responsible for complying with your country's laws.": "⚠️ Реальные деньги. Криптотранзакции необратимы, цена волатильна, и вы отвечаете за соблюдение законов своей страны.",
+ "There is no cap per order: each ad sets its own minimum and maximum. You can have up to 3 open orders at a time.": "Лимита на ордер нет: каждое объявление задаёт свой минимум и максимум. Одновременно можно держать до 3 открытых ордеров.",
+ "⚠️ Beta on the test network (Monero stagenet): do not use real money.": "⚠️ Бета в тестовой сети (Monero stagenet): не используйте реальные деньги.",
+ "No cap: each ad sets its own": "Без лимита: задаёт каждое объявление"
 }

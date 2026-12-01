@@ -88,7 +88,7 @@ Funciona como lo recuerdas: buscas un anuncio en tu moneda, abres una orden, pag
 - **El chat y los datos de pago se abren después del depósito.** Si el vendedor no deposita en 30 minutos, la orden se cancela y tú no pagaste nada.
 - **Sin KYC ni correo.** Tu cuenta es una llave que genera tu navegador, protegida con contraseña.
 - **Comisiones claras.** Comprar no cuesta nada. El vendedor paga **0.5 %** al liberar, más la comisión de la red.
-- **Límites.** Hasta 1000 USD (o su equivalente) por orden y 3 órdenes abiertas por usuario.
+- **Límites.** Sin tope por orden (cada anuncio pone su mínimo y máximo) y hasta 3 órdenes abiertas por usuario.
 - **Anuncios vivos.** Si el anunciante está fuera de línea y su anuncio acepta solicitudes, tu orden lo espera (de 1 a 12 horas) y le llega un aviso; no pagas nada hasta que el XMR esté en el escrow. Los anuncios de quien lleva más de 24 horas sin conectarse se ocultan solos (7 días si aceptan solicitudes).
 - **Apelaciones.** Si pagaste y el vendedor no libera, abres una apelación a los 15 minutos; soporte revisa los comprobantes y firma con quien tiene la razón.
 

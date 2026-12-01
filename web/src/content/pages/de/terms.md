@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 - **Atomic Swaps (USDT ↔ XMR).** Weboberfläche und Open-Source-Software zum Tausch mit unabhängigen Gegenparteien (Makern). Wir sind nicht Partei des Tauschs, verwahren keine Gelder und können keine Transaktionen rückgängig machen.
 - **Sofort-Exchange (Krypto ↔ XMR).** Wir holen Angebote von Partner-Börsen über Trocador ein und legen den Tausch für dich an. Die gewählte Börse erhält deine Einzahlung und sendet die Coins; einige Minuten lang hält sie die Gelder, nicht MoneroP2P.
-- **P2P Fiat (fiat.monerop2p.app).** Markt von Person zu Person, um XMR mit lokalem Geld zu kaufen und zu verkaufen. Jede Order nutzt ein 2-von-3-Multisig-Treuhandkonto in Monero mit einem Schlichter, den MoneroP2P betreibt. Die Geldzahlung läuft außerhalb der Plattform. Jede Order ist auf 1000 USD oder den Gegenwert begrenzt. Die offizielle Anzeige von MoneroP2P auf diesem Markt nutzt den Sofort-Exchange.
+- **P2P Fiat (fiat.monerop2p.app).** Markt von Person zu Person, um XMR mit lokalem Geld zu kaufen und zu verkaufen. Jede Order nutzt ein 2-von-3-Multisig-Treuhandkonto in Monero mit einem Schlichter, den MoneroP2P betreibt. Die Geldzahlung läuft außerhalb der Plattform. Es gibt keine Obergrenze pro Order: Jede Anzeige legt ihr Minimum und Maximum fest. Die offizielle Anzeige von MoneroP2P auf diesem Markt nutzt den Sofort-Exchange.
 
 ## Teststatus
 

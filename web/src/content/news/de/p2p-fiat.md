@@ -39,7 +39,7 @@ faq:
   - q: "Was kostet es?"
     a: "Kaufen ist kostenlos. Der Verkäufer zahlt bei der Freigabe 0,5 % des Betrags in XMR plus die Gebühr des Monero-Netzwerks. Jeder Anbieter legt seinen eigenen Preis fest."
   - q: "Was ist das Limit pro Order?"
-    a: "1000 USD oder Gegenwert pro Order und bis zu 3 offene Orders pro Nutzer."
+    a: "Keine Obergrenze pro Order: Jede Anzeige legt Minimum und Maximum fest. Bis zu 3 offene Orders pro Nutzer."
   - q: "Was, wenn der Verkäufer nicht einzahlt oder nicht freigibt?"
     a: "Wenn er nicht innerhalb von 30 Minuten einzahlt, wird die Order storniert und du hast nichts bezahlt, weil Chat und Zahlungsdaten gesperrt bleiben. Wenn du bezahlt hast und er nicht freigibt, kannst du nach 15 Minuten Einspruch einlegen; der Support prüft die Belege und signiert die Treuhand mit der Partei, die im Recht ist."
   - q: "Ist es eine LocalMonero-Alternative?"
@@ -98,7 +98,7 @@ Es gibt Anleitungen, um XMR mit [SEPA](https://fiat.monerop2p.app/de/buy-monero-
 |---|---|
 | Kaufen | Kostenlos |
 | Verkaufen | 0,5 % des Betrags in XMR, bei der Freigabe, plus Netzwerkgebühr |
-| Obergrenze pro Order | 1000 USD oder Gegenwert |
+| Obergrenze pro Order | Keine (legt jede Anzeige fest) |
 | Offene Orders | Bis zu 3 pro Nutzer |
 | Einzahlungsfenster | 30 Minuten |
 | Bestätigungen | 10 (~20 Minuten) |
@@ -122,7 +122,7 @@ Nein. Dein Konto ist ein Schlüssel, der in deinem Browser erzeugt wird, geschü
 Kaufen ist kostenlos. Der Verkäufer zahlt bei der Freigabe 0,5 % plus die Gebühr des Monero-Netzwerks.
 
 ### Was ist das Limit pro Order?
-1000 USD oder Gegenwert und bis zu 3 offene Orders pro Nutzer.
+Keine Obergrenze pro Order: Jede Anzeige legt Minimum und Maximum fest. Bis zu 3 offene Orders pro Nutzer.
 
 ### Was, wenn der Verkäufer nicht einzahlt oder nicht freigibt?
 Wenn er nicht innerhalb von 30 Minuten einzahlt, wird die Order storniert und du hast nichts bezahlt. Wenn du bezahlt hast und er nicht freigibt, kannst du nach 15 Minuten Einspruch einlegen, und der Support entscheidet anhand der Belege.

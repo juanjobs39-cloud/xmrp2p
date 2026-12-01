@@ -37,7 +37,6 @@
  "Done.": "Готово.",
  "Market rules": "Правила ринку",
  "Seller fee (%)": "Комісія продавця (%)",
- "Cap per order (USD)": "Ліміт на ордер (USD)",
  "Time to deposit (min)": "Час на депозит (хв)",
  "Minutes before an appeal": "Хвилин до апеляції",
  "Blocked payment methods (comma separated)": "Заблоковані способи оплати (через кому)",
@@ -622,5 +621,6 @@
  "To see your ads, unlock your account.": "Щоб побачити свої оголошення, розблокуйте акаунт.",
  "To see your ads, you need an account. It is created right here, in a minute.": "Щоб побачити свої оголошення, потрібен акаунт. Він створюється просто тут за хвилину.",
  "Once you accept there are {0} min to set up the escrow and deposit. We notify the other party to come back.": "Після прийняття є {0} хв, щоб налаштувати ескроу і внести депозит. Ми повідомимо іншу сторону повернутися.",
- "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Після прийняття є {0} хв, щоб налаштувати ескроу. Ми повідомимо іншу сторону повернутися."
+ "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Після прийняття є {0} хв, щоб налаштувати ескроу. Ми повідомимо іншу сторону повернутися.",
+ "Cap per order (USD, 0 = no cap)": "Ліміт на ордер (USD, 0 = без ліміту)"
 }

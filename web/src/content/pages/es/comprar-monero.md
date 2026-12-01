@@ -24,7 +24,7 @@ faq:
   - q: "¿Necesito una wallet de Monero?"
     a: "Sí. El XMR se envía a tu propia dirección de Monero. Puedes crear una gratis con Cake Wallet, Feather o la wallet oficial (GUI o CLI)."
   - q: "¿Hay límites?"
-    a: "P2P Fiat: hasta 1000 USD o equivalente por orden. Swap de USDT: hasta 100 USDT por swap. Los exchanges instantáneos tienen sus propios mínimos y máximos."
+    a: "P2P Fiat: sin tope por orden, cada anuncio pone su mínimo y máximo. Swap de USDT: hasta 100 USDT por swap. Los exchanges instantáneos tienen sus propios mínimos y máximos."
 howto:
   name: "Cómo comprar Monero (XMR) sin KYC"
   totalTime: PT45M
@@ -49,7 +49,7 @@ howto:
 | **Cómo** | De persona a persona, con escrow multisig 2 de 3 | Atomic swap: un contrato y tu navegador | Exchange instantáneo vía Trocador |
 | **Custodia** | Nadie solo: 2 de 3 firmas | Sin custodia | El exchange, durante el cambio |
 | **Comisión** | Comprar: 0 %. El vendedor paga 0.5 % | 0.5 % (la paga el maker) + gas | La del exchange (incluida en la cotización) |
-| **Límite** | 1000 USD por orden | 100 USDT por swap | Según el exchange |
+| **Límite** | Lo pone cada anuncio | 100 USDT por swap | Según el exchange |
 | **Empieza aquí** | [Abrir P2P Fiat](https://fiat.monerop2p.app/es/app/) | [Cambiar USDT](/es/app/) | [Cambiar BTC](/es/app/?coin=btc%7CMainnet) |
 
 ## 1. Comprar Monero P2P con tu moneda local
@@ -96,6 +96,6 @@ Cerró en 2024. P2P Fiat cubre lo mismo, con el XMR en un multisig 2 de 3 en vez
 Sí, el XMR llega a tu propia dirección. Puedes crearla gratis con Cake Wallet, Feather o la wallet oficial.
 
 ### ¿Hay límites?
-P2P Fiat: 1000 USD por orden. Swap de USDT: 100 USDT por swap. Los exchanges tienen sus propios mínimos.
+P2P Fiat: sin tope por orden. Swap de USDT: 100 USDT por swap. Los exchanges tienen sus propios mínimos.
 
 Antes de comprar, lee el [aviso de riesgos](/es/aviso-de-riesgos/). ¿Qué es Monero? Empieza por [esta guía](/es/guias/que-es-monero/).

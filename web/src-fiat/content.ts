@@ -84,7 +84,7 @@ export const REPO = "https://github.com/juanjobs39-cloud/xmrp2p";
 /** Cifras públicas (las mismas que devuelve /v1/p2p/config por defecto). */
 export const FACTS = {
   feePct: "0.5",
-  capUsd: 1000,
+  capUsd: 0, // sin tope por orden
   maxOpenOrders: 3,
   maxActiveAds: 10,
   depositWindowMin: 30,
@@ -617,8 +617,8 @@ export function faq(lang: L): { q: string; a: string }[] {
     {
       q: t("¿Cuánto puedo comprar o vender?", "How much can I buy or sell?"),
       a: t(
-        `Hasta el equivalente de ${f.capUsd} USD por orden y ${f.maxOpenOrders} órdenes abiertas a la vez. Cada anuncio tiene además su propio mínimo y máximo.`,
-        `Up to the equivalent of ${f.capUsd} USD per order and ${f.maxOpenOrders} open orders at a time. Each ad also has its own minimum and maximum.`,
+        `No hay tope por orden: cada anuncio pone su propio mínimo y máximo. Puedes tener hasta ${f.maxOpenOrders} órdenes abiertas a la vez.`,
+        `There is no cap per order: each ad sets its own minimum and maximum. You can have up to ${f.maxOpenOrders} open orders at a time.`,
       ),
     },
     {
@@ -708,10 +708,10 @@ export function faq(lang: L): { q: string; a: string }[] {
     {
       q: t("¿MoneroP2P Fiat es confiable?", "Is MoneroP2P Fiat legit?", "O MoneroP2P Fiat é confiável?", "Можно ли доверять MoneroP2P Fiat?"),
       a: t(
-        `Es de código abierto y el XMR de cada orden queda en un escrow multifirma 2 de 3 que nadie, tampoco nosotros, puede mover solo; eso se puede comprobar en el código publicado. Es un proyecto joven, sin auditoría externa y con pocos anuncios en algunas monedas, por eso cada orden tiene un tope de ${f.capUsd} USD. El pago en dinero ocurre fuera de la plataforma: sigue las reglas de seguridad y nunca operes por fuera.`,
-        `It is open source and each order's XMR sits in a 2-of-3 multisig escrow that nobody, including us, can move alone; you can check that in the published code. It is a young project with no external audit and few ads in some currencies, which is why each order is capped at ${f.capUsd} USD. The fiat payment happens outside the platform: follow the safety rules and never trade off-platform.`,
-        `É de código aberto e o XMR de cada ordem fica em um escrow multisig 2 de 3 que ninguém, nem nós, consegue mover sozinho; isso pode ser conferido no código publicado. É um projeto jovem, sem auditoria externa e com poucos anúncios em algumas moedas, por isso cada ordem tem limite de ${f.capUsd} USD. O pagamento em dinheiro acontece fora da plataforma: siga as regras de segurança e nunca negocie por fora.`,
-        `Код открыт, а XMR каждого ордера лежит в эскроу с мультиподписью 2 из 3, который никто, включая нас, не может перевести в одиночку; это можно проверить по опубликованному коду. Проект молодой, без внешнего аудита и с небольшим числом объявлений в некоторых валютах, поэтому каждый ордер ограничен ${f.capUsd} USD. Оплата фиатом происходит вне платформы: соблюдайте правила безопасности и никогда не проводите сделки на стороне.`,
+        `Es de código abierto y el XMR de cada orden queda en un escrow multifirma 2 de 3 que nadie, tampoco nosotros, puede mover solo; eso se puede comprobar en el código publicado. Es un proyecto joven, sin auditoría externa y con pocos anuncios en algunas monedas, así que empieza con un monto pequeño. El pago en dinero ocurre fuera de la plataforma: sigue las reglas de seguridad y nunca operes por fuera.`,
+        `It is open source and each order's XMR sits in a 2-of-3 multisig escrow that nobody, including us, can move alone; you can check that in the published code. It is a young project with no external audit and few ads in some currencies, so start with a small amount. The fiat payment happens outside the platform: follow the safety rules and never trade off-platform.`,
+        `É de código aberto e o XMR de cada ordem fica em um escrow multisig 2 de 3 que ninguém, nem nós, consegue mover sozinho; isso pode ser conferido no código publicado. É um projeto jovem, sem auditoria externa e com poucos anúncios em algumas moedas, então comece com um valor pequeno. O pagamento em dinheiro acontece fora da plataforma: siga as regras de segurança e nunca negocie por fora.`,
+        `Код открыт, а XMR каждого ордера лежит в эскроу с мультиподписью 2 из 3, который никто, включая нас, не может перевести в одиночку; это можно проверить по опубликованному коду. Проект молодой, без внешнего аудита и с небольшим числом объявлений в некоторых валютах, поэтому начните с небольшой суммы. Оплата фиатом происходит вне платформы: соблюдайте правила безопасности и никогда не проводите сделки на стороне.`,
       ),
     },
   ];

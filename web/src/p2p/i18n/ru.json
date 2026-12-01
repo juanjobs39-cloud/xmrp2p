@@ -37,7 +37,6 @@
  "Done.": "Готово.",
  "Market rules": "Правила рынка",
  "Seller fee (%)": "Комиссия продавца (%)",
- "Cap per order (USD)": "Лимит на ордер (USD)",
  "Time to deposit (min)": "Время на депозит (мин)",
  "Minutes before an appeal": "Минут до апелляции",
  "Blocked payment methods (comma separated)": "Заблокированные способы оплаты (через запятую)",
@@ -622,5 +621,6 @@
  "To see your ads, unlock your account.": "Чтобы увидеть свои объявления, разблокируйте аккаунт.",
  "To see your ads, you need an account. It is created right here, in a minute.": "Чтобы увидеть свои объявления, нужен аккаунт. Он создаётся прямо здесь за минуту.",
  "Once you accept there are {0} min to set up the escrow and deposit. We notify the other party to come back.": "После принятия есть {0} мин, чтобы настроить эскроу и внести депозит. Мы сообщим другой стороне вернуться.",
- "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "После принятия есть {0} мин, чтобы настроить эскроу. Мы сообщим другой стороне вернуться."
+ "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "После принятия есть {0} мин, чтобы настроить эскроу. Мы сообщим другой стороне вернуться.",
+ "Cap per order (USD, 0 = no cap)": "Лимит на ордер (USD, 0 = без лимита)"
 }

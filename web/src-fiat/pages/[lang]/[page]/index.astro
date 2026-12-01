@@ -40,7 +40,7 @@ if (kind.k === "info") {
     ],
     fees: [
       t("Comisiones y límites", "Fees and limits"),
-      t(`Comprar Monero es gratis; quien vende paga ${f.feePct}%. Tope de ${f.capUsd} USD por orden, plazos de depósito y de pago.`, `Buying Monero is free; sellers pay ${f.feePct}%. ${f.capUsd} USD cap per order, deposit and payment windows.`),
+      t(`Comprar Monero es gratis; quien vende paga ${f.feePct}%. Sin tope por orden: cada anuncio pone su mínimo y máximo. Plazos de depósito y de pago.`, `Buying Monero is free; sellers pay ${f.feePct}%. No cap per order: each ad sets its own minimum and maximum. Deposit and payment windows.`),
     ],
     safety: [
       t("Seguridad y estafas comunes en P2P", "Safety and common P2P scams"),
@@ -134,7 +134,7 @@ if (kind.k === "info" && kind.key === "how")
             <tr><th>{t("Comisión para quien compra", "Fee for buyers")}</th><td>0 %</td></tr>
             <tr><th>{t("Comisión para quien vende", "Fee for sellers")}</th><td>{f.feePct} % {t("del monto, en XMR, al liberar", "of the amount, in XMR, on release")}</td></tr>
             <tr><th>{t("Comisión de la red de Monero", "Monero network fee")}</th><td>{t("unos centavos de dólar; la paga el escrow", "a few cents; paid from the escrow")}</td></tr>
-            <tr><th>{t("Tope por orden", "Cap per order")}</th><td>{f.capUsd} USD {t("(o su equivalente)", "(or equivalent)")}</td></tr>
+            <tr><th>{t("Tope por orden", "Cap per order")}</th><td>{t("Sin tope: lo pone cada anuncio", "No cap: each ad sets its own")}</td></tr>
             <tr><th>{t("Órdenes abiertas a la vez", "Open orders at a time")}</th><td>{f.maxOpenOrders}</td></tr>
             <tr><th>{t("Anuncios activos por persona", "Active ads per person")}</th><td>{f.maxActiveAds}</td></tr>
             <tr><th>{t("Tiempo para depositar (vendedor)", "Time to deposit (seller)")}</th><td>{f.depositWindowMin} min</td></tr>

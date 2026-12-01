@@ -244,8 +244,9 @@ export async function createOrder(req: Request, env: P2PEnv, path: string): Prom
   const xmrPico = (BigInt(Math.round(Number(fiat) * 100)) * PICO) / BigInt(Math.round(price * 100));
   if (xmrPico <= 0n) throw new HttpError(400, "monto demasiado pequeño");
   const usdValue = (Number(xmrPico) / 1e12) * mkt.usd;
-  const cap = Number(s.cap_usd ?? 1000);
-  if (usdValue > cap) throw new HttpError(400, `el tope por orden es el equivalente a ${cap} USD`);
+  // Tope por orden en USD; 0 (o sin configurar) = sin tope.
+  const cap = Number(s.cap_usd ?? 0);
+  if (cap > 0 && usdValue > cap) throw new HttpError(400, `el tope por orden es el equivalente a ${cap} USD`);
   const feePico = (xmrPico * BigInt(s.fee_bps ?? 50) + 9_999n) / 10_000n;
 
   const address = requireXmrAddress(env, data.xmr_address, "xmr_address");

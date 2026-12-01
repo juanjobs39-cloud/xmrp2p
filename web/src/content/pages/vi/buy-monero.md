@@ -24,7 +24,7 @@ faq:
   - q: "Tôi có cần ví Monero không?"
     a: "Có. XMR được gửi đến địa chỉ Monero của chính bạn. Bạn có thể tạo miễn phí bằng Cake Wallet, Feather hoặc ví chính thức (GUI hoặc CLI)."
   - q: "Có giới hạn không?"
-    a: "P2P Fiat: tối đa 1000 USD hoặc tương đương mỗi lệnh. Đổi USDT: tối đa 100 USDT mỗi lần. Các sàn tức thì có mức tối thiểu và tối đa riêng."
+    a: "P2P Fiat: không giới hạn mỗi lệnh, mỗi tin đăng tự đặt tối thiểu và tối đa. Đổi USDT: tối đa 100 USDT mỗi lần. Các sàn tức thì có mức tối thiểu và tối đa riêng."
 howto:
   name: "Cách mua Monero (XMR) không KYC"
   totalTime: PT45M
@@ -49,7 +49,7 @@ howto:
 | **Cách thức** | Giữa người với người, có ký quỹ multisig 2-trên-3 | Atomic swap: một hợp đồng và trình duyệt của bạn | Sàn tức thì qua Trocador |
 | **Lưu ký** | Không ai một mình: cần 2 trên 3 chữ ký | Không lưu ký | Sàn giữ trong lúc hoán đổi |
 | **Phí** | Mua: 0%. Người bán trả 0,5% | 0,5% (maker trả) + gas | Phí của sàn (đã gồm trong báo giá) |
-| **Giới hạn** | 1000 USD mỗi lệnh | 100 USDT mỗi lần | Tùy sàn |
+| **Giới hạn** | Do từng tin đăng đặt | 100 USDT mỗi lần | Tùy sàn |
 | **Bắt đầu** | [Mở P2P Fiat](https://fiat.monerop2p.app/en/app/) | [Đổi USDT](/vi/app/) | [Đổi BTC](/vi/app/?coin=btc%7CMainnet) |
 
 ## 1. Mua Monero P2P bằng tiền địa phương
@@ -96,6 +96,6 @@ LocalMonero đóng cửa năm 2024. P2P Fiat đáp ứng cùng nhu cầu, với 
 Có, XMR được gửi đến địa chỉ của chính bạn. Bạn có thể tạo miễn phí bằng Cake Wallet, Feather hoặc ví chính thức.
 
 ### Có giới hạn không?
-P2P Fiat: 1000 USD mỗi lệnh. Đổi USDT: 100 USDT mỗi lần. Các sàn có mức tối thiểu riêng.
+P2P Fiat: không giới hạn mỗi lệnh. Đổi USDT: 100 USDT mỗi lần. Các sàn có mức tối thiểu riêng.
 
 Trước khi mua, hãy đọc [cảnh báo rủi ro](/vi/risk-notice/). Mới biết đến Monero? Bắt đầu với [hướng dẫn này](/vi/guides/what-is-monero/).

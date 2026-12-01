@@ -88,7 +88,7 @@ LocalMonero était **le marché P2P le plus utilisé pour Monero** : il mettait 
 - **Le chat et les coordonnées de paiement s'ouvrent après le dépôt.** Si le vendeur ne dépose pas dans les 30 minutes, l'ordre est annulé et tu n'as rien payé.
 - **Sans KYC ni e-mail.** Ton compte est une clé générée par ton navigateur, protégée par un mot de passe.
 - **Frais clairs.** Acheter est gratuit. Le vendeur paie **0,5 %** à la libération, plus les frais de réseau.
-- **Limites.** Jusqu'à 1 000 USD (ou l'équivalent) par ordre et 3 ordres ouverts par utilisateur.
+- **Limites.** Pas de plafond par ordre (chaque annonce fixe son minimum et son maximum) et jusqu'à 3 ordres ouverts par utilisateur.
 - **Annonces actives.** Si l'annonceur est hors ligne et que son annonce accepte les demandes, ton ordre l'attend (1 à 12 heures) et il reçoit une notification ; tu ne paies rien tant que le XMR n'est pas dans le séquestre. Les annonces de quiconque est hors ligne depuis plus de 24 heures sont masquées automatiquement (7 jours si elles acceptent les demandes).
 - **Appels.** Si tu as payé et que le vendeur ne libère pas, tu fais appel après 15 minutes ; le support examine les preuves et signe avec celui qui a raison.
 

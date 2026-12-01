@@ -88,7 +88,7 @@ Hatırladığınız gibi çalışır: para biriminizde bir ilan bulur, bir sipar
 - **Sohbet ve ödeme bilgileri yatırmadan sonra açılır.** Satıcı 30 dakika içinde yatırmazsa sipariş iptal edilir ve hiçbir şey ödememiş olursunuz.
 - **KYC veya e-posta yok.** Hesabınız tarayıcınızın oluşturduğu, bir şifreyle korunan bir anahtardır.
 - **Net ücretler.** Alış ücretsizdir. Satıcı serbest bırakırken **%0,5**, artı ağ ücretini öder.
-- **Limitler.** Sipariş başına 1.000 USD'ye (veya karşılığına) kadar ve kullanıcı başına 3 açık sipariş.
+- **Limitler.** Sipariş başına üst sınır yok (her ilan kendi minimum ve maksimumunu belirler) ve kullanıcı başına en fazla 3 açık sipariş.
 - **Canlı ilanlar.** İlan veren çevrimdışıysa ve ilanı talepleri kabul ediyorsa siparişiniz onu bekler (1 ila 12 saat) ve ona bildirim gider; XMR emanete girene kadar hiçbir şey ödemezsiniz. 24 saatten fazla çevrimdışı olanların ilanları otomatik olarak gizlenir (talep kabul ediyorlarsa 7 gün).
 - **İtirazlar.** Ödediyseniz ve satıcı serbest bırakmazsa 15 dakika sonra itiraz açarsınız; destek kanıtları inceler ve haklı olanla imzalar.
 

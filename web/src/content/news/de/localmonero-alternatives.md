@@ -88,7 +88,7 @@ Es funktioniert, wie du es kennst: Du findest eine Anzeige in deiner Währung, �
 - **Chat und Zahlungsdaten öffnen sich nach der Einzahlung.** Wenn der Verkäufer nicht innerhalb von 30 Minuten einzahlt, wird die Order storniert und du hast nichts bezahlt.
 - **Kein KYC, keine E-Mail.** Dein Konto ist ein Schlüssel, den dein Browser erzeugt, geschützt mit einem Passwort.
 - **Klare Gebühren.** Kaufen ist kostenlos. Der Verkäufer zahlt bei der Freigabe **0,5 %** plus Netzwerkgebühr.
-- **Limits.** Bis zu 1.000 USD (oder Gegenwert) pro Order und 3 offene Orders pro Nutzer.
+- **Limits.** Keine Obergrenze pro Order (jede Anzeige legt Minimum und Maximum fest) und bis zu 3 offene Orders pro Nutzer.
 - **Aktive Anzeigen.** Wenn der Anbieter offline ist und seine Anzeige Anfragen annimmt, wartet deine Order auf ihn (1 bis 12 Stunden), und er bekommt eine Benachrichtigung; du zahlst nichts, bis das XMR in der Treuhand liegt. Anzeigen von allen, die länger als 24 Stunden offline sind, werden automatisch ausgeblendet (7 Tage, wenn sie Anfragen annehmen).
 - **Einsprüche.** Wenn du bezahlt hast und der Verkäufer nicht freigibt, legst du nach 15 Minuten Einspruch ein; der Support prüft die Belege und signiert mit der Partei, die im Recht ist.
 

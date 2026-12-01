@@ -39,7 +39,7 @@ faq:
   - q: "Combien ça coûte ?"
     a: "Acheter est gratuit. Le vendeur paie 0,5 % du montant en XMR à la libération, plus les frais du réseau Monero. Chaque annonceur fixe son propre prix."
   - q: "Quelle est la limite par ordre ?"
-    a: "1000 USD ou l'équivalent par ordre, et jusqu'à 3 ordres ouverts par utilisateur."
+    a: "Pas de plafond par ordre : chaque annonce fixe son minimum et son maximum. Jusqu'à 3 ordres ouverts par utilisateur."
   - q: "Et si le vendeur ne dépose pas ou ne libère pas ?"
     a: "S'il ne dépose pas dans les 30 minutes, l'ordre est annulé et tu n'as rien payé, car le chat et ses coordonnées de paiement restent verrouillés. Si tu as payé et qu'il ne libère pas, tu peux faire appel après 15 minutes ; le support examine les preuves et signe le séquestre avec la partie qui a raison."
   - q: "Est-ce une alternative à LocalMonero ?"
@@ -98,7 +98,7 @@ Il y a des guides pour acheter du XMR avec [SEPA](https://fiat.monerop2p.app/fr/
 |---|---|
 | Acheter | Gratuit |
 | Vendre | 0,5 % du montant en XMR, à la libération, plus les frais de réseau |
-| Plafond par ordre | 1000 USD ou l'équivalent |
+| Plafond par ordre | Aucun (chaque annonce fixe le sien) |
 | Ordres ouverts | Jusqu'à 3 par utilisateur |
 | Délai de dépôt | 30 minutes |
 | Confirmations | 10 (~20 minutes) |
@@ -122,7 +122,7 @@ Non. Ton compte est une clé générée dans ton navigateur, protégée par un m
 Acheter est gratuit. Le vendeur paie 0,5 % à la libération, plus les frais du réseau Monero.
 
 ### Quelle est la limite par ordre ?
-1000 USD ou l'équivalent, et jusqu'à 3 ordres ouverts par utilisateur.
+Pas de plafond par ordre : chaque annonce fixe son minimum et son maximum. Jusqu'à 3 ordres ouverts par utilisateur.
 
 ### Et si le vendeur ne dépose pas ou ne libère pas ?
 S'il ne dépose pas dans les 30 minutes, l'ordre est annulé et tu n'as rien payé. Si tu as payé et qu'il ne libère pas, tu peux faire appel après 15 minutes et le support décide avec les preuves.

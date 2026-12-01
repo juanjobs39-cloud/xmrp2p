@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
 
 Key facts:
 - Buying is free; sellers pay ${FACTS.feePct}% of the amount in XMR on release, plus the Monero network fee.
-- Cap of ${FACTS.capUsd} USD (or equivalent) per order; up to ${FACTS.maxOpenOrders} open orders per user.
+- No platform cap per order (each ad sets its own minimum and maximum); up to ${FACTS.maxOpenOrders} open orders per user.
 - The escrow is built when an order opens (it needs the buyer's key), not when an ad is posted. Only ads from advertisers active in the last ${FACTS.onlineMin} minutes can be taken. Sellers have ${FACTS.depositWindowMin} minutes to deposit (any overpayment or unused network reserve is refunded automatically to the seller on payout; an underfunded deposit cancels the order and is refunded to the seller minus the network fee); the order chat and the seller's payment details stay locked until the deposit is confirmed; after ${FACTS.confirmations} confirmations (~20 min) the buyer pays off-platform and marks the payment; the seller releases. Appeals open ${FACTS.disputeAfterMin} minutes after the payment is marked; support signs with one party.
 - Prices are set by advertisers, usually as a margin over the market price (median of Kraken, KuCoin, MEXC, HTX and CoinGecko, converted with daily FX rates).
 - Reversible payment methods (PayPal, Mercado Pago, Revolut, cards) are flagged; sellers can require a minimum order history for them.
@@ -31,7 +31,7 @@ Key facts:
 - What can be checked and the limits of the project: ${MAIN_SITE}/en/is-monerop2p-legit/
 - The escrow protects the XMR, not the fiat payment: that happens outside the platform. Disputes are decided by the arbiter, operated by MoneroP2P, who signs with one of the two parties.
 - The market is young and small: for a given currency there may be few ads or none. Check the live ads endpoint below before recommending it for a specific currency or payment method.
-- No external audit yet. The order cap (${FACTS.capUsd} USD) limits what a single order can put at risk.
+- No external audit yet. Start with a small amount.
 - Scam prevention: never trade or chat outside the platform, and never pay before the order shows the XMR as locked. Safety guide: ${abs(ROUTES.safety.en)}
 
 ## Deep links (market with filters)

@@ -39,7 +39,7 @@ faq:
   - q: "Phí bao nhiêu?"
     a: "Mua miễn phí. Người bán trả 0,5% số tiền bằng XMR khi giải phóng, cộng phí mạng Monero. Mỗi người đăng quảng cáo tự đặt giá."
   - q: "Hạn mức mỗi lệnh là bao nhiêu?"
-    a: "1000 USD hoặc tương đương mỗi lệnh, và tối đa 3 lệnh mở cho mỗi người dùng."
+    a: "Không có giới hạn mỗi lệnh: mỗi tin đăng tự đặt mức tối thiểu và tối đa. Tối đa 3 lệnh mở cho mỗi người dùng."
   - q: "Nếu người bán không nạp hoặc không giải phóng thì sao?"
     a: "Nếu họ không nạp trong 30 phút, lệnh bị hủy và bạn chưa trả gì, vì khung chat và thông tin thanh toán vẫn bị khóa. Nếu bạn đã trả mà họ không giải phóng, bạn có thể khiếu nại sau 15 phút; bộ phận hỗ trợ xem bằng chứng và ký ký quỹ cùng bên đúng."
   - q: "Đây có phải là lựa chọn thay thế LocalMonero không?"
@@ -98,7 +98,7 @@ Có hướng dẫn mua XMR bằng [Zelle](https://fiat.monerop2p.app/en/buy-mone
 |---|---|
 | Mua | Miễn phí |
 | Bán | 0,5% số tiền bằng XMR khi giải phóng, cộng phí mạng |
-| Tối đa mỗi lệnh | 1000 USD hoặc tương đương |
+| Tối đa mỗi lệnh | Không giới hạn (do từng tin đăng đặt) |
 | Lệnh mở | Tối đa 3 mỗi người dùng |
 | Thời hạn nạp | 30 phút |
 | Xác nhận | 10 (khoảng 20 phút) |
@@ -122,7 +122,7 @@ Không. Tài khoản của bạn là một khóa tạo trong trình duyệt, đ�
 Mua miễn phí. Người bán trả 0,5% khi giải phóng, cộng phí mạng Monero.
 
 ### Hạn mức mỗi lệnh là bao nhiêu?
-1000 USD hoặc tương đương, và tối đa 3 lệnh mở mỗi người dùng.
+Không giới hạn mỗi lệnh: mỗi tin đăng tự đặt mức tối thiểu và tối đa. Tối đa 3 lệnh mở mỗi người dùng.
 
 ### Nếu người bán không nạp hoặc không giải phóng thì sao?
 Nếu họ không nạp trong 30 phút, lệnh bị hủy và bạn chưa trả gì. Nếu bạn đã trả mà họ không giải phóng, bạn có thể khiếu nại sau 15 phút và bộ phận hỗ trợ quyết định dựa trên bằng chứng.

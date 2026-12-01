@@ -24,7 +24,7 @@ faq:
   - q: "Monero cüzdanına ihtiyacım var mı?"
     a: "Evet. XMR kendi Monero adresinize gönderilir. Cake Wallet, Feather veya resmi cüzdanla (GUI veya CLI) ücretsiz oluşturabilirsiniz."
   - q: "Limitler var mı?"
-    a: "P2P Fiat: sipariş başına 1000 USD veya karşılığına kadar. USDT takası: takas başına 100 USDT'ye kadar. Anlık borsaların kendi minimum ve maksimumları vardır."
+    a: "P2P Fiat: sipariş başına üst sınır yok, her ilan kendi minimum ve maksimumunu belirler. USDT takası: takas başına 100 USDT'ye kadar. Anlık borsaların kendi minimum ve maksimumları vardır."
 howto:
   name: "KYC'siz Monero (XMR) nasıl alınır"
   totalTime: PT45M
@@ -49,7 +49,7 @@ howto:
 | **Nasıl** | Kişiden kişiye, 3'te 2 multisig emanetle | Atomic swap: bir sözleşme ve tarayıcınız | Trocador üzerinden anlık borsa |
 | **Saklama** | Tek başına kimse: 3 imzadan 2'si | Saklamasız | Takas sırasında borsa |
 | **Ücret** | Alım: %0. Satıcı %0,5 öder | %0,5 (maker öder) + gas | Borsanınki (teklife dahil) |
-| **Limit** | Sipariş başına 1000 USD | Takas başına 100 USDT | Borsaya bağlı |
+| **Limit** | Her ilan belirler | Takas başına 100 USDT | Borsaya bağlı |
 | **Buradan başlayın** | [P2P Fiat'ı aç](https://fiat.monerop2p.app/tr/app/) | [USDT takas et](/tr/app/) | [BTC takas et](/tr/app/?coin=btc%7CMainnet) |
 
 ## 1. Yerel parayla P2P Monero alın
@@ -96,6 +96,6 @@ Arbitrum'da USDT'niz varsa atomic swap (%0,5'i maker öder, artı gas). P2P Fiat
 Evet, XMR kendi adresinize gider. Cake Wallet, Feather veya resmi cüzdanla ücretsiz oluşturabilirsiniz.
 
 ### Limitler var mı?
-P2P Fiat: sipariş başına 1000 USD. USDT takası: takas başına 100 USDT. Borsaların kendi minimumları vardır.
+P2P Fiat: sipariş başına üst sınır yok. USDT takası: takas başına 100 USDT. Borsaların kendi minimumları vardır.
 
 Satın almadan önce [risk bildirimini](/tr/risk-notice/) okuyun. Monero'da yeni misiniz? [Bu rehberle](/tr/guides/what-is-monero/) başlayın.

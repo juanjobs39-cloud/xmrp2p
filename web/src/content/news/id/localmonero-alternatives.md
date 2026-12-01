@@ -88,7 +88,7 @@ Cara kerjanya seperti yang Anda ingat: cari iklan dalam mata uang Anda, buka ord
 - **Chat dan detail pembayaran terbuka setelah setoran.** Jika penjual tidak menyetor dalam 30 menit, order dibatalkan dan Anda belum membayar apa pun.
 - **Tanpa KYC atau email.** Akun Anda adalah kunci yang dibuat browser, dilindungi kata sandi.
 - **Biaya jelas.** Membeli gratis. Penjual membayar **0,5%** saat pelepasan, ditambah biaya jaringan.
-- **Batas.** Hingga 1.000 USD (atau setara) per order dan 3 order terbuka per pengguna.
+- **Batas.** Tanpa batas per order (setiap iklan menetapkan minimum dan maksimumnya) dan hingga 3 order terbuka per pengguna.
 - **Iklan tetap hidup.** Jika pengiklan offline dan iklannya menerima permintaan, order Anda menunggu mereka (1 sampai 12 jam) dan mereka mendapat notifikasi; Anda tidak membayar apa pun sampai XMR di escrow. Iklan dari siapa pun yang offline lebih dari 24 jam disembunyikan otomatis (7 hari jika menerima permintaan).
 - **Banding.** Jika Anda sudah membayar dan penjual tidak melepaskan, Anda membuka banding setelah 15 menit; dukungan meninjau bukti dan menandatangani bersama pihak yang benar.
 

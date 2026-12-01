@@ -37,7 +37,6 @@
  "Done.": "Fatto.",
  "Market rules": "Regole del mercato",
  "Seller fee (%)": "Commissione venditore (%)",
- "Cap per order (USD)": "Tetto per ordine (USD)",
  "Time to deposit (min)": "Tempo per depositare (min)",
  "Minutes before an appeal": "Minuti prima di un ricorso",
  "Blocked payment methods (comma separated)": "Metodi di pagamento bloccati (separati da virgola)",
@@ -622,5 +621,6 @@
  "To see your ads, unlock your account.": "Per vedere i tuoi annunci, sblocca il tuo account.",
  "To see your ads, you need an account. It is created right here, in a minute.": "Per vedere i tuoi annunci, ti serve un account. Si crea qui, in un minuto.",
  "Once you accept there are {0} min to set up the escrow and deposit. We notify the other party to come back.": "Dopo l’accettazione ci sono {0} min per impostare l’escrow e depositare. Avvisiamo l’altra parte di tornare.",
- "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Dopo l’accettazione ci sono {0} min per impostare l’escrow. Avvisiamo l’altra parte di tornare."
+ "Once you accept there are {0} min to set up the escrow. We notify the other party to come back.": "Dopo l’accettazione ci sono {0} min per impostare l’escrow. Avvisiamo l’altra parte di tornare.",
+ "Cap per order (USD, 0 = no cap)": "Limite per ordine (USD, 0 = nessuno)"
 }
