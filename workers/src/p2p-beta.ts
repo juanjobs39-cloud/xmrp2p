@@ -9,6 +9,7 @@ import api, { MakerInbox, P2POrderRoom, SwapRoom } from "./api/index";
 import { p2pEnabled, sweepOrders } from "./api/p2p/index";
 import { sendAdAlerts } from "./api/p2p/alerts";
 import { arbiterHasWork } from "./api/p2p/admin";
+import { now } from "./api/p2p/common";
 import { setupWebhook } from "./api/p2p/telegram";
 import type { P2PEnv } from "./api/p2p/common";
 import type { Env } from "./api/env";
@@ -46,10 +47,31 @@ export class ArbiterContainer extends Container<BetaEnv> {
   }
 }
 
+/** Tiempo (s) sin hablar con la API tras el que se apaga el árbitro si ya no hay órdenes que lo necesiten. */
+const ARBITER_IDLE_S = 10 * 60;
+
+/**
+ * Apaga el contenedor cuando no hay trabajo. sleepAfter no basta: el temporizador vive en memoria del
+ * Durable Object y se reinicia cada vez que este se recrea, así que en la práctica el contenedor no se dormía.
+ * Solo se apaga una vez (marca arbiter_asleep) y si el árbitro lleva ARBITER_IDLE_S sin llamar a la API,
+ * para no cortarlo a media tarea; su estado ya está guardado en la API después de cada paso.
+ */
+async function sleepArbiter(env: BetaEnv) {
+  const rows = await env.DB.prepare("SELECT key, value FROM p2p_settings WHERE key IN ('arbiter_seen', 'arbiter_asleep')").all<{ key: string; value: string }>();
+  const s = Object.fromEntries(rows.results.map((r) => [r.key, r.value]));
+  if (s.arbiter_asleep === "1") return;
+  if (s.arbiter_seen && now() - Number(s.arbiter_seen) < ARBITER_IDLE_S) return;
+  // destroy (SIGKILL): node corre como PID 1 y no atiende SIGTERM.
+  await getContainer(env.ARBITER, "arbiter").destroy().catch((e) => console.log("árbitro ya estaba apagado:", String(e)));
+  await env.DB.prepare("INSERT INTO p2p_settings (key, value) VALUES ('arbiter_asleep', '1') ON CONFLICT(key) DO UPDATE SET value = excluded.value").run();
+  console.log("árbitro apagado: sin órdenes activas");
+}
+
 /** Despierta al árbitro (una sola instancia) para que revise sus tareas, solo si hay órdenes que lo necesiten. */
 async function wakeArbiter(env: BetaEnv) {
   if (!env.P2P_ARBITER_TOKEN || !env.ARBITER_STATE_KEY) return console.log("árbitro sin secretos: no se despierta");
-  if (!(await arbiterHasWork(env.DB))) return;
+  if (!(await arbiterHasWork(env.DB))) return sleepArbiter(env);
+  await env.DB.prepare("INSERT INTO p2p_settings (key, value) VALUES ('arbiter_asleep', '0') ON CONFLICT(key) DO UPDATE SET value = excluded.value").run();
   const r = await getContainer(env.ARBITER, "arbiter").fetch(
     new Request("http://arbiter/tick", { method: "POST", headers: { authorization: `Bearer ${env.P2P_ARBITER_TOKEN}` } }),
   );
