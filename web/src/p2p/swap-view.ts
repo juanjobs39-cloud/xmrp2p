@@ -58,7 +58,7 @@ export async function swapView(app: P2PApp): Promise<void> {
   const title = h("h2", {}, t("Cambiar", "Swap"));
 
   if (!v.seed)
-    return app.show(out, title, h("p", { class: "notice warn" }, t("Para cambiar entre tus wallets, primero créalas en la pestaña Wallet.", "To swap between your wallets, first create them in the Wallet tab."), " ", h("a", { href: "#/wallet" }, "Wallet")));
+    return app.show(out, title, h("p", { class: "notice warn" }, t("Para cambiar entre tus wallets, primero créalas en la pestaña Wallet.", "To swap between your wallets, first create them in the Wallet tab."), " ", h("a", { href: "#/wallet" }, t("Wallet", "Wallet"))));
   if (v.network !== "mainnet")
     return app.show(out, title, h("p", { class: "notice warn" }, t("Los cambios usan exchanges reales a través de Trocador, que no tiene red de prueba. Aquí (red de prueba) no están disponibles.", "Swaps use real exchanges through Trocador, which has no test network. They are not available here (test network).")));
 

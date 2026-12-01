@@ -1255,7 +1255,7 @@ export function officialSheet(
         { class: "notice warn" },
         why,
         " ",
-        h("a", { href: "#/wallet", onclick: () => close() }, "Wallet"),
+        h("a", { href: "#/wallet", onclick: () => close() }, app.t("Wallet", "Wallet")),
       ),
     );
 

@@ -76,6 +76,7 @@ const app = {
 
 <script>
   import { P2PApp } from "../../../../src/p2p/p2p-app";
-  const lang = document.querySelector("main")?.dataset.lang === "es" ? "es" : "en";
+  import { asLang } from "../../../../src/p2p/i18n";
+  const lang = asLang(document.querySelector("main")?.dataset.lang);
   void new P2PApp(lang).mount();
 </script>

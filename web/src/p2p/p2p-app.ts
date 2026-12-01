@@ -13,6 +13,7 @@ import { ApiError, get, signed, type Ad, type Method, type OrderView, type P2PCo
 import { EscrowDriver, type EscrowNote } from "./escrow";
 import { account, addSeed, encPublic, hasVault, newVault, open, openVault, saveVault, seal, vaultFromSeed, type P2PVault, type SavedMethod } from "./identity";
 import "./p2p.css";
+import { fromDict, loadDict, type Lang } from "./i18n";
 import { avatar, h, fmtXmr, icon, nowS, type Child } from "./ui";
 import { marketView } from "./market";
 import { newAdView } from "./new-ad";
@@ -25,7 +26,7 @@ import { formatAmount, moneroSpendKey } from "./wallets";
 
 export { h, fmtXmr, nowS, type Child };
 
-export type Lang = "es" | "en";
+export type { Lang } from "./i18n";
 export const KINDS = ["bank", "wallet", "cash", "card", "giftcard", "other"] as const;
 
 export class P2PApp {
@@ -55,11 +56,12 @@ export class P2PApp {
     this.names = new Intl.DisplayNames([lang], { type: "currency" });
   }
 
-  t = (es: string, en: string) => (this.lang === "es" ? es : en);
+  t = (es: string, en: string) => (this.lang === "es" ? es : this.lang === "en" ? en : fromDict(en));
 
   // ------------------------------------------------------------ arranque
 
   async mount() {
+    await loadDict(this.lang);
     initTelegram();
     try {
       [this.cfg, this.fiats] = await Promise.all([get<P2PConfig>("/v1/p2p/config"), get<typeof this.fiats>("/v1/p2p/fiats")]);
@@ -126,7 +128,7 @@ export class P2PApp {
       link("#/", "market", this.t("Mercado", "Market"), ""),
       link("#/ordenes", "orders", this.t("Órdenes", "Orders"), "ordenes", this.pending),
       link("#/nuevo", "plus", this.t("Publicar", "Post ad"), on("nuevo")),
-      WALLETS_ON ? link("#/wallet", "wallet", "Wallet", on("wallet")) : link("#/anuncios", "ads", this.t("Anuncios", "My ads"), "anuncios"),
+      WALLETS_ON ? link("#/wallet", "wallet", this.t("Wallet", "Wallet"), on("wallet")) : link("#/anuncios", "ads", this.t("Anuncios", "My ads"), "anuncios"),
       link("#/cuenta", "user", this.t("Cuenta", "Account"), "cuenta"),
       this.isAdmin ? link("#/admin", "shield", "Admin", "admin") : "",
     );
@@ -354,7 +356,7 @@ export class P2PApp {
       const on = h("button", { class: "btn small", type: "button" }, icon("send"), this.t("Conectar Telegram", "Connect Telegram"));
       on.onclick = () =>
         void this.busy(on, async () => {
-          const r = await this.req<{ url: string; expires_at: number }>("POST", "/v1/p2p/telegram/link", { lang: this.lang });
+          const r = await this.req<{ url: string; expires_at: number }>("POST", "/v1/p2p/telegram/link", { lang: this.lang === "es" ? "es" : "en" });
           window.open(r.url, "_blank", "noopener");
           box.replaceChildren(
             h("a", { class: "btn small", href: r.url, target: "_blank", rel: "noopener" }, this.t("Abrir Telegram", "Open Telegram")),
@@ -499,18 +501,20 @@ export class P2PApp {
     this.drawStrip();
     // Si llegó por tocar otra pantalla, decir por qué se le pide la cuenta.
     const [, wanted = ""] = next.split("?")[0]!.replace(/^#\/?/, "/").split("/");
+    // Frases completas (no armadas por partes) para que cada idioma las traduzca enteras: [con cuenta guardada, sin cuenta].
+    const t = this.t;
     const goal: Record<string, [string, string]> = {
-      wallet: ["Para usar tu wallet", "To use your wallet"],
-      cambiar: ["Para cambiar monedas", "To swap coins"],
-      nuevo: ["Para publicar un anuncio", "To post an ad"],
-      ordenes: ["Para ver tus órdenes", "To see your orders"],
-      orden: ["Para ver esa orden", "To see that order"],
-      anuncios: ["Para ver tus anuncios", "To see your ads"],
+      wallet: [t("Para usar tu wallet entra a tu cuenta.", "To use your wallet, unlock your account."), t("Para usar tu wallet necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To use your wallet, you need an account. It is created right here, in a minute.")],
+      cambiar: [t("Para cambiar monedas entra a tu cuenta.", "To swap coins, unlock your account."), t("Para cambiar monedas necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To swap coins, you need an account. It is created right here, in a minute.")],
+      nuevo: [t("Para publicar un anuncio entra a tu cuenta.", "To post an ad, unlock your account."), t("Para publicar un anuncio necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To post an ad, you need an account. It is created right here, in a minute.")],
+      ordenes: [t("Para ver tus órdenes entra a tu cuenta.", "To see your orders, unlock your account."), t("Para ver tus órdenes necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To see your orders, you need an account. It is created right here, in a minute.")],
+      orden: [t("Para ver esa orden entra a tu cuenta.", "To see that order, unlock your account."), t("Para ver esa orden necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To see that order, you need an account. It is created right here, in a minute.")],
+      anuncios: [t("Para ver tus anuncios entra a tu cuenta.", "To see your ads, unlock your account."), t("Para ver tus anuncios necesitas una cuenta. Se crea aquí mismo, en un minuto.", "To see your ads, you need an account. It is created right here, in a minute.")],
     };
     // Sin wallets activas, Wallet y Cambiar no existen: no se anuncian.
     const g = !WALLETS_ON && (wanted === "wallet" || wanted === "cambiar") ? undefined : goal[wanted];
     const why = g
-      ? h("p", { class: "notice p2p-why" }, this.t(`${g[0]} ${exists ? "entra a tu cuenta." : "necesitas una cuenta. Se crea aquí mismo, en un minuto."}`, `${g[1]}, ${exists ? "unlock your account." : "you need an account. It is created right here, in a minute."}`))
+      ? h("p", { class: "notice p2p-why" }, g[exists ? 0 : 1])
       : null;
     // Quien solo quiere cambiar sin registrarse sigue teniendo el exchange sin cuenta (otro dominio).
     const noAcct =
@@ -650,7 +654,7 @@ export class P2PApp {
   /** El exchange sin cuenta vive en el sitio principal (otro dominio). */
   private get openSwapUrl() {
     const site = ((import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? "https://monerop2p.app").replace(/\/$/, "");
-    return `${site}/${this.lang === "es" ? "es" : "en"}/app/`;
+    return `${site}/${this.lang}/app/`;
   }
 
   /** «Cambiar» sin sesión: la cuenta es opcional. Primero el exchange sin cuenta; al lado, hacerlo con la cuenta. */
@@ -721,7 +725,8 @@ export class P2PApp {
   // ------------------------------------------------------------ alta guiada
 
   private signupSteps(now: 1 | 2 | 3) {
-    const labels = this.lang === "es" ? ["Apodo y contraseña", "Respaldo", "Listo"] : ["Nickname and password", "Backup", "Done"];
+    const t = this.t;
+    const labels = [t("Apodo y contraseña", "Nickname and password"), t("Respaldo", "Backup"), t("Listo", "Done")];
     return h("ol", { class: "p2p-steps" }, labels.map((l, k) => h("li", { class: k + 1 < now ? "done" : k + 1 === now ? "now" : "" }, l)));
   }
 
@@ -904,7 +909,7 @@ export class P2PApp {
   kindName(k: string) {
     const es: Record<string, string> = { bank: "Banco", wallet: "Billetera / app", cash: "Efectivo", card: "Tarjeta", giftcard: "Tarjeta de regalo", other: "Otro" };
     const en: Record<string, string> = { bank: "Bank", wallet: "Wallet / app", cash: "Cash", card: "Card", giftcard: "Gift card", other: "Other" };
-    return (this.lang === "es" ? es : en)[k] ?? k;
+    return this.lang === "es" ? (es[k] ?? k) : en[k] ? this.t(es[k]!, en[k]!) : k;
   }
 
   saved(fiat: string, name: string): SavedMethod | undefined {
@@ -928,7 +933,7 @@ export class P2PApp {
       paid: "Paid, to release", releasing: "Releasing", released: "Completed", cancelled: "Cancelled", refunding: "Refunding",
       refunded: "Refunded", disputed: "Under appeal", resolving: "Resolving", resolved_buyer: "Resolved for the buyer", resolved_seller: "Resolved for the seller",
     };
-    return (this.lang === "es" ? es : en)[s] ?? s;
+    return this.lang === "es" ? (es[s] ?? s) : en[s] ? this.t(es[s]!, en[s]!) : s;
   }
 
   // ------------------------------------------------------------ orden
@@ -948,7 +953,8 @@ export class P2PApp {
   steps(o: OrderView) {
     const order = ["setup", "awaiting_deposit", "confirming", "awaiting_payment", "paid", "releasing", "released"];
     const i = order.indexOf(o.status);
-    const labels = this.lang === "es" ? ["Escrow", "Depósito", "Confirmación", "Pago", "Liberación", "Listo"] : ["Escrow", "Deposit", "Confirmation", "Payment", "Release", "Done"];
+    const t = this.t;
+    const labels = [t("Escrow", "Escrow"), t("Depósito", "Deposit"), t("Confirmación", "Confirmation"), t("Pago", "Payment"), t("Liberación", "Release"), t("Listo", "Done")];
     const at = [0, 1, 2, 3, 4, 6];
     if (i < 0) return null;
     return h("ol", { class: "p2p-steps" }, labels.map((l, k) => h("li", { class: i >= at[k]! ? (i > at[k]! || o.status === "released" ? "done" : "now") : "" }, l)));

@@ -2,6 +2,7 @@
  * Publicar anuncio en 3 pasos: (1) tipo, moneda y precio desde el promedio del mercado; (2) montos y métodos de
  * pago; (3) condiciones, dirección y revisión con vista previa.
  */
+import { DEFAULT_FIAT } from "./i18n";
 import { get, type Method } from "./api";
 import { KINDS, type P2PApp } from "./p2p-app";
 import { fmtFiat, fmtXmr, h, icon, kids, offPlatformWarning, pct } from "./ui";
@@ -32,7 +33,7 @@ export async function newAdView(app: P2PApp) {
       segBtn(t("Quiero vender XMR", "I want to sell XMR"), side === "sell", "sell", () => ((side = "sell"), renderSide(), renderChosen(), syncAddr(), preview())),
       segBtn(t("Quiero comprar XMR", "I want to buy XMR"), side === "buy", "buy", () => ((side = "buy"), renderSide(), renderChosen(), syncAddr(), preview())),
     );
-  const fiat = app.fiatSelect(app.lang === "es" ? "MXN" : "USD", "na-fiat");
+  const fiat = app.fiatSelect(DEFAULT_FIAT[app.lang], "na-fiat");
   const mktCard = h("div", { class: "p2p-mkt" }, h("small", {}, t("Cargando precio de mercado…", "Loading market price…")));
 
   const typeSeg = h("div", { class: "p2p-seg small" });

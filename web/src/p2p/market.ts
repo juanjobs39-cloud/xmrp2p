@@ -1,4 +1,5 @@
 /** Mercado: anuncios de compra y venta con filtros, y el panel para abrir una orden. */
+import { DEFAULT_FIAT } from "./i18n";
 import { MONERO } from "../app/config";
 import { get, type Ad, type Method, type OrderView, type PublicUser } from "./api";
 import { contactUrl, officialSheet, ot, USDC_NETS } from "./official";
@@ -11,7 +12,7 @@ export async function marketView(app: P2PApp) {
   const t = app.t;
   const sp = new URLSearchParams(location.hash.split("?")[1] ?? "");
   const wantBuy = sp.get("lado") !== "vender";
-  const fiat = app.fiatSelect(sp.get("fiat") ?? (app.lang === "es" ? "MXN" : "USD"), "p2p-fiat");
+  const fiat = app.fiatSelect(sp.get("fiat") ?? DEFAULT_FIAT[app.lang], "p2p-fiat");
   const amount = h("input", { id: "p2p-amount", type: "text", inputMode: "decimal", placeholder: t("Cualquier monto", "Any amount"), value: sp.get("monto") ?? "" });
   const method = h("select", { id: "p2p-method" }, h("option", { value: "" }, t("Todos los métodos", "All methods")));
   const country = h("input", { id: "p2p-country", type: "text", maxLength: 2, placeholder: t("Todos", "All"), value: sp.get("pais") ?? "" });

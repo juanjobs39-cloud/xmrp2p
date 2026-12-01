@@ -291,10 +291,15 @@ export async function orderView(app: P2PApp, id: string) {
           h(
             "small",
             {},
-            t(
-              `Al aceptar hay ${app.cfg.accept_setup_min ?? 60} min para armar el escrow${me === "seller" ? " y depositar" : ""}. Te avisamos a la otra parte para que vuelva.`,
-              `Once you accept there are ${app.cfg.accept_setup_min ?? 60} min to set up the escrow${me === "seller" ? " and deposit" : ""}. We notify the other party to come back.`,
-            ),
+            me === "seller"
+              ? t(
+                  `Al aceptar hay ${app.cfg.accept_setup_min ?? 60} min para armar el escrow y depositar. Te avisamos a la otra parte para que vuelva.`,
+                  `Once you accept there are ${app.cfg.accept_setup_min ?? 60} min to set up the escrow and deposit. We notify the other party to come back.`,
+                )
+              : t(
+                  `Al aceptar hay ${app.cfg.accept_setup_min ?? 60} min para armar el escrow. Te avisamos a la otra parte para que vuelva.`,
+                  `Once you accept there are ${app.cfg.accept_setup_min ?? 60} min to set up the escrow. We notify the other party to come back.`,
+                ),
           ),
         ),
       );
