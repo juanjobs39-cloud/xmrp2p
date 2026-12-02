@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Valuta delle commissioni | TRX (energia e banda) | ETH | ETH (sulla L2) |
 | Costo tipico | Variabile; dipende dall'energia disponibile | Di solito il più alto | Di solito basso |
 | Wallet comuni | TronLink e altri | MetaMask e compatibili | MetaMask e compatibili |
-| Tether può congelare? | Sì | Sì | Sì |
 
 > Non diamo cifre sulle commissioni perché cambiano con la congestione e le decisioni di ogni rete. Il tuo wallet mostra il costo esatto prima di firmare.
 
@@ -39,7 +38,3 @@ Stesso valore, rete diversa. Gli USDT su Tron non si possono inviare direttament
 2. **Hai la valuta delle commissioni?** Senza ETH (o TRX) non puoi firmare.
 3. **Cosa supporta il servizio?** Usa solo le reti attive nell'app.
 4. **Quanto in fretta ti serve?** Le L2 confermano in pochi secondi; Monero impiega di più a confermare gli XMR.
-
-## Un rischio comune a tutte
-
-Tether può congelare indirizzi su tutte queste reti. MoneroP2P usa un contratto separato per ogni swap perché un congelamento non coinvolga gli altri, ma il rischio esiste. Leggi l'[avviso sui rischi](/it/risk-notice/).

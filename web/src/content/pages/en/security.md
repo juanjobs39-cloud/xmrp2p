@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Deadlines.** If you do not refund in time when the XMR did not arrive, you can lose the USDT. The app warns you, but it must be open or you must come back with the file.
 2. **Recovery file.** Without it and its password you cannot claim the XMR or refund. We cannot recover it for you.
-3. **USDT freezes.** Tether can freeze addresses. Each swap uses a separate contract, but the risk exists.
-4. **No external audit yet.** The contract passed automated verification (Halmos, Aderyn, Slither), but software can still have bugs. The 100 USDT cap per swap limits what a single swap can put at risk.
-5. **Privacy.** The Monero node proxy sees what your browser queries. You can use your own node.
+3. **No external audit yet.** The contract passed automated verification (Halmos, Aderyn, Slither), but software can still have bugs. The 100 USDT cap per swap limits what a single swap can put at risk.
+4. **Privacy.** The Monero node proxy sees what your browser queries. You can use your own node.
 
 ## How we protect the app
 

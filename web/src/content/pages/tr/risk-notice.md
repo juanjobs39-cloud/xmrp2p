@@ -2,11 +2,11 @@
 key: risks
 lang: tr
 title: Risk bildirimi
-description: "MoneroP2P kullanmanın riskleri: oynaklık, geri alınamayan işlemler, USDT dondurmaları, henüz harici denetim olmaması, süreler ve yasal sorumluluk."
+description: "MoneroP2P kullanmanın riskleri: oynaklık, geri alınamayan işlemler, henüz harici denetim olmaması, süreler ve yasal sorumluluk."
 updated: 2026-10-27
 ---
 
-**Kısa cevap:** kripto paralar oynaktır, işlemleri geri alınamaz, USDT ihraççısı adresleri dondurabilir ve bu yazılımın henüz harici bir denetimi yoktur (her takas 100 USDT ile sınırlıdır). Yalnızca bu riskleri anlıyor ve kabul ediyorsanız ve asla kaybetmeyi göze alamayacağınız parayla kullanmayın.
+**Kısa cevap:** kripto paralar oynaktır, işlemleri geri alınamaz ve bu yazılımın henüz harici bir denetimi yoktur (her takas 100 USDT ile sınırlıdır). Yalnızca bu riskleri anlıyor ve kabul ediyorsanız ve asla kaybetmeyi göze alamayacağınız parayla kullanmayın.
 
 ## Başlıca riskler
 
@@ -14,7 +14,6 @@ updated: 2026-10-27
 |---|---|
 | **Oynaklık** | Takas devam ederken XMR ve USDT fiyatı değişebilir. |
 | **Geri alınamazlık** | Onaylanmış bir işlem geri alınamaz. Yanlış adres kalıcıdır. |
-| **USDT dondurmaları** | Tether adresleri dondurabilir. Adresinizi veya sözleşmeyi dondurursa fonlar takılı kalabilir. |
 | **Henüz harici denetim yok** | Sözleşme otomatik doğrulamalardan (Halmos, Aderyn, Slither) geçti ancak harici denetimi yoktur ve kayba yol açan hatalar içerebilir. Her takas 100 USDT ile sınırlıdır. |
 | **Sözleşme süreleri** | XMR gelmediğinde t0'dan önce iade almazsanız maker USDT'nizi talep edebilir. |
 | **Kurtarma dosyası** | Tarayıcıyla birlikte onu da kaybederseniz devam eden bir takasın fonlarını kurtaramazsınız. |

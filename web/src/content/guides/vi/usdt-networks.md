@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Đồng trả phí | TRX (năng lượng và băng thông) | ETH | ETH (trên L2) |
 | Chi phí điển hình | Thay đổi; tùy năng lượng sẵn có | Thường cao nhất | Thường thấp |
 | Ví phổ biến | TronLink và khác | MetaMask và tương thích | MetaMask và tương thích |
-| Tether có thể đóng băng? | Có | Có | Có |
 
 > Chúng tôi không đưa con số phí vì phí thay đổi theo mức tắc nghẽn và quyết định của từng mạng. Ví sẽ hiển thị chi phí chính xác trước khi bạn ký.
 
@@ -39,7 +38,3 @@ Cùng giá trị, khác mạng. USDT trên Tron không thể gửi thẳng đế
 2. **Bạn có đồng trả phí không?** Không có ETH (hoặc TRX), bạn không thể ký.
 3. **Dịch vụ hỗ trợ gì?** Chỉ dùng các mạng đang hoạt động trong ứng dụng.
 4. **Bạn cần nhanh đến đâu?** L2 xác nhận trong vài giây; Monero mất lâu hơn để xác nhận XMR.
-
-## Rủi ro chung của tất cả
-
-Tether có thể đóng băng địa chỉ trên tất cả các mạng này. MoneroP2P dùng hợp đồng riêng cho mỗi giao dịch để một lần đóng băng không ảnh hưởng các giao dịch khác, nhưng rủi ro vẫn tồn tại. Đọc [cảnh báo rủi ro](/vi/risk-notice/).

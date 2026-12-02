@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Gebührenwährung | TRX (Energie und Bandbreite) | ETH | ETH (auf dem L2) |
 | Typische Kosten | Variabel; hängt von verfügbarer Energie ab | Meist am höchsten | Meist niedrig |
 | Übliche Wallets | TronLink und andere | MetaMask und kompatible | MetaMask und kompatible |
-| Kann Tether sperren? | Ja | Ja | Ja |
 
 > Wir nennen keine Gebührenzahlen, weil sie sich mit der Auslastung und den Entscheidungen jedes Netzwerks ändern. Deine Wallet zeigt dir die genauen Kosten vor dem Signieren.
 
@@ -39,7 +38,3 @@ Gleicher Wert, anderes Netzwerk. USDT auf Tron lassen sich nicht direkt an eine 
 2. **Hast du die Gebührenwährung?** Ohne ETH (oder TRX) kannst du nicht signieren.
 3. **Was unterstützt der Dienst?** Nutze nur Netzwerke, die in der App aktiv sind.
 4. **Wie schnell brauchst du es?** L2 bestätigen in Sekunden; Monero braucht länger, um das XMR zu bestätigen.
-
-## Ein Risiko, das alle teilen
-
-Tether kann auf all diesen Netzwerken Adressen sperren. MoneroP2P nutzt pro Swap einen eigenen Vertrag, damit eine Sperre andere nicht betrifft, aber das Risiko besteht. Lies den [Risikohinweis](/de/risk-notice/).

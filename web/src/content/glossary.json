@@ -93,7 +93,7 @@
       },
       {
         "term": "USDT",
-        "def": "Moneda estable de Tether que busca valer un dólar estadounidense. Existe en varias redes y su emisor puede congelar direcciones."
+        "def": "Moneda estable de Tether que busca valer un dólar estadounidense. Existe en varias redes."
       },
       {
         "term": "Wallet",
@@ -195,7 +195,7 @@
       },
       {
         "term": "USDT",
-        "def": "Tether's stablecoin that aims to be worth one US dollar. It exists on several networks and its issuer can freeze addresses."
+        "def": "Tether's stablecoin that aims to be worth one US dollar. It exists on several networks."
       },
       {
         "term": "Wallet",
@@ -297,7 +297,7 @@
       },
       {
         "term": "USDT",
-        "def": "A stablecoin da Tether que busca valer um dólar americano. Existe em várias redes e seu emissor pode congelar endereços."
+        "def": "A stablecoin da Tether que busca valer um dólar americano. Existe em várias redes."
       },
       {
         "term": "Carteira",
@@ -399,7 +399,7 @@
       },
       {
         "term": "USDT",
-        "def": "Стейблкоин компании Tether, стоимость которого стремится к одному доллару США. Существует в нескольких сетях, а его эмитент может замораживать адреса."
+        "def": "Стейблкоин компании Tether, стоимость которого стремится к одному доллару США. Существует в нескольких сетях."
       },
       {
         "term": "Кошелёк",
@@ -501,7 +501,7 @@
       },
       {
         "term": "USDT",
-        "def": "Der Stablecoin von Tether, der einen US-Dollar wert sein soll. Es gibt ihn in mehreren Netzwerken, und sein Emittent kann Adressen sperren."
+        "def": "Der Stablecoin von Tether, der einen US-Dollar wert sein soll. Es gibt ihn in mehreren Netzwerken."
       },
       {
         "term": "Wallet",
@@ -603,7 +603,7 @@
       },
       {
         "term": "USDT",
-        "def": "Le stablecoin de Tether qui vise à valoir un dollar américain. Il existe sur plusieurs réseaux et son émetteur peut geler des adresses."
+        "def": "Le stablecoin de Tether qui vise à valoir un dollar américain. Il existe sur plusieurs réseaux."
       },
       {
         "term": "Portefeuille (wallet)",
@@ -705,7 +705,7 @@
       },
       {
         "term": "USDT",
-        "def": "La stablecoin di Tether che punta a valere un dollaro statunitense. Esiste su più reti e il suo emittente può congelare indirizzi."
+        "def": "La stablecoin di Tether che punta a valere un dollaro statunitense. Esiste su più reti."
       },
       {
         "term": "Wallet",
@@ -807,7 +807,7 @@
       },
       {
         "term": "USDT",
-        "def": "Стейблкоїн компанії Tether, вартість якого прагне до одного долара США. Існує в кількох мережах, а його емітент може заморожувати адреси."
+        "def": "Стейблкоїн компанії Tether, вартість якого прагне до одного долара США. Існує в кількох мережах."
       },
       {
         "term": "Гаманець",
@@ -909,7 +909,7 @@
       },
       {
         "term": "USDT",
-        "def": "Tether 发行的稳定币，目标价值为 1 美元。它存在于多个网络上，发行方可以冻结地址。"
+        "def": "Tether 发行的稳定币，目标价值为 1 美元。它存在于多个网络上。"
       },
       {
         "term": "钱包",
@@ -1011,7 +1011,7 @@
       },
       {
         "term": "USDT",
-        "def": "1米ドルの価値を目指すTetherのステーブルコイン。複数のネットワークに存在し、発行元はアドレスを凍結できます。"
+        "def": "1米ドルの価値を目指すTetherのステーブルコイン。複数のネットワークに存在します。"
       },
       {
         "term": "ウォレット",
@@ -1113,7 +1113,7 @@
       },
       {
         "term": "USDT",
-        "def": "1미국달러의 가치를 목표로 하는 테더의 스테이블코인입니다. 여러 네트워크에 존재하며, 발행사가 주소를 동결할 수 있습니다."
+        "def": "1미국달러의 가치를 목표로 하는 테더의 스테이블코인입니다. 여러 네트워크에 존재합니다."
       },
       {
         "term": "지갑",
@@ -1215,7 +1215,7 @@
       },
       {
         "term": "USDT",
-        "def": "Tether का स्टेबलकॉइन, जिसका लक्ष्य एक अमेरिकी डॉलर के बराबर रहना है. यह कई नेटवर्क पर है और इसका जारीकर्ता पते फ़्रीज़ कर सकता है."
+        "def": "Tether का स्टेबलकॉइन, जिसका लक्ष्य एक अमेरिकी डॉलर के बराबर रहना है. यह कई नेटवर्क पर है."
       },
       {
         "term": "वॉलेट",
@@ -1317,7 +1317,7 @@
       },
       {
         "term": "USDT",
-        "def": "استیبل‌کوین شرکت Tether که هدفش برابری با یک دلار آمریکا است. روی چند شبکه وجود دارد و صادرکننده‌اش می‌تواند آدرس‌ها را مسدود کند."
+        "def": "استیبل‌کوین شرکت Tether که هدفش برابری با یک دلار آمریکا است. روی چند شبکه وجود دارد."
       },
       {
         "term": "کیف پول",
@@ -1419,7 +1419,7 @@
       },
       {
         "term": "USDT",
-        "def": "Bir ABD doları değerinde olmayı hedefleyen Tether stablecoin'i. Birkaç ağda bulunur ve ihraççısı adresleri dondurabilir."
+        "def": "Bir ABD doları değerinde olmayı hedefleyen Tether stablecoin'i. Birkaç ağda bulunur."
       },
       {
         "term": "Cüzdan",
@@ -1521,7 +1521,7 @@
       },
       {
         "term": "USDT",
-        "def": "Stablecoin của Tether, hướng tới giá trị một đô la Mỹ. Có trên nhiều mạng và đơn vị phát hành có thể đóng băng địa chỉ."
+        "def": "Stablecoin của Tether, hướng tới giá trị một đô la Mỹ. Có trên nhiều mạng."
       },
       {
         "term": "Ví",
@@ -1623,7 +1623,7 @@
       },
       {
         "term": "USDT",
-        "def": "Stablecoin Tether yang dirancang bernilai satu dolar AS. Ada di beberapa jaringan dan penerbitnya dapat membekukan alamat."
+        "def": "Stablecoin Tether yang dirancang bernilai satu dolar AS. Ada di beberapa jaringan."
       },
       {
         "term": "Dompet",

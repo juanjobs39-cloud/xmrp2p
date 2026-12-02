@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Fristen.** Wenn du dir nicht rechtzeitig erstatten lässt, obwohl das XMR nicht ankam, kannst du die USDT verlieren. Die App warnt dich, aber sie muss offen sein oder du musst mit der Datei zurückkommen.
 2. **Wiederherstellungsdatei.** Ohne sie und ihr Passwort kannst du weder das XMR beanspruchen noch dir erstatten lassen. Wir können sie nicht für dich wiederherstellen.
-3. **USDT-Sperren.** Tether kann Adressen sperren. Jeder Swap nutzt einen eigenen Vertrag, aber das Risiko besteht.
-4. **Noch kein externes Audit.** Der Vertrag hat automatische Prüfungen bestanden (Halmos, Aderyn, Slither), aber Software kann trotzdem Fehler haben. Die Grenze von 100 USDT pro Swap begrenzt, was ein einzelner Swap riskieren kann.
-5. **Privatsphäre.** Der Monero-Node-Proxy sieht, was dein Browser abfragt. Du kannst deinen eigenen Node nutzen.
+3. **Noch kein externes Audit.** Der Vertrag hat automatische Prüfungen bestanden (Halmos, Aderyn, Slither), aber Software kann trotzdem Fehler haben. Die Grenze von 100 USDT pro Swap begrenzt, was ein einzelner Swap riskieren kann.
+4. **Privatsphäre.** Der Monero-Node-Proxy sieht, was dein Browser abfragt. Du kannst deinen eigenen Node nutzen.
 
 ## Wie wir die App schützen
 

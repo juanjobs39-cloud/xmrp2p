@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Monnaie des frais | TRX (énergie et bande passante) | ETH | ETH (sur la L2) |
 | Coût typique | Variable ; dépend de l'énergie disponible | En général le plus élevé | En général faible |
 | Portefeuilles courants | TronLink et autres | MetaMask et compatibles | MetaMask et compatibles |
-| Tether peut-il geler ? | Oui | Oui | Oui |
 
 > Nous ne donnons pas de chiffres de frais car ils changent avec la congestion et les décisions de chaque réseau. Ton portefeuille affiche le coût exact avant de signer.
 
@@ -39,7 +38,3 @@ Même valeur, réseau différent. L'USDT sur Tron ne peut pas être envoyé dire
 2. **As-tu la monnaie des frais ?** Sans ETH (ou TRX), tu ne peux pas signer.
 3. **Que prend en charge le service ?** N'utilise que les réseaux actifs dans l'app.
 4. **À quelle vitesse en as-tu besoin ?** Les L2 confirment en quelques secondes ; Monero met plus de temps à confirmer le XMR.
-
-## Un risque commun à tous
-
-Tether peut geler des adresses sur tous ces réseaux. MoneroP2P utilise un contrat séparé par swap pour qu'un gel n'affecte pas les autres, mais le risque existe. Lis l'[avertissement sur les risques](/fr/risk-notice/).

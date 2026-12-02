@@ -8,7 +8,6 @@
   "How to be a maker": "मेकर कैसे बनें",
   "Be a maker": "मेकर बनें",
   "Open the app": "ऐप खोलें",
-  "⚠️ Maximum 100 USDT per swap. Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ हर स्वैप में अधिकतम 100 USDT. क्रिप्टो लेन-देन वापस नहीं होते, कीमतें ऊपर-नीचे होती हैं, USDT जारी करने वाली कंपनी पते फ़्रीज़ कर सकती है, और अपने देश के कानूनों का पालन करना आपकी ज़िम्मेदारी है.",
   "Risk notice": "जोखिम सूचना",
   "About": "हमारे बारे में",
   "Contact": "संपर्क",
@@ -313,5 +312,6 @@
   "With your local currency (P2P Fiat)": "अपनी स्थानीय मुद्रा से (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "एटॉमिक स्वैप ऐप: Arbitrum पर USDT से Monero (XMR), नॉन-कस्टोडियल",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "मेकर्स के साथ Arbitrum One पर USDT को Monero में बदलें: कॉन्ट्रैक्ट आपका USDT रखता है, कुछ गलत हो तो वापस मिलता है। हर स्वैप 100 USDT तक, बिना अकाउंट या KYC।",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH और 2,500+ कॉइन को बिना अकाउंट या KYC के Monero (XMR) में बदलें: 14 तक इंस्टेंट एक्सचेंज की तुलना, गारंटी के साथ। XMR से BTC भी।"
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH और 2,500+ कॉइन को बिना अकाउंट या KYC के Monero (XMR) में बदलें: 14 तक इंस्टेंट एक्सचेंज की तुलना, गारंटी के साथ। XMR से BTC भी।",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ क्रिप्टो लेन-देन वापस नहीं होते, कीमतें ऊपर-नीचे होती हैं, और अपने देश के क़ानूनों का पालन करना आपकी ज़िम्मेदारी है."
 }

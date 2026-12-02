@@ -12,7 +12,6 @@
   "New": "Mới",
   "Be a maker": "Trở thành maker",
   "Crypto swaps": "Hoán đổi crypto",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Giao dịch crypto không thể đảo ngược, giá biến động, đơn vị phát hành USDT có thể đóng băng địa chỉ và bạn chịu trách nhiệm tuân thủ luật pháp nước mình.",
   "Risk notice": "Cảnh báo rủi ro",
   "Nobody holds your funds: not us, not the makers.": "Không ai giữ tiền của bạn: không phải chúng tôi, không phải các maker.",
   "Product": "Sản phẩm",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Bằng tiền địa phương (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "Ứng dụng hoán đổi nguyên tử: USDT trên Arbitrum lấy Monero (XMR), không lưu ký",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Đổi USDT trên Arbitrum One lấy Monero với maker: hợp đồng giữ USDT và trả lại nếu có sự cố. Tối đa 100 USDT mỗi lần, không tài khoản hay KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Đổi BTC, USDT, ETH và 2.500+ đồng lấy Monero (XMR) không tài khoản hay KYC: so sánh tới 14 sàn tức thì, có bảo đảm. Cả XMR sang BTC."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Đổi BTC, USDT, ETH và 2.500+ đồng lấy Monero (XMR) không tài khoản hay KYC: so sánh tới 14 sàn tức thì, có bảo đảm. Cả XMR sang BTC.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Giao dịch crypto không thể đảo ngược, giá biến động và bạn chịu trách nhiệm tuân thủ luật pháp nước mình."
 }

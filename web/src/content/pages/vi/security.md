@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Thời hạn.** Nếu XMR không đến mà bạn không hoàn tiền kịp, bạn có thể mất USDT. Ứng dụng sẽ cảnh báo, nhưng nó phải đang mở hoặc bạn phải quay lại với tệp.
 2. **Tệp khôi phục.** Không có nó và mật khẩu, bạn không thể nhận XMR hay hoàn tiền. Chúng tôi không thể khôi phục giúp bạn.
-3. **USDT bị đóng băng.** Tether có thể đóng băng địa chỉ. Mỗi giao dịch dùng một hợp đồng riêng, nhưng rủi ro vẫn tồn tại.
-4. **Chưa có kiểm toán bên ngoài.** Hợp đồng đã qua xác minh tự động (Halmos, Aderyn, Slither), nhưng phần mềm vẫn có thể có lỗi. Giới hạn 100 USDT mỗi lần hoán đổi hạn chế mức rủi ro của từng giao dịch.
-5. **Quyền riêng tư.** Proxy node Monero thấy những gì trình duyệt của bạn truy vấn. Bạn có thể dùng node riêng.
+3. **Chưa có kiểm toán bên ngoài.** Hợp đồng đã qua xác minh tự động (Halmos, Aderyn, Slither), nhưng phần mềm vẫn có thể có lỗi. Giới hạn 100 USDT mỗi lần hoán đổi hạn chế mức rủi ro của từng giao dịch.
+4. **Quyền riêng tư.** Proxy node Monero thấy những gì trình duyệt của bạn truy vấn. Bạn có thể dùng node riêng.
 
 ## Cách chúng tôi bảo vệ ứng dụng
 

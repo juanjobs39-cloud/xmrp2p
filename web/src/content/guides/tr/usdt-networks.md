@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Ücret para birimi | TRX (enerji ve bant genişliği) | ETH | ETH (L2'de) |
 | Tipik maliyet | Değişken; mevcut enerjiye bağlı | Genellikle en yüksek | Genellikle düşük |
 | Yaygın cüzdanlar | TronLink ve diğerleri | MetaMask ve uyumlular | MetaMask ve uyumlular |
-| Tether dondurabilir mi? | Evet | Evet | Evet |
 
 > Ücret rakamı vermiyoruz, çünkü yoğunluğa ve her ağın kararlarına göre değişir. Cüzdanınız imzalamadan önce tam maliyeti gösterir.
 
@@ -39,7 +38,3 @@ Aynı değer, farklı ağ. Tron'daki USDT doğrudan bir Ethereum adresine gönde
 2. **Ücret para biriminiz var mı?** ETH (veya TRX) olmadan imzalayamazsınız.
 3. **Hizmet neyi destekliyor?** Yalnızca uygulamada aktif olan ağları kullanın.
 4. **Ne kadar hızlı ihtiyacınız var?** L2'ler saniyeler içinde onaylar; Monero'nun XMR'yi onaylaması daha uzun sürer.
-
-## Hepsinde ortak bir risk
-
-Tether bu ağların hepsinde adresleri dondurabilir. MoneroP2P, bir dondurmanın diğerlerini etkilememesi için takas başına ayrı bir sözleşme kullanır, ancak risk vardır. [Risk bildirimini](/tr/risk-notice/) okuyun.

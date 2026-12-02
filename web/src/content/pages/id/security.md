@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Tenggat.** Jika XMR tidak datang dan Anda tidak refund tepat waktu, Anda bisa kehilangan USDT. Aplikasi memperingatkan Anda, tetapi harus dalam keadaan terbuka atau Anda harus kembali dengan file.
 2. **File pemulihan.** Tanpa file dan kata sandinya, Anda tidak dapat mengklaim XMR atau refund. Kami tidak dapat memulihkannya untuk Anda.
-3. **Pembekuan USDT.** Tether dapat membekukan alamat. Setiap swap memakai kontrak terpisah, tetapi risikonya tetap ada.
-4. **Belum ada audit eksternal.** Kontrak lolos verifikasi otomatis (Halmos, Aderyn, Slither), tetapi perangkat lunak tetap bisa memiliki bug. Batas 100 USDT per swap membatasi apa yang dipertaruhkan satu swap.
-5. **Privasi.** Proxy node Monero melihat apa yang ditanyakan browser Anda. Anda bisa memakai node sendiri.
+3. **Belum ada audit eksternal.** Kontrak lolos verifikasi otomatis (Halmos, Aderyn, Slither), tetapi perangkat lunak tetap bisa memiliki bug. Batas 100 USDT per swap membatasi apa yang dipertaruhkan satu swap.
+4. **Privasi.** Proxy node Monero melihat apa yang ditanyakan browser Anda. Anda bisa memakai node sendiri.
 
 ## Cara kami melindungi aplikasi
 

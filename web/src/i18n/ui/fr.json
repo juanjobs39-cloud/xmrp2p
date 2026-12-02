@@ -12,7 +12,6 @@
   "New": "Nouveau",
   "Be a maker": "Devenir maker",
   "Crypto swaps": "Échanges crypto",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Les transactions crypto sont irréversibles, les prix sont volatils, l'émetteur de l'USDT peut geler des adresses, et tu es responsable du respect des lois de ton pays.",
   "Risk notice": "Avertissement sur les risques",
   "Nobody holds your funds: not us, not the makers.": "Personne ne détient tes fonds : ni nous, ni les makers.",
   "Product": "Produit",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Avec votre monnaie locale (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "App de swap atomique : USDT sur Arbitrum contre Monero (XMR), sans garde",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Échangez de l'USDT sur Arbitrum One contre du Monero avec des makers : un contrat garde votre USDT, récupérable en cas d'échec. Jusqu'à 100 USDT par swap, sans compte ni KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Échangez BTC, USDT, ETH et 2 500+ cryptos contre du Monero (XMR) sans compte ni KYC : jusqu'à 14 plateformes instantanées comparées, avec garantie. Aussi XMR vers BTC."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Échangez BTC, USDT, ETH et 2 500+ cryptos contre du Monero (XMR) sans compte ni KYC : jusqu'à 14 plateformes instantanées comparées, avec garantie. Aussi XMR vers BTC.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Les transactions crypto sont irréversibles, les prix sont volatils, et tu es responsable du respect des lois de ton pays."
 }

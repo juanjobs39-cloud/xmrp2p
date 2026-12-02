@@ -2,11 +2,11 @@
 key: risks
 lang: id
 title: Pemberitahuan risiko
-description: "Risiko menggunakan MoneroP2P: volatilitas, transaksi tidak dapat dibatalkan, pembekuan USDT, belum ada audit eksternal, tenggat, dan tanggung jawab hukum."
+description: "Risiko menggunakan MoneroP2P: volatilitas, transaksi tidak dapat dibatalkan, belum ada audit eksternal, tenggat, dan tanggung jawab hukum."
 updated: 2026-10-27
 ---
 
-**Jawaban singkat:** kripto sangat volatil, transaksinya tidak dapat dibatalkan, penerbit USDT dapat membekukan alamat, dan perangkat lunak ini belum memiliki audit eksternal (setiap swap dibatasi 100 USDT). Gunakan hanya jika Anda memahami dan menerima risiko ini, dan jangan pernah dengan uang yang tidak sanggup Anda relakan.
+**Jawaban singkat:** kripto sangat volatil, transaksinya tidak dapat dibatalkan, dan perangkat lunak ini belum memiliki audit eksternal (setiap swap dibatasi 100 USDT). Gunakan hanya jika Anda memahami dan menerima risiko ini, dan jangan pernah dengan uang yang tidak sanggup Anda relakan.
 
 ## Risiko utama
 
@@ -14,7 +14,6 @@ updated: 2026-10-27
 |---|---|
 | **Volatilitas** | Harga XMR dan USDT dapat berubah selama swap berlangsung. |
 | **Tidak dapat dibatalkan** | Transaksi yang sudah terkonfirmasi tidak dapat dibatalkan. Alamat yang salah bersifat permanen. |
-| **Pembekuan USDT** | Tether dapat membekukan alamat. Jika alamat Anda atau kontrak dibekukan, dana bisa tertahan. |
 | **Belum ada audit eksternal** | Kontrak lolos verifikasi otomatis (Halmos, Aderyn, Slither) tetapi belum diaudit pihak eksternal dan mungkin memiliki bug yang menyebabkan kerugian. Setiap swap dibatasi 100 USDT. |
 | **Tenggat kontrak** | Jika XMR tidak datang dan Anda tidak refund sebelum t0, maker dapat mengklaim USDT Anda. |
 | **File pemulihan** | Jika Anda kehilangannya bersama browser, dana swap yang sedang berjalan tidak dapat dipulihkan. |

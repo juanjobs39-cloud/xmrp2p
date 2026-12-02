@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Süreler.** XMR gelmediğinde zamanında iade almazsanız USDT'yi kaybedebilirsiniz. Uygulama uyarır, ama açık olması ya da dosyayla dönmeniz gerekir.
 2. **Kurtarma dosyası.** O ve şifresi olmadan XMR'yi alamaz veya iade alamazsınız. Sizin için kurtaramayız.
-3. **USDT dondurmaları.** Tether adresleri dondurabilir. Her takas ayrı bir sözleşme kullanır, ama risk vardır.
-4. **Henüz harici denetim yok.** Sözleşme otomatik doğrulamalardan (Halmos, Aderyn, Slither) geçti, ancak yazılımda yine de hatalar olabilir. Takas başına 100 USDT sınırı, tek bir takasın riske atabileceğini sınırlar.
-5. **Gizlilik.** Monero düğüm vekili, tarayıcınızın sorguladıklarını görür. Kendi düğümünüzü kullanabilirsiniz.
+3. **Henüz harici denetim yok.** Sözleşme otomatik doğrulamalardan (Halmos, Aderyn, Slither) geçti, ancak yazılımda yine de hatalar olabilir. Takas başına 100 USDT sınırı, tek bir takasın riske atabileceğini sınırlar.
+4. **Gizlilik.** Monero düğüm vekili, tarayıcınızın sorguladıklarını görür. Kendi düğümünüzü kullanabilirsiniz.
 
 ## Uygulamayı nasıl koruyoruz
 

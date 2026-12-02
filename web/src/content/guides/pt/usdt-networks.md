@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Moeda da taxa | TRX (energia e largura de banda) | ETH | ETH (na L2) |
 | Custo típico | Variável; depende da energia disponível | Geralmente o mais alto | Geralmente baixo |
 | Carteiras comuns | TronLink e outras | MetaMask e compatíveis | MetaMask e compatíveis |
-| A Tether pode congelar? | Sim | Sim | Sim |
 
 > Não damos valores de taxas porque eles mudam com o congestionamento e com as decisões de cada rede. Sua carteira mostra o custo exato antes de você assinar.
 
@@ -39,7 +38,3 @@ Mesmo valor, rede diferente. O USDT na Tron não pode ser enviado diretamente pa
 2. **Você tem a moeda da taxa?** Sem ETH (ou TRX) você não consegue assinar.
 3. **O que o serviço suporta?** Use só redes ativas no app.
 4. **Com que rapidez você precisa?** As L2 confirmam em segundos; a Monero demora mais para confirmar o XMR.
-
-## Um risco comum a todas
-
-A Tether pode congelar endereços em todas essas redes. O MoneroP2P usa um contrato separado por swap para que um congelamento não afete os outros, mas o risco existe. Leia o [aviso de riscos](/pt/risk-notice/).

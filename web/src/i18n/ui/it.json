@@ -12,7 +12,6 @@
   "New": "Nuovo",
   "Be a maker": "Diventa maker",
   "Crypto swaps": "Scambi crypto",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Le transazioni crypto sono irreversibili, i prezzi sono volatili, l'emittente di USDT può congelare indirizzi e sei responsabile del rispetto delle leggi del tuo paese.",
   "Risk notice": "Avviso sui rischi",
   "Nobody holds your funds: not us, not the makers.": "Nessuno custodisce i tuoi fondi: né noi né i maker.",
   "Product": "Prodotto",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Con la tua valuta locale (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "App dello swap atomico: USDT su Arbitrum per Monero (XMR), senza custodia",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Scambia USDT su Arbitrum One con Monero tramite i maker: un contratto trattiene i tuoi USDT e li recuperi se qualcosa va storto. Fino a 100 USDT per swap, senza account né KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Scambia BTC, USDT, ETH e oltre 2.500 monete con Monero (XMR) senza account né KYC: confronta fino a 14 exchange istantanei, con garanzia. Anche da XMR a BTC."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Scambia BTC, USDT, ETH e oltre 2.500 monete con Monero (XMR) senza account né KYC: confronta fino a 14 exchange istantanei, con garanzia. Anche da XMR a BTC.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Le transazioni crypto sono irreversibili, i prezzi sono volatili e sei responsabile del rispetto delle leggi del tuo paese."
 }

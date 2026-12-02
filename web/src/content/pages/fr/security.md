@@ -27,9 +27,8 @@ updated: 2026-10-27
 
 1. **Délais.** Si tu ne te fais pas rembourser à temps alors que le XMR n'est pas arrivé, tu peux perdre l'USDT. L'app te prévient, mais elle doit être ouverte ou tu dois revenir avec le fichier.
 2. **Fichier de récupération.** Sans lui et son mot de passe, tu ne peux ni réclamer le XMR ni te faire rembourser. Nous ne pouvons pas le récupérer pour toi.
-3. **Gels d'USDT.** Tether peut geler des adresses. Chaque swap utilise un contrat séparé, mais le risque existe.
-4. **Pas encore d'audit externe.** Le contrat a passé des vérifications automatiques (Halmos, Aderyn, Slither), mais un logiciel peut toujours contenir des bugs. Le plafond de 100 USDT par swap limite ce qu'un seul swap peut mettre en jeu.
-5. **Confidentialité.** Le proxy de nœud Monero voit ce que ton navigateur demande. Tu peux utiliser ton propre nœud.
+3. **Pas encore d'audit externe.** Le contrat a passé des vérifications automatiques (Halmos, Aderyn, Slither), mais un logiciel peut toujours contenir des bugs. Le plafond de 100 USDT par swap limite ce qu'un seul swap peut mettre en jeu.
+4. **Confidentialité.** Le proxy de nœud Monero voit ce que ton navigateur demande. Tu peux utiliser ton propre nœud.
 
 ## Comment nous protégeons l'app
 

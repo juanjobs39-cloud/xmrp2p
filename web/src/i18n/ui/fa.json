@@ -8,7 +8,6 @@
   "How to be a maker": "چگونه میکر شویم",
   "Be a maker": "میکر شوید",
   "Open the app": "باز کردن برنامه",
-  "⚠️ Maximum 100 USDT per swap. Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ حداکثر ۱۰۰ USDT در هر سواپ. تراکنش‌های رمزارزی برگشت‌ناپذیرند، قیمت‌ها نوسان دارند، صادرکننده USDT می‌تواند آدرس‌ها را مسدود کند و رعایت قوانین کشورتان بر عهده خودتان است.",
   "Risk notice": "هشدار ریسک",
   "About": "درباره ما",
   "Contact": "تماس",
@@ -313,5 +312,6 @@
   "With your local currency (P2P Fiat)": "با ارز محلی خودتان (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "برنامه سواپ اتمی: USDT روی Arbitrum به مونرو (XMR)، بدون امانت‌داری",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "USDT روی Arbitrum One را با میکرها به مونرو تبدیل کنید: قرارداد USDT شما را نگه می‌دارد و در صورت مشکل پس می‌گیرید. حداکثر ۱۰۰ USDT در هر سواپ، بدون حساب یا KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC، USDT، ETH و بیش از ۲٬۵۰۰ ارز را بدون حساب یا KYC به مونرو (XMR) تبدیل کنید: مقایسه تا ۱۴ صرافی آنی، با ضمانت. XMR به BTC هم."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC، USDT، ETH و بیش از ۲٬۵۰۰ ارز را بدون حساب یا KYC به مونرو (XMR) تبدیل کنید: مقایسه تا ۱۴ صرافی آنی، با ضمانت. XMR به BTC هم.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ تراکنش‌های رمزارز برگشت‌ناپذیرند، قیمت‌ها نوسان دارند و رعایت قوانین کشورتان بر عهده خودتان است."
 }

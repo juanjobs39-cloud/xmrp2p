@@ -12,7 +12,6 @@
   "New": "Neu",
   "Be a maker": "Maker werden",
   "Crypto swaps": "Krypto-Swaps",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Krypto-Transaktionen sind unumkehrbar, die Preise schwanken, der USDT-Emittent kann Adressen sperren, und du bist dafür verantwortlich, die Gesetze deines Landes einzuhalten.",
   "Risk notice": "Risikohinweis",
   "Nobody holds your funds: not us, not the makers.": "Niemand verwahrt deine Mittel: weder wir noch die Maker.",
   "Product": "Produkt",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Mit deiner Landeswährung (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "Atomic-Swap-App: USDT auf Arbitrum gegen Monero (XMR), ohne Verwahrung",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "USDT auf Arbitrum One mit Makern gegen Monero tauschen: Ein Vertrag hält dein USDT, bei Problemen bekommst du es zurück. Bis 100 USDT pro Swap, ohne Konto oder KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH und 2.500+ Coins ohne Konto oder KYC gegen Monero (XMR) tauschen: bis zu 14 Sofortbörsen vergleichen, mit Garantie. Auch XMR zu BTC."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH und 2.500+ Coins ohne Konto oder KYC gegen Monero (XMR) tauschen: bis zu 14 Sofortbörsen vergleichen, mit Garantie. Auch XMR zu BTC.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Krypto-Transaktionen sind unumkehrbar, die Preise schwanken, und du bist dafür verantwortlich, die Gesetze deines Landes einzuhalten."
 }

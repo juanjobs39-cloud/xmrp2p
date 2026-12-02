@@ -115,6 +115,7 @@ const ld = [org, website, ...(crumbs ? [crumbs] : []), ...jsonLd];
             {SITE_KIND === "atomic" ? (
               <>
                 <li><a class="nav-cta" href={mainHref(lang, "app")}>{t("Exchange", "Exchange")}</a></li>
+                <li><a class="nav-cta" href={fiatHref(lang)}>{t("P2P Fiat", "P2P Fiat")}</a></li>
                 <li><a class="nav-cta" href={ROUTES.makerApp[lang]} aria-current={path === ROUTES.makerApp[lang] ? "page" : undefined}>{t("Ser maker", "Be a maker")}</a></li>
                 <li><a class="nav-cta primary" href={ROUTES.app[lang]} aria-current={path === ROUTES.app[lang] ? "page" : undefined}>{t("Hacer un swap", "Start a swap")}</a></li>
               </>
@@ -149,8 +150,8 @@ const ld = [org, website, ...(crumbs ? [crumbs] : []), ...jsonLd];
       <div class="wrap">
         <p class="notice warn">
           {footerNote ?? t(
-            "⚠️ Las transacciones de cripto son irreversibles, el precio es volátil, el emisor de USDT puede congelar direcciones y tú eres responsable de cumplir las leyes de tu país.",
-            "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.",
+            "⚠️ Las transacciones de cripto son irreversibles, el precio es volátil y tú eres responsable de cumplir las leyes de tu país.",
+            "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.",
           )}{" "}
           <a href={ROUTES.risks[lang]}>{t("Aviso de riesgos", "Risk notice")}</a>
         </p>

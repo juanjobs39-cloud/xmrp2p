@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Mata uang biaya | TRX (energy dan bandwidth) | ETH | ETH (di L2) |
 | Biaya umum | Bervariasi; tergantung energy yang tersedia | Biasanya paling tinggi | Biasanya rendah |
 | Dompet umum | TronLink dan lainnya | MetaMask dan kompatibel | MetaMask dan kompatibel |
-| Bisa dibekukan Tether? | Ya | Ya | Ya |
 
 > Kami tidak memberi angka biaya karena berubah sesuai kemacetan dan keputusan tiap jaringan. Dompet Anda menampilkan biaya tepat sebelum Anda menandatangani.
 
@@ -39,7 +38,3 @@ Nilainya sama, jaringannya berbeda. USDT di Tron tidak bisa dikirim langsung ke 
 2. **Apakah Anda punya mata uang biaya?** Tanpa ETH (atau TRX) Anda tidak bisa menandatangani.
 3. **Apa yang didukung layanan?** Hanya gunakan jaringan yang aktif di aplikasi.
 4. **Seberapa cepat Anda butuh?** L2 terkonfirmasi dalam detik; Monero butuh waktu lebih lama untuk mengonfirmasi XMR.
-
-## Risiko yang sama di semua jaringan
-
-Tether dapat membekukan alamat di semua jaringan ini. MoneroP2P memakai kontrak terpisah per swap agar satu pembekuan tidak memengaruhi yang lain, tetapi risikonya tetap ada. Baca [pemberitahuan risiko](/id/risk-notice/).

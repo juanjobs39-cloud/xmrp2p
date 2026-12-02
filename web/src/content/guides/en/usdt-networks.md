@@ -20,7 +20,6 @@ related: [common-mistakes, swap-usdt-xmr]
 | Fee currency | TRX (energy and bandwidth) | ETH | ETH (on the L2) |
 | Typical cost | Variable; depends on available energy | Usually the highest | Usually low |
 | Common wallets | TronLink and others | MetaMask and compatible | MetaMask and compatible |
-| Can Tether freeze? | Yes | Yes | Yes |
 
 > We give no fee figures because they change with congestion and each network's decisions. Your wallet shows the exact cost before you sign.
 
@@ -39,7 +38,3 @@ Same value, different network. USDT on Tron cannot be sent directly to an Ethere
 2. **Do you have the fee currency?** Without ETH (or TRX) you cannot sign.
 3. **What does the service support?** Only use networks active in the app.
 4. **How fast do you need it?** L2s confirm in seconds; Monero takes longer to confirm the XMR.
-
-## A risk shared by all
-
-Tether can freeze addresses on all these networks. MoneroP2P uses a separate contract per swap so one freeze does not affect others, but the risk exists. Read the [risk notice](/en/risk-notice/).

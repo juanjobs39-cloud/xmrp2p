@@ -8,7 +8,6 @@
   "How to be a maker": "メイカーになるには",
   "Be a maker": "メイカーになる",
   "Open the app": "アプリを開く",
-  "⚠️ Maximum 100 USDT per swap. Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ 1回のスワップは最大100 USDTです。暗号資産の取引は取り消せず、価格は変動し、USDTの発行元はアドレスを凍結できます。お住まいの国の法律を守る責任はご自身にあります。",
   "Risk notice": "リスクに関する注意",
   "About": "概要",
   "Contact": "お問い合わせ",
@@ -313,5 +312,6 @@
   "With your local currency (P2P Fiat)": "自国通貨で（P2P Fiat）",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "アトミックスワップアプリ：Arbitrum の USDT を Monero (XMR) に、非カストディアル",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Arbitrum One の USDT をメイカーと Monero に交換。コントラクトが USDT を預かり、失敗時は取り戻せます。1 回最大 100 USDT、アカウント・KYC 不要。",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC・USDT・ETH など 2,500 種類以上を、アカウント・KYC なしで Monero (XMR) に交換。最大 14 の即時取引所を比較、保証付き。XMR→BTC も可能。"
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC・USDT・ETH など 2,500 種類以上を、アカウント・KYC なしで Monero (XMR) に交換。最大 14 の即時取引所を比較、保証付き。XMR→BTC も可能。",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ 暗号資産の取引は取り消せず、価格は変動します。お住まいの国の法律を守る責任はご自身にあります。"
 }

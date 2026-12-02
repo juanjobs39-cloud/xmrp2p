@@ -8,7 +8,6 @@
   "How to be a maker": "如何成为做市方",
   "Be a maker": "成为做市方",
   "Open the app": "打开应用",
-  "⚠️ Maximum 100 USDT per swap. Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ 每笔兑换最多 100 USDT。加密货币交易不可撤销，价格波动大，USDT 发行方可以冻结地址，你需自行遵守所在国家的法律。",
   "Risk notice": "风险提示",
   "About": "关于",
   "Contact": "联系我们",
@@ -313,5 +312,6 @@
   "With your local currency (P2P Fiat)": "用本地货币（P2P Fiat）",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "原子交换应用：Arbitrum 上的 USDT 换门罗币 (XMR)，非托管",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "与做市商把 Arbitrum One 上的 USDT 换成门罗币：合约托管你的 USDT，出问题可取回。每次最多 100 USDT，无需账户或 KYC。",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "无需账户或 KYC，把 BTC、USDT、ETH 等 2,500+ 种币换成门罗币 (XMR)：比较多达 14 家即时兑换平台，有保障。也可 XMR 换 BTC。"
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "无需账户或 KYC，把 BTC、USDT、ETH 等 2,500+ 种币换成门罗币 (XMR)：比较多达 14 家即时兑换平台，有保障。也可 XMR 换 BTC。",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ 加密货币交易不可撤销，价格会波动，遵守所在国家的法律是你自己的责任。"
 }

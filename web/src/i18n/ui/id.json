@@ -12,7 +12,6 @@
   "New": "Baru",
   "Be a maker": "Jadi maker",
   "Crypto swaps": "Tukar kripto",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Transaksi kripto tidak dapat dibatalkan, harga bergejolak, penerbit USDT dapat membekukan alamat, dan Anda bertanggung jawab mematuhi hukum di negara Anda.",
   "Risk notice": "Peringatan risiko",
   "Nobody holds your funds: not us, not the makers.": "Tidak ada yang memegang dana Anda: bukan kami, bukan para maker.",
   "Product": "Produk",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Dengan mata uang lokal (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "Aplikasi atomic swap: USDT di Arbitrum ke Monero (XMR), tanpa kustodian",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Tukar USDT di Arbitrum One ke Monero dengan maker: kontrak menahan USDT Anda dan mengembalikannya jika gagal. Hingga 100 USDT per swap, tanpa akun atau KYC.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Tukar BTC, USDT, ETH, dan 2.500+ koin ke Monero (XMR) tanpa akun atau KYC: bandingkan hingga 14 bursa instan, dengan jaminan. Juga XMR ke BTC."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "Tukar BTC, USDT, ETH, dan 2.500+ koin ke Monero (XMR) tanpa akun atau KYC: bandingkan hingga 14 bursa instan, dengan jaminan. Juga XMR ke BTC.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Transaksi kripto tidak dapat dibatalkan, harga bergejolak, dan Anda bertanggung jawab mematuhi hukum di negara Anda."
 }

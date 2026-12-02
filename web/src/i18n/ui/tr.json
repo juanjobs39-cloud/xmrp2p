@@ -12,7 +12,6 @@
   "New": "Yeni",
   "Be a maker": "Maker ol",
   "Crypto swaps": "Kripto takasları",
-  "⚠️ Crypto transactions are irreversible, prices are volatile, the USDT issuer can freeze addresses, and you are responsible for complying with your country's laws.": "⚠️ Kripto işlemleri geri alınamaz, fiyatlar oynaktır, USDT ihraççısı adresleri dondurabilir ve ülkenizin yasalarına uymak sizin sorumluluğunuzdadır.",
   "Risk notice": "Risk bildirimi",
   "Nobody holds your funds: not us, not the makers.": "Fonlarınızı kimse tutmaz: ne biz ne de makerlar.",
   "Product": "Ürün",
@@ -316,5 +315,6 @@
   "With your local currency (P2P Fiat)": "Yerel paranızla (P2P Fiat)",
   "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial": "Atomik takas uygulaması: Arbitrum'daki USDT'yi Monero'ya (XMR), emanetsiz",
   "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.": "Arbitrum One'daki USDT'yi maker'larla Monero'ya çevirin: sözleşme USDT'nizi tutar, sorun olursa geri alırsınız. Takas başına 100 USDT'ye kadar, hesap veya KYC yok.",
-  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH ve 2.500+ coin'i hesap veya KYC olmadan Monero'ya (XMR) çevirin: 14'e kadar anlık borsayı garantiyle karşılaştırın. XMR'den BTC'ye de."
+  "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.": "BTC, USDT, ETH ve 2.500+ coin'i hesap veya KYC olmadan Monero'ya (XMR) çevirin: 14'e kadar anlık borsayı garantiyle karşılaştırın. XMR'den BTC'ye de.",
+  "⚠️ Crypto transactions are irreversible, prices are volatile, and you are responsible for complying with your country's laws.": "⚠️ Kripto işlemleri geri alınamaz, fiyatlar oynaktır ve ülkenizin yasalarına uymak sizin sorumluluğunuzdadır."
 }

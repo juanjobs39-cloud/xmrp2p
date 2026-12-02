@@ -44,10 +44,6 @@
         "a": "Son los dos plazos del contrato. Antes de t0 puedes confirmar o reembolsar. Después de confirmar, o entre t0 y t1, el maker puede cobrar. Desde t1 puedes reembolsar si el maker no cobró."
       },
       {
-        "q": "¿Pueden congelar mis fondos?",
-        "a": "Tether, el emisor de USDT, puede congelar direcciones. Cada swap usa un contrato separado para que una congelación no afecte a los demás, pero el riesgo existe. El XMR no puede ser congelado por un emisor."
-      },
-      {
         "q": "¿Qué redes de USDT soporta?",
         "a": "USDT en Arbitrum One (USD₮0). El modo de práctica usa Arbitrum Sepolia. Se evalúa Tron, cuyo contrato ya compila pero falta probarlo."
       },
@@ -116,10 +112,6 @@
       {
         "q": "What are t0 and t1?",
         "a": "The contract's two deadlines. Before t0 you can confirm or refund. After you confirm, or between t0 and t1, the maker can claim. From t1 you can refund if the maker did not claim."
-      },
-      {
-        "q": "Can my funds be frozen?",
-        "a": "Tether, the USDT issuer, can freeze addresses. Each swap uses a separate contract so one freeze does not affect others, but the risk exists. XMR cannot be frozen by an issuer."
       },
       {
         "q": "Which USDT networks are supported?",
@@ -192,10 +184,6 @@
         "a": "Os dois prazos do contrato. Antes de t0 você pode confirmar ou reembolsar. Depois que você confirma, ou entre t0 e t1, o maker pode resgatar. A partir de t1 você pode reembolsar se o maker não resgatou."
       },
       {
-        "q": "Meus fundos podem ser congelados?",
-        "a": "A Tether, emissora do USDT, pode congelar endereços. Cada swap usa um contrato separado para que um congelamento não afete os outros, mas o risco existe. O XMR não pode ser congelado por um emissor."
-      },
-      {
         "q": "Quais redes de USDT são suportadas?",
         "a": "USDT na Arbitrum One (USD₮0). O modo de prática usa a Arbitrum Sepolia. A Tron está em avaliação; o contrato para ela já compila, mas ainda precisa de testes."
       },
@@ -264,10 +252,6 @@
       {
         "q": "Что такое t0 и t1?",
         "a": "Два срока контракта. До t0 вы можете подтвердить или сделать возврат. После вашего подтверждения или между t0 и t1 мейкер может забрать оплату. Начиная с t1 вы можете сделать возврат, если мейкер ничего не забрал."
-      },
-      {
-        "q": "Могут ли мои средства заморозить?",
-        "a": "Tether, эмитент USDT, может замораживать адреса. Каждый своп использует отдельный контракт, чтобы одна заморозка не затрагивала другие, но риск существует. XMR эмитент заморозить не может."
       },
       {
         "q": "Какие сети USDT поддерживаются?",
@@ -340,10 +324,6 @@
         "a": "Die zwei Fristen des Vertrags. Vor t0 kannst du bestätigen oder dir erstatten lassen. Nach deiner Bestätigung oder zwischen t0 und t1 kann der Maker kassieren. Ab t1 kannst du dir erstatten lassen, wenn der Maker nicht kassiert hat."
       },
       {
-        "q": "Können meine Mittel gesperrt werden?",
-        "a": "Tether, der Emittent von USDT, kann Adressen sperren. Jeder Swap nutzt einen eigenen Vertrag, damit eine Sperre andere nicht betrifft, aber das Risiko besteht. XMR kann von keinem Emittenten gesperrt werden."
-      },
-      {
         "q": "Welche USDT-Netzwerke werden unterstützt?",
         "a": "USDT auf Arbitrum One (USD₮0). Der Übungsmodus nutzt Arbitrum Sepolia. Tron ist in Prüfung; sein Vertrag kompiliert bereits, braucht aber noch Tests."
       },
@@ -412,10 +392,6 @@
       {
         "q": "Que sont t0 et t1 ?",
         "a": "Les deux délais du contrat. Avant t0, tu peux confirmer ou te faire rembourser. Après ta confirmation, ou entre t0 et t1, le maker peut encaisser. À partir de t1, tu peux te faire rembourser si le maker n'a pas encaissé."
-      },
-      {
-        "q": "Mes fonds peuvent-ils être gelés ?",
-        "a": "Tether, l'émetteur de l'USDT, peut geler des adresses. Chaque swap utilise un contrat séparé pour qu'un gel n'affecte pas les autres, mais le risque existe. Le XMR ne peut être gelé par aucun émetteur."
       },
       {
         "q": "Quels réseaux USDT sont pris en charge ?",
@@ -488,10 +464,6 @@
         "a": "Le due scadenze del contratto. Prima di t0 puoi confermare o chiedere il rimborso. Dopo la tua conferma, o tra t0 e t1, il maker può incassare. Da t1 puoi chiedere il rimborso se il maker non ha incassato."
       },
       {
-        "q": "I miei fondi possono essere congelati?",
-        "a": "Tether, l'emittente di USDT, può congelare indirizzi. Ogni swap usa un contratto separato perché un congelamento non coinvolga gli altri, ma il rischio esiste. Gli XMR non possono essere congelati da nessun emittente."
-      },
-      {
         "q": "Quali reti USDT sono supportate?",
         "a": "USDT su Arbitrum One (USD₮0). La modalità di prova usa Arbitrum Sepolia. Tron è in valutazione; il suo contratto compila già ma deve ancora essere testato."
       },
@@ -560,10 +532,6 @@
       {
         "q": "Що таке t0 і t1?",
         "a": "Два строки контракту. До t0 ви можете підтвердити або зробити повернення. Після вашого підтвердження або між t0 і t1 мейкер може забрати оплату. Починаючи з t1 ви можете зробити повернення, якщо мейкер нічого не забрав."
-      },
-      {
-        "q": "Чи можуть мої кошти заморозити?",
-        "a": "Tether, емітент USDT, може заморожувати адреси. Кожен своп використовує окремий контракт, щоб одне заморожування не зачіпало інші, але ризик існує. XMR емітент заморозити не може."
       },
       {
         "q": "Які мережі USDT підтримуються?",
@@ -636,10 +604,6 @@
         "a": "合约的两个期限。t0 之前你可以确认或退款。你确认之后，或在 t0 与 t1 之间，做市方可以领取。从 t1 起，如果做市方没有领取，你可以退款。"
       },
       {
-        "q": "我的资金会被冻结吗？",
-        "a": "USDT 发行方 Tether 可以冻结地址。每笔兑换使用独立合约，因此一次冻结不会影响其他兑换，但风险仍然存在。XMR 不会被发行方冻结。"
-      },
-      {
         "q": "支持哪些 USDT 网络？",
         "a": "Arbitrum One 上的 USDT（USD₮0）。练习模式使用 Arbitrum Sepolia。Tron 正在评估中；其合约已能编译，但仍需测试。"
       },
@@ -708,10 +672,6 @@
       {
         "q": "t0とt1とは？",
         "a": "コントラクトの2つの期限です。t0より前は、確認または返金ができます。あなたが確認した後、またはt0からt1の間は、メイカーが受け取れます。t1以降は、メイカーが受け取っていなければ返金できます。"
-      },
-      {
-        "q": "資金が凍結されることはありますか？",
-        "a": "USDTの発行元であるTetherはアドレスを凍結できます。スワップごとに別のコントラクトを使うので、1つの凍結がほかに影響することはありませんが、リスクはあります。XMRは発行元によって凍結されることはありません。"
       },
       {
         "q": "対応しているUSDTのネットワークは？",
@@ -784,10 +744,6 @@
         "a": "컨트랙트의 두 기한입니다. t0 전에는 확인하거나 환불할 수 있습니다. 여러분이 확인한 뒤, 또는 t0과 t1 사이에는 메이커가 수령할 수 있습니다. t1부터는 메이커가 수령하지 않았다면 환불할 수 있습니다."
       },
       {
-        "q": "자금이 동결될 수 있나요?",
-        "a": "USDT 발행사인 테더는 주소를 동결할 수 있습니다. 스왑마다 별도의 컨트랙트를 쓰므로 하나가 동결돼도 다른 스왑에는 영향이 없지만, 위험은 존재합니다. XMR은 발행사가 동결할 수 없습니다."
-      },
-      {
         "q": "어떤 USDT 네트워크를 지원하나요?",
         "a": "Arbitrum One의 USDT(USD₮0)입니다. 연습 모드는 Arbitrum Sepolia를 씁니다. 트론은 검토 중이며, 컨트랙트는 이미 컴파일되지만 아직 테스트가 필요합니다."
       },
@@ -856,10 +812,6 @@
       {
         "q": "t0 और t1 क्या हैं?",
         "a": "कॉन्ट्रैक्ट की दो समय-सीमाएँ. t0 से पहले आप पुष्टि या रिफ़ंड कर सकते हैं. आपकी पुष्टि के बाद, या t0 और t1 के बीच, मेकर क्लेम कर सकता है. t1 से, अगर मेकर ने क्लेम नहीं किया, तो आप रिफ़ंड कर सकते हैं."
-      },
-      {
-        "q": "क्या मेरे फ़ंड फ़्रीज़ हो सकते हैं?",
-        "a": "USDT जारी करने वाली Tether पते फ़्रीज़ कर सकती है. हर स्वैप अलग कॉन्ट्रैक्ट इस्तेमाल करता है ताकि एक फ़्रीज़ दूसरों पर असर न डाले, लेकिन जोखिम है. XMR को कोई जारीकर्ता फ़्रीज़ नहीं कर सकता."
       },
       {
         "q": "कौन-से USDT नेटवर्क समर्थित हैं?",
@@ -932,10 +884,6 @@
         "a": "دو مهلت قرارداد. پیش از t0 می‌توانید تأیید یا بازپرداخت کنید. پس از تأیید شما، یا بین t0 و t1، میکر می‌تواند برداشت کند. از t1 به بعد، اگر میکر برداشت نکرده باشد، می‌توانید بازپرداخت کنید."
       },
       {
-        "q": "آیا دارایی من ممکن است مسدود شود؟",
-        "a": "Tether، صادرکننده USDT، می‌تواند آدرس‌ها را مسدود کند. هر سواپ از قرارداد جداگانه‌ای استفاده می‌کند تا مسدود شدن یکی بر بقیه اثر نگذارد، اما ریسک وجود دارد. XMR را هیچ صادرکننده‌ای نمی‌تواند مسدود کند."
-      },
-      {
         "q": "کدام شبکه‌های USDT پشتیبانی می‌شوند؟",
         "a": "USDT روی Arbitrum One (USD₮0). حالت تمرین از Arbitrum Sepolia استفاده می‌کند. ترون در دست بررسی است؛ قرارداد آن کامپایل می‌شود اما هنوز به آزمایش نیاز دارد."
       },
@@ -1004,10 +952,6 @@
       {
         "q": "t0 ve t1 nedir?",
         "a": "Sözleşmenin iki süresidir. t0'dan önce onaylayabilir veya iade alabilirsiniz. Onayladıktan sonra veya t0 ile t1 arasında maker talep edebilir. t1'den itibaren maker talep etmediyse iade alabilirsiniz."
-      },
-      {
-        "q": "Fonlarım dondurulabilir mi?",
-        "a": "USDT ihraççısı Tether adresleri dondurabilir. Her takas ayrı bir sözleşme kullanır, böylece bir dondurma diğerlerini etkilemez, ancak risk vardır. XMR bir ihraççı tarafından dondurulamaz."
       },
       {
         "q": "Hangi USDT ağları destekleniyor?",
@@ -1080,10 +1024,6 @@
         "a": "Hai thời hạn của hợp đồng. Trước t0 bạn có thể xác nhận hoặc hoàn tiền. Sau khi bạn xác nhận, hoặc giữa t0 và t1, maker có thể nhận tiền. Từ t1, nếu maker chưa nhận, bạn có thể hoàn tiền."
       },
       {
-        "q": "Tiền của tôi có thể bị đóng băng không?",
-        "a": "Tether, đơn vị phát hành USDT, có thể đóng băng địa chỉ. Mỗi giao dịch dùng một hợp đồng riêng nên một lần đóng băng không ảnh hưởng các giao dịch khác, nhưng rủi ro vẫn tồn tại. XMR không thể bị đơn vị phát hành nào đóng băng."
-      },
-      {
         "q": "Hỗ trợ những mạng USDT nào?",
         "a": "USDT (USD₮0) trên Arbitrum One. Chế độ thử dùng Arbitrum Sepolia. Tron đang được đánh giá; hợp đồng đã biên dịch nhưng vẫn cần thử nghiệm."
       },
@@ -1152,10 +1092,6 @@
       {
         "q": "Apa itu t0 dan t1?",
         "a": "Dua tenggat kontrak. Sebelum t0 Anda dapat konfirmasi atau refund. Setelah Anda konfirmasi, atau antara t0 dan t1, maker dapat mengklaim. Mulai t1, jika maker belum mengklaim, Anda dapat refund."
-      },
-      {
-        "q": "Bisakah dana saya dibekukan?",
-        "a": "Tether, penerbit USDT, dapat membekukan alamat. Setiap swap memakai kontrak terpisah sehingga satu pembekuan tidak memengaruhi yang lain, tetapi risikonya tetap ada. XMR tidak dapat dibekukan oleh penerbit mana pun."
       },
       {
         "q": "Jaringan USDT apa yang didukung?",
