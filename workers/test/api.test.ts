@@ -20,6 +20,17 @@ describe("API pública", () => {
     expect(Object.keys(j.paths)).toContain("/v1/quote");
   });
 
+  it("la API queda fuera de los buscadores solo en su dominio", async () => {
+    const h = await SELF.fetch("https://api.monerop2p.app/v1/health");
+    expect(h.headers.get("x-robots-tag")).toBe("noindex");
+    const robots = await SELF.fetch("https://api.monerop2p.app/robots.txt");
+    expect(robots.status).toBe(200);
+    expect(await robots.text()).toContain("Disallow: /");
+    // El sitio de P2P Fiat comparte este código y sí debe indexarse.
+    const fiat = await SELF.fetch("https://fiat.monerop2p.app/v1/health");
+    expect(fiat.headers.get("x-robots-tag")).toBeNull();
+  });
+
   it("red inactiva → 404", async () => {
     expect((await get("/v1/offers?network=tron_nile")).status).toBe(404);
   });

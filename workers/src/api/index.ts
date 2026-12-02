@@ -94,10 +94,19 @@ async function route(req: Request, env: Env): Promise<Response> {
   throw new HttpError(404, "ruta no encontrada");
 }
 
+/** ¿La petición llega al dominio de la API (api.monerop2p.app, api-beta…)? */
+export const isApiHost = (req: Request): boolean => new URL(req.url).hostname.startsWith("api");
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const cors = corsHeaders(req, env);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    // La API no es contenido para buscadores: robots.txt lo prohíbe y cada respuesta lleva noindex.
+    // Solo en el dominio de la API (api.*): el sitio de P2P Fiat usa este mismo código y sí se indexa.
+    const apiHost = isApiHost(req);
+    if (apiHost && new URL(req.url).pathname === "/robots.txt") {
+      return new Response("User-agent: *\nDisallow: /\n", { headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
+    }
     let res: Response;
     try {
       res = await route(req, env);
@@ -109,6 +118,7 @@ export default {
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
     out.headers.set("x-content-type-options", "nosniff");
+    if (apiHost) out.headers.set("x-robots-tag", "noindex");
     return out;
   },
   // Monitoreo de la fábrica con dinero real (cron en wrangler.toml).

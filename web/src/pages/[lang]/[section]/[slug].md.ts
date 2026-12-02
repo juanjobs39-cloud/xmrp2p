@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { fmtDate, guidePath, newsIndex, newsPath } from "../../../lib/content";
-import { ROUTES } from "../../../site";
+import { fmtDate, guideHere, guideLocalPath, newsIndex, newsPath } from "../../../lib/content";
+import { PATHS, SITE_KIND } from "../../../site";
 import { makeT } from "../../../i18n/ui";
 
 interface Doc {
@@ -15,11 +15,11 @@ interface Doc {
 
 /** Versión Markdown de cada guía y de cada novedad en la misma URL terminada en .md (p. ej. /es/guias/<slug>.md). */
 export const getStaticPaths: GetStaticPaths = async () => [
-  ...(await getCollection("guides")).map((g) => ({
-    params: { lang: g.data.lang, section: ROUTES.guides[g.data.lang].split("/")[2], slug: g.data.slug },
-    props: { doc: { lang: g.data.lang, title: g.data.title, description: g.data.description, date: g.data.updated, url: guidePath(g), body: g.body ?? "" } satisfies Doc },
+  ...(await getCollection("guides", guideHere)).map((g) => ({
+    params: { lang: g.data.lang, section: PATHS.guides![g.data.lang].split("/")[2], slug: g.data.slug },
+    props: { doc: { lang: g.data.lang, title: g.data.title, description: g.data.description, date: g.data.updated, url: guideLocalPath(g), body: g.body ?? "" } satisfies Doc },
   })),
-  ...(await getCollection("news")).map((n) => ({
+  ...(SITE_KIND === "main" ? await getCollection("news") : []).map((n) => ({
     params: { lang: n.data.lang, section: newsIndex(n.data.lang).split("/")[2], slug: n.data.slug },
     props: { doc: { lang: n.data.lang, title: n.data.title, description: n.data.description, date: n.data.updated ?? n.data.published, url: newsPath(n), body: n.body ?? "" } satisfies Doc },
   })),

@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { fmtDate, guidePath, guides, newsList, newsPath, NEWS_LANGS, plain, type NewsLang } from "../lib/content";
-import { LANG_INFO, LANGS, SITE } from "../site";
+import { LANG_INFO, LANGS, SITE, SITE_KIND } from "../site";
 
 /** Contenido completo en texto plano: novedades, guías y preguntas frecuentes en cada idioma (inglés y español primero). */
 export const GET: APIRoute = async ({ site }) => {
@@ -24,7 +24,8 @@ Languages / idiomas: ${LANGS.join(", ")}.
   for (const lang of order) {
     const name = LANG_INFO[lang].name;
     parts.push(`\n\n# ${name} (${lang})\n`);
-    if ((NEWS_LANGS as readonly string[]).includes(lang)) {
+    // Las novedades viven en el sitio principal.
+    if (SITE_KIND === "main" && (NEWS_LANGS as readonly string[]).includes(lang)) {
       const news = await newsList(lang as NewsLang);
       if (news.length) parts.push(`\n## News — ${name}\n`);
       for (const n of news) {

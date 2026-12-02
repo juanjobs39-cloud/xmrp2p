@@ -1,0 +1,12 @@
+# Sitio del swap atómico (atomic.monerop2p.app), servido como archivos estáticos desde un Worker.
+# Construir antes:  cd ../web && PUBLIC_SITE=atomic npm run build
+# Desplegar:        env -u NODE_USE_SYSTEM_CA npx wrangler deploy -c wrangler.atomic.toml
+name = "monerop2p-atomic"
+compatibility_date = "2026-08-20"
+workers_dev = false
+routes = [{ pattern = "atomic.monerop2p.app", custom_domain = true }]
+
+[assets]
+directory = "../web/dist-atomic"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

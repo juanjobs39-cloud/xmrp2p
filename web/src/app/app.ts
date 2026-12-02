@@ -6,6 +6,15 @@
 import type { Address, Hex } from "viem";
 import { api, type MakerReply, type Offer } from "./api";
 import { API_URL, DRAFT_UI, isDeployed, NETWORKS, POLICY, selectedNetwork, validXmrAddress, type EvmNetwork } from "./config";
+
+/**
+ * La app se publica en dos sitios: el exchange (monerop2p.app, solo exchanges instantáneos de Trocador) y el
+ * swap atómico (atomic.monerop2p.app, PUBLIC_SITE=atomic, solo makers). En cada uno se apaga lo del otro.
+ */
+const ATOMIC_SITE = import.meta.env.PUBLIC_SITE === "atomic";
+/** Portada del exchange en el idioma de la página (el aviso del sitio atómico manda ahí). */
+const exchangeUrl = (lang: string) =>
+  `${((import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? "https://monerop2p.app").replace(/\/$/, "")}/${lang}/app/`;
 import { availableRange, quotesFor } from "./quick";
 import { coinById, coinId, DEFAULT_COIN, iconEl, networkName, type Coin } from "./coins";
 import { mountCoinPicker } from "./coin-picker";
@@ -155,7 +164,8 @@ export class SwapApp {
     // La vista simple se conecta antes de cargar ofertas: un clic temprano no debe recargar la página.
     if (DRAFT_UI) this.mountQuick();
     if (DRAFT_UI) void this.trocResume();
-    await this.loadOffers();
+    // El exchange no muestra makers: solo el sitio atómico carga sus ofertas.
+    if (ATOMIC_SITE || !DRAFT_UI) await this.loadOffers();
     this.applyDeepLink();
     void this.attachWallet();
   }
@@ -253,7 +263,7 @@ export class SwapApp {
     if (!rates.quotes.length) return false;
     this.trocRates = rates;
     $("quick-why").textContent = why;
-    $("quick-why").hidden = false;
+    $("quick-why").hidden = !why;
     $("quick-title").textContent = t(this.lang, "troc_title", { n: rates.quotes.length, usdt: raw, coin: side === "sell" ? "XMR" : coin.label });
     $("quick-list").replaceChildren(
       ...rates.quotes.map((q, i) => {
@@ -546,6 +556,23 @@ export class SwapApp {
     const usdt = Number(raw);
     if (!/^\d+(\.\d{1,8})?$/.test(raw) || !(usdt > 0)) throw new Error(t(this.lang, "quick_bad"));
     const coin = this.net.testnet ? coinById(DEFAULT_COIN) : this.quickCoin;
+    // Sitio atómico: otra moneda o vender XMR no los hacen los makers; se manda al exchange.
+    if (ATOMIC_SITE && !this.net.testnet && (this.side === "sell" || coinId(coin) !== DEFAULT_COIN)) {
+      $("quick-results").hidden = true;
+      $("quick-troc-pay").hidden = true;
+      $("quick-trocador").hidden = true;
+      this.goExchange("");
+      return;
+    }
+    // Exchange (monerop2p.app): solo exchanges instantáneos de Trocador, sin ofertas de makers.
+    if (!ATOMIC_SITE && !this.net.testnet) {
+      $("banner").hidden = true;
+      $("quick-results").hidden = true;
+      $("quick-troc-pay").hidden = true;
+      $("quick-trocador").hidden = true;
+      if (await this.trocadorList(raw, this.side === "sell" ? t(this.lang, "sell_why", { coin: coin.label }) : "", coin, this.side)) return;
+      throw new Error(t(this.lang, "backend_error"));
+    }
     // Vender XMR: solo exchanges instantáneos de Trocador (los makers solo venden XMR).
     if (this.side === "sell" && !this.net.testnet) {
       $("banner").hidden = true;
@@ -582,6 +609,11 @@ export class SwapApp {
         cap && usdt > cap
           ? t(this.lang, "quick_over", { usdt: raw })
           : t(this.lang, "quick_none", { usdt: raw, range: range ? t(this.lang, "quick_range", { min: range.min, max: range.max }) : "" });
+      // Sitio atómico: sin makers para el monto, se manda al exchange de monerop2p.app.
+      if (ATOMIC_SITE) {
+        this.goExchange(t(this.lang, "atomic_none", { usdt: raw, range: range ? t(this.lang, "quick_range", { min: range.min, max: range.max }) : "" }));
+        return;
+      }
       // Solo se consulta a Trocador cuando ningún maker cubre el monto (lo acordado con ellos).
       if (await this.trocadorList(raw, why, coin)) return;
       $("quick-trocador-why").textContent = why;
@@ -1070,6 +1102,17 @@ export class SwapApp {
 
   private status(text: string): void {
     $("status").textContent = text;
+  }
+
+  /** Aviso del sitio atómico con enlace al exchange de monerop2p.app (otras monedas, vender XMR o sin makers). */
+  private goExchange(lead: string): void {
+    const b = $("banner");
+    const a = document.createElement("a");
+    a.href = exchangeUrl(this.lang);
+    a.textContent = t(this.lang, "go_exchange_link");
+    b.replaceChildren(`${lead ? lead + " " : ""}${t(this.lang, "go_exchange")} `, a);
+    b.dataset.kind = "warn";
+    b.hidden = false;
   }
 
   private banner(text: string, kind: "warn" | "danger"): void {

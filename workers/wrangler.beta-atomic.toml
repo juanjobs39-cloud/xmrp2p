@@ -1,0 +1,13 @@
+# Vista previa del sitio del swap atómico (atomic-beta.monerop2p.app), servido como archivos estáticos
+# desde un Worker, igual que beta.monerop2p.app (MetaMask desconfía de los dominios *.pages.dev).
+# Construir antes:  cd ../web && PUBLIC_SITE=atomic PUBLIC_ATOMIC_SITE_URL=https://atomic-beta.monerop2p.app PUBLIC_SITE_URL=https://beta.monerop2p.app npm run build
+# Desplegar:        env -u NODE_USE_SYSTEM_CA npx wrangler deploy -c wrangler.beta-atomic.toml
+name = "monerop2p-atomic-beta"
+compatibility_date = "2026-08-20"
+workers_dev = false
+routes = [{ pattern = "atomic-beta.monerop2p.app", custom_domain = true }]
+
+[assets]
+directory = "../web/dist-atomic"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

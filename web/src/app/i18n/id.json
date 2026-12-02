@@ -105,5 +105,8 @@
   "troc_hint_sending": "Exchange sedang mengirim {coin} Anda. Akan tiba dalam beberapa menit.",
   "troc_close": "Tutup pertukaran ini",
   "troc_close_confirm": "Pertukaran tetap berjalan di Trocador meskipun Anda menutup tampilan ini. Sudahkah Anda menyimpan ID-nya?",
-  "troc_resumed": "Kami melanjutkan pertukaran Anda yang sedang berjalan."
+  "troc_resumed": "Kami melanjutkan pertukaran Anda yang sedang berjalan.",
+  "atomic_none": "Saat ini tidak ada maker untuk {usdt} USDT{range}.",
+  "go_exchange": "Untuk koin lain, menjual XMR, atau jumlah tanpa maker, gunakan exchange MoneroP2P: membandingkan exchange instan tanpa KYC, dengan jaminan.",
+  "go_exchange_link": "Ke exchange →"
 }

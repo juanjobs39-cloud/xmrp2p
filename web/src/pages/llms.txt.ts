@@ -1,10 +1,11 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { guidePath, guides, newsList, newsPath, NEWS_LANGS, type NewsLang } from "../lib/content";
-import { LANG_INFO, LANGS, ROUTES, SITE, fiatHref } from "../site";
+import { ATOMIC_URL, LANG_INFO, LANGS, MAIN_URL, ROUTES, SITE, SITE_KIND, fiatHref } from "../site";
 
 /** /llms.txt según la propuesta de llmstxt.org: resumen del sitio y páginas clave (inglés primero). */
 export const GET: APIRoute = async ({ site }) => {
+  if (SITE_KIND === "atomic") return atomicLlms(site);
   const abs = (p: string) => new URL(p, site).href;
   const api = SITE.apiUrl || "https://api.monerop2p.app";
   const pages = await getCollection("pages");
@@ -72,6 +73,7 @@ Key facts:
 - Makers: anyone can be a maker from the browser (no install) or with a self-hosted 24/7 daemon. Offers disappear automatically when a maker goes offline.
 - P2P Fiat (${fiatHref("en")}): buy or sell XMR for local currency (MXN, USD, EUR, COP, ARS, BRL and more) person to person with a 2-of-3 Monero multisig escrow, no KYC. It also has an official ad "Verified · Guaranteed" run by the platform to buy or sell XMR with USDC on any network (and other coins): the XMR lands in the Monero wallet of your account, with steps and a deposit countdown like a P2P order. Accounts include Monero, USDT, ETH and USDC (Arbitrum One) wallets. Its own llms.txt: ${SITE.fiatUrl}/llms.txt
 - Telegram bot @MoneroP2PFiatBot: opens the exchange and the P2P market inside Telegram, sends order and swap notifications and optional alerts about new ads. No account needed for alerts.
+- Atomic-swap site: ${ATOMIC_URL}/en/ (USDT ↔ XMR without custody, makers, guides). Its own llms.txt: ${ATOMIC_URL}/llms.txt
 - MoneroP2P Wallet: an open-source browser extension wallet for Monero. Details: ${abs(ROUTES.wallet.en)}
 - Open source (AGPL-3.0): ${SITE.repo}
 - Languages: the swap app is in ${LANGS.map((l) => LANG_INFO[l].name).join(", ")}. Guides are in all of them; news in English, Spanish, Portuguese, Russian, German, French, Italian, Turkish, Vietnamese and Indonesian. P2P Fiat is in English, Spanish, Portuguese, Russian, German, French, Italian, Turkish and Ukrainian.
@@ -157,3 +159,55 @@ ${appBlocks.join("\n\n")}
 `;
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
 };
+
+/** llms.txt del sitio del swap atómico (atomic.monerop2p.app): solo lo suyo, y el exchange con su URL. */
+async function atomicLlms(site: URL | undefined) {
+  const abs = (p: string) => new URL(p, site).href;
+  const pages = await getCollection("pages");
+  const pageLine = (key: string, lang: "en" | "es") => {
+    const p = pages.find((x) => x.data.key === key && x.data.lang === lang);
+    return p ? `- [${p.data.title}](${abs(ROUTES[key]![lang])}): ${p.data.description}` : "";
+  };
+  const keys = ["how", "security", "maker", "risks"];
+  const block = async (lang: "en" | "es") =>
+    (await guides(lang)).map((g) => `- [${g.data.title}](${abs(guidePath(g))}): ${g.data.description}`).join("\n");
+  const body = `# ${SITE.brand} Atomic Swap
+
+> Non-custodial USDT ↔ Monero (XMR) atomic swaps on Arbitrum One. A smart contract locks the USDT and only releases it to the seller (maker) when the maker reveals the secret that lets the buyer take the XMR; if anything fails, the buyer gets the USDT back. Maximum 100 USDT per swap. No account, no KYC. Part of ${SITE.brand} (${MAIN_URL}).
+
+Key facts:
+- Live with real money since October 26, 2026. USDT (USD₮0) on Arbitrum One ↔ Monero mainnet.
+- Swap contract (SwapFactory) on Arbitrum One: 0x88fc05Cb07C5b69fbed1F7B1c1F784Cd26e99535 — source verified on Sourcify (exact match). Verification: Halmos (7/7 properties proven), Aderyn (0 high findings), Slither (no medium or high findings). No external audit yet.
+- Fee: 0.5% of each completed swap, paid by the maker. The contract caps it at 1%.
+- Makers: anyone can be a maker from the browser (no install) or with a self-hosted 24/7 daemon.
+- For other coins (BTC, USDT on any network, ETH, SOL, 2,500+ coins) or larger amounts, use the exchange: ${MAIN_URL}/en/app/
+- Open source (AGPL-3.0): ${SITE.repo}
+- Languages: ${LANGS.map((l) => LANG_INFO[l].name).join(", ")}.
+
+## Main pages (English)
+
+- [Atomic swap app](${abs(ROUTES.app.en)}): USDT ↔ XMR with makers. Requires JavaScript.
+- [Be a maker](${abs(ROUTES.makerApp.en)}): offer XMR from the browser and earn a margin.
+${keys.map((k) => pageLine(k, "en")).filter(Boolean).join("\n")}
+
+## Páginas principales (español)
+
+- [App del swap atómico](${abs(ROUTES.app.es)}): USDT ↔ XMR con makers.
+- [Ser maker](${abs(ROUTES.makerApp.es)}): ofrece XMR desde el navegador y gana un margen.
+${keys.map((k) => pageLine(k, "es")).filter(Boolean).join("\n")}
+
+## Guides (English)
+
+${await block("en")}
+
+## Guías (español)
+
+${await block("es")}
+
+## Optional
+
+- [Full content in plain text](${abs("/llms-full.txt")})
+- [Exchange and everything else](${MAIN_URL}/llms.txt)
+`;
+  return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

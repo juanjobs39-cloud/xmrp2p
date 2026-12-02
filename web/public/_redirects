@@ -20,3 +20,51 @@
 /fa/p2p/* https://fiat.monerop2p.app/en/ 301
 /es/p2p https://fiat.monerop2p.app/es/ 301
 /en/p2p https://fiat.monerop2p.app/en/ 301
+
+# Páginas y guías del swap atómico: se mudaron a atomic.monerop2p.app el 2026-12-01.
+# 301 para que Google pase su posicionamiento al sitio nuevo. Una regla por ruta para todos los idiomas
+# (:lang), porque Cloudflare admite como máximo 100 reglas dinámicas.
+/es/aviso-de-riesgos/ https://atomic.monerop2p.app/es/aviso-de-riesgos/ 301
+/es/aviso-de-riesgos https://atomic.monerop2p.app/es/aviso-de-riesgos/ 301
+/es/como-funciona/ https://atomic.monerop2p.app/es/como-funciona/ 301
+/es/como-funciona https://atomic.monerop2p.app/es/como-funciona/ 301
+/es/conviertete-en-maker/ https://atomic.monerop2p.app/es/conviertete-en-maker/ 301
+/es/conviertete-en-maker https://atomic.monerop2p.app/es/conviertete-en-maker/ 301
+/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios/ https://atomic.monerop2p.app/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios/ 301
+/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios https://atomic.monerop2p.app/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios/ 301
+/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios.md https://atomic.monerop2p.app/es/guias/como-cambiar-usdt-a-monero-sin-intermediarios.md 301
+/es/guias/cuanto-cuesta-cambiar-usdt-a-monero/ https://atomic.monerop2p.app/es/guias/cuanto-cuesta-cambiar-usdt-a-monero/ 301
+/es/guias/cuanto-cuesta-cambiar-usdt-a-monero https://atomic.monerop2p.app/es/guias/cuanto-cuesta-cambiar-usdt-a-monero/ 301
+/es/guias/cuanto-cuesta-cambiar-usdt-a-monero.md https://atomic.monerop2p.app/es/guias/cuanto-cuesta-cambiar-usdt-a-monero.md 301
+/es/guias/que-es-un-atomic-swap/ https://atomic.monerop2p.app/es/guias/que-es-un-atomic-swap/ 301
+/es/guias/que-es-un-atomic-swap https://atomic.monerop2p.app/es/guias/que-es-un-atomic-swap/ 301
+/es/guias/que-es-un-atomic-swap.md https://atomic.monerop2p.app/es/guias/que-es-un-atomic-swap.md 301
+/es/guias/que-hacer-si-cerraste-la-pestana/ https://atomic.monerop2p.app/es/guias/que-hacer-si-cerraste-la-pestana/ 301
+/es/guias/que-hacer-si-cerraste-la-pestana https://atomic.monerop2p.app/es/guias/que-hacer-si-cerraste-la-pestana/ 301
+/es/guias/que-hacer-si-cerraste-la-pestana.md https://atomic.monerop2p.app/es/guias/que-hacer-si-cerraste-la-pestana.md 301
+/es/maker/ https://atomic.monerop2p.app/es/maker/ 301
+/es/maker https://atomic.monerop2p.app/es/maker/ 301
+/es/seguridad/ https://atomic.monerop2p.app/es/seguridad/ 301
+/es/seguridad https://atomic.monerop2p.app/es/seguridad/ 301
+/:lang/become-a-maker/ https://atomic.monerop2p.app/:lang/become-a-maker/ 301
+/:lang/become-a-maker https://atomic.monerop2p.app/:lang/become-a-maker/ 301
+/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero/ https://atomic.monerop2p.app/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero/ 301
+/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero https://atomic.monerop2p.app/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero/ 301
+/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero.md https://atomic.monerop2p.app/:lang/guides/how-much-does-it-cost-to-swap-usdt-for-monero.md 301
+/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries/ https://atomic.monerop2p.app/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries/ 301
+/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries https://atomic.monerop2p.app/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries/ 301
+/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries.md https://atomic.monerop2p.app/:lang/guides/how-to-swap-usdt-for-monero-without-intermediaries.md 301
+/:lang/guides/what-is-an-atomic-swap/ https://atomic.monerop2p.app/:lang/guides/what-is-an-atomic-swap/ 301
+/:lang/guides/what-is-an-atomic-swap https://atomic.monerop2p.app/:lang/guides/what-is-an-atomic-swap/ 301
+/:lang/guides/what-is-an-atomic-swap.md https://atomic.monerop2p.app/:lang/guides/what-is-an-atomic-swap.md 301
+/:lang/guides/what-to-do-if-you-closed-the-tab/ https://atomic.monerop2p.app/:lang/guides/what-to-do-if-you-closed-the-tab/ 301
+/:lang/guides/what-to-do-if-you-closed-the-tab https://atomic.monerop2p.app/:lang/guides/what-to-do-if-you-closed-the-tab/ 301
+/:lang/guides/what-to-do-if-you-closed-the-tab.md https://atomic.monerop2p.app/:lang/guides/what-to-do-if-you-closed-the-tab.md 301
+/:lang/how-it-works/ https://atomic.monerop2p.app/:lang/how-it-works/ 301
+/:lang/how-it-works https://atomic.monerop2p.app/:lang/how-it-works/ 301
+/:lang/maker/ https://atomic.monerop2p.app/:lang/maker/ 301
+/:lang/maker https://atomic.monerop2p.app/:lang/maker/ 301
+/:lang/risk-notice/ https://atomic.monerop2p.app/:lang/risk-notice/ 301
+/:lang/risk-notice https://atomic.monerop2p.app/:lang/risk-notice/ 301
+/:lang/security/ https://atomic.monerop2p.app/:lang/security/ 301
+/:lang/security https://atomic.monerop2p.app/:lang/security/ 301

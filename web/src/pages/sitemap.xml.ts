@@ -1,33 +1,37 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { NEWS_LANGS, guidePath, newsIndex, newsPath } from "../lib/content";
-import { ROUTES, type Lang } from "../site";
+import { NEWS_LANGS, guideHere, guideLocalPath, newsIndex, newsPath } from "../lib/content";
+import { PATHS, SITE_KIND, onThisSite, type Lang } from "../site";
 
-/** sitemap.xml con hreflang (xhtml:link) para cada par de páginas equivalentes. */
+/** sitemap.xml con hreflang (xhtml:link) para cada par de páginas equivalentes. Cada sitio lista solo lo suyo. */
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
   const pagesUpdated = new Map<string, Date>();
-  for (const p of await getCollection("pages")) pagesUpdated.set(ROUTES[p.data.key]![p.data.lang], p.data.updated);
+  for (const p of await getCollection("pages")) pagesUpdated.set(PATHS[p.data.key]![p.data.lang], p.data.updated);
 
   const groups: { urls: Partial<Record<Lang, string>>; lastmod?: Date }[] = [];
-  for (const key of Object.keys(ROUTES)) groups.push({ urls: ROUTES[key]!, lastmod: pagesUpdated.get(ROUTES[key]!.es) });
+  for (const key of Object.keys(PATHS)) {
+    if (!onThisSite(key)) continue;
+    groups.push({ urls: PATHS[key]!, lastmod: pagesUpdated.get(PATHS[key]!.es) });
+  }
   const byKey = new Map<string, { urls: Partial<Record<Lang, string>>; lastmod?: Date }>();
-  for (const g of await getCollection("guides")) {
+  for (const g of await getCollection("guides", guideHere)) {
     const e = byKey.get(g.data.key) ?? { urls: {} };
-    e.urls[g.data.lang] = guidePath(g);
+    e.urls[g.data.lang] = guideLocalPath(g);
     if (!e.lastmod || g.data.updated > e.lastmod) e.lastmod = g.data.updated;
     byKey.set(g.data.key, e);
   }
   groups.push(...byKey.values());
   const newsByKey = new Map<string, { urls: Partial<Record<Lang, string>>; lastmod?: Date }>();
-  for (const n of await getCollection("news")) {
+  for (const n of SITE_KIND === "main" ? await getCollection("news") : []) {
     const e = newsByKey.get(n.data.key) ?? { urls: {} };
     e.urls[n.data.lang] = newsPath(n);
     const d = n.data.updated ?? n.data.published;
     if (!e.lastmod || d > e.lastmod) e.lastmod = d;
     newsByKey.set(n.data.key, e);
   }
-  groups.push(...newsByKey.values(), { urls: Object.fromEntries(NEWS_LANGS.map((l) => [l, newsIndex(l)])) });
+  groups.push(...newsByKey.values());
+  if (SITE_KIND === "main") groups.push({ urls: Object.fromEntries(NEWS_LANGS.map((l) => [l, newsIndex(l)])) });
 
   const entries = groups.flatMap(({ urls, lastmod }) =>
     (Object.entries(urls) as [Lang, string][]).map(([, path]) => {

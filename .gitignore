@@ -24,6 +24,7 @@ node_modules/
 dist/
 dist-ipfs/
 dist-fiat/
+dist-atomic/
 .astro/
 .wrangler/
 .dev.vars
@@ -76,6 +77,7 @@ web/dist-ipfs/
 # Web: estado local
 web/.indexnow-cache.json
 web/.indexnow-cache-fiat.json
+web/.indexnow-cache-atomic.json
 web/.lighthouseci/
 
 # E2E: secretos de testnet y estado local

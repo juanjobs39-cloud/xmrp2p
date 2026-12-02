@@ -1,0 +1,132 @@
+---
+import { makeT } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { guidePath, guides } from "../lib/content";
+import Icon from "./Icon.astro";
+import { ROUTES, SITE, atomicHref, fiatHref, type Lang } from "../site";
+
+/** Portada del sitio principal (monerop2p.app): el exchange de cualquier cripto ↔ Monero vía Trocador. */
+const { lang } = Astro.props as { lang: Lang };
+const t = makeT(lang);
+const list = (await guides(lang)).slice(0, 6);
+// Monedas más buscadas; el valor es el mismo `coin` que entiende la app (?coin=ticker|red).
+const COINS: [string, string, string][] = [
+  ["btc|Mainnet", "btc", "Bitcoin (BTC)"],
+  ["usdt|TRC20", "usdt", "USDT (TRC20)"],
+  ["usdt|ERC20", "usdt", "USDT (ERC20)"],
+  ["usdc|SOL", "usdc", "USDC (Solana)"],
+  ["eth|ERC20", "eth", "Ethereum (ETH)"],
+  ["sol|Mainnet", "sol", "Solana (SOL)"],
+  ["ltc|Mainnet", "ltc", "Litecoin (LTC)"],
+];
+const guarantee = `${ROUTES.terms[lang]}#guarantee`;
+---
+<Base
+  {lang}
+  route="home"
+  title={t(`Comprar Monero (XMR) sin KYC con BTC, USDT y 2,500+ cripto | ${SITE.brand}`, `Buy Monero (XMR) without KYC with BTC, USDT and 2,500+ coins | ${SITE.brand}`)}
+  description={t(
+    "Compra Monero sin cuenta ni KYC con Bitcoin, USDT, USDC, ETH, SOL y 2,500+ monedas. Comparamos hasta 14 exchanges y te devolvemos lo enviado si algo falla.",
+    "Buy Monero with no account and no KYC using Bitcoin, USDT, USDC, ETH, SOL and 2,500+ coins. We compare up to 14 exchanges and refund you if a swap fails.",
+  )}
+>
+  <main id="contenido" class="home">
+    <section class="wrap hero">
+      <div class="hero-copy">
+        <h1>{t("Compra Monero sin KYC con BTC, USDT o 2,500+ monedas", "Buy Monero without KYC with BTC, USDT or 2,500+ coins")}</h1>
+        <p class="hero-lead">
+          {t(
+            `${SITE.brand} compara hasta 14 exchanges instantáneos y te muestra cuánto XMR recibes en cada uno. Sin cuenta, sin KYC y sin mínimo propio: eliges la mejor cotización, envías y el Monero llega a tu wallet en unos 10–30 minutos.`,
+            `${SITE.brand} compares up to 14 instant exchanges and shows how much XMR you get from each. No account, no KYC and no minimum of our own: pick the best quote, send, and the Monero reaches your wallet in about 10–30 minutes.`,
+          )}
+        </p>
+        <p class="row wrap hero-cta">
+          <a class="btn big" href={ROUTES.app[lang]}>{t("Comprar Monero →", "Buy Monero →")}</a>
+          <a class="btn secondary big" href={`${ROUTES.app[lang]}?side=sell`}>{t("Vender XMR", "Sell XMR")}</a>
+        </p>
+        <ul class="trustbar">
+          <li><Icon name="user" />{t("Sin cuentas ni KYC", "No accounts, no KYC")}</li>
+          <li><Icon name="shield" />{t("Garantía de reembolso", "Refund guarantee")}</li>
+          <li><Icon name="code" />{t("Código abierto", "Open source")}</li>
+        </ul>
+      </div>
+      <form class="hero-card" action={ROUTES.app[lang]} method="get">
+        <label for="hero-amount">{t("Envías", "You send")}</label>
+        <div class="quick-row">
+          <input id="hero-amount" name="usdt" type="number" inputmode="decimal" min="0" step="any" value="100" required />
+        </div>
+        <select id="hero-coin" name="coin" class="hero-select" aria-label={t("Moneda", "Coin")}>
+          {COINS.map(([v, , name]) => <option value={v} selected={v === "usdt|TRC20"}>{name}</option>)}
+        </select>
+        <span class="hero-arrow" aria-hidden="true"><Icon name="down" /></span>
+        <p class="hero-get"><span>{t("Recibes", "You get")}</span><strong><img src="/coins/xmr.svg" alt="" width="24" height="24" />Monero <small>XMR</small></strong></p>
+        <button class="btn big" type="submit">{t("Comparar cotizaciones", "Compare quotes")}</button>
+        <p class="meta">{t("¿Otra moneda? En la app eliges entre 2,500+.", "Another coin? Pick from 2,500+ in the app.")}</p>
+      </form>
+    </section>
+
+    <section class="wrap">
+      <div class="notice ok guarantee-box">
+        <p><strong><Icon name="shield" /> {t("Garantía MoneroP2P", "MoneroP2P Guarantee")}</strong></p>
+        <p>{t(
+          "Si no recibes lo que compraste y el exchange no te reembolsa, MoneroP2P te devuelve lo que enviaste, sin monto máximo. Lo reclamas en 30 días con el ID del intercambio.",
+          "If you don't receive what you bought and the exchange doesn't refund you, MoneroP2P pays back what you sent, with no maximum. Claim it within 30 days with the swap ID.",
+        )} <a href={guarantee}>{t("Condiciones", "Conditions")}</a></p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>{t("Cómo comprar Monero, en 4 pasos", "How to buy Monero, in 4 steps")}</h2>
+      <ol class="timeline">
+        <li>{t("Eliges la moneda y la red con la que pagas y escribes el monto.", "Pick the coin and network you pay with and type the amount.")}</li>
+        <li>{t("Comparas hasta 14 cotizaciones, ordenadas por cuánto XMR recibes, y eliges una.", "Compare up to 14 quotes, sorted by how much XMR you get, and pick one.")}</li>
+        <li>{t("Pegas tu dirección de Monero y envías el monto exacto a la dirección de depósito antes de que termine el contador.", "Paste your Monero address and send the exact amount to the deposit address before the countdown ends.")}</li>
+        <li>{t("Sigues el estado en la página: depósito, confirmaciones, envío y listo. El XMR llega a tu wallet.", "Follow the status on the page: deposit, confirmations, sending and done. The XMR reaches your wallet.")}</li>
+      </ol>
+      <p><a class="btn" href={ROUTES.app[lang]}>{t("Empezar ahora →", "Start now →")}</a> <a href={ROUTES.buy[lang]}>{t("Todas las formas de comprar Monero", "Every way to buy Monero")}</a></p>
+    </section>
+
+    <section class="wrap">
+      <h2>{t("Más formas de conseguir XMR", "More ways to get XMR")}</h2>
+      <div class="cards products">
+        <div class="card">
+          <span class="card-ico"><Icon name="user" /></span>
+          <h3>{t("Con tu moneda local (P2P Fiat)", "With your local currency (P2P Fiat)")}</h3>
+          <p>{t("Compra o vende XMR con pesos, dólares, euros y más, de persona a persona, con escrow multifirma 2 de 3.", "Buy or sell XMR for pesos, dollars, euros and more, person to person, with a 2-of-3 multisig escrow.")}</p>
+          <p><a href={fiatHref(lang)}>{t("Ir a P2P Fiat →", "Go to P2P Fiat →")}</a></p>
+        </div>
+        <div class="card">
+          <span class="card-ico"><Icon name="lock" /></span>
+          <h3>{t("¿Quieres un swap atómico sin intermediarios?", "Want an atomic swap with no middleman?")}</h3>
+          <p>{t("Cambia USDT en Arbitrum por XMR con un contrato que retiene tu USDT; si algo falla, lo recuperas. Hasta 100 USDT por swap.", "Swap USDT on Arbitrum for XMR through a contract that holds your USDT; if anything fails, you get it back. Up to 100 USDT per swap.")}</p>
+          <p><a href={atomicHref(lang)}>{t("Ir al swap atómico →", "Go to the atomic swap →")}</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>{t("Guías", "Guides")}</h2>
+      <div class="cards guide-cards">
+        {list.map((g) => (
+          <div class="card"><h3><a href={guidePath(g)}>{g.data.title}</a></h3><p>{g.data.description}</p></div>
+        ))}
+      </div>
+      <p><a href={ROUTES.guides[lang]}>{t("Ver todas las guías", "See all guides")}</a> · <a href={ROUTES.faq[lang]}>{t("Preguntas frecuentes", "FAQ")}</a></p>
+    </section>
+
+    <section class="wrap">
+      <h2>{t("Transparencia", "Transparency")}</h2>
+      <ul class="checks">
+        <li>{t("Las cotizaciones vienen de Trocador y solo de exchanges con calificación KYC A o B.", "Quotes come from Trocador and only from exchanges rated KYC A or B.")}</li>
+        <li>{t("Ganamos un margen del 1 % ya incluido en la cotización. No hay otros cobros.", "We earn a 1% margin already included in the quote. There are no other charges.")}</li>
+        <li>{t("El código es abierto (AGPL-3.0).", "The code is open source (AGPL-3.0).")} <a href={SITE.repo}>GitHub</a> · <a href={ROUTES.trust[lang]}>{t("¿Es confiable?", "Is it legit?")}</a></li>
+      </ul>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero-select { font: inherit; width: 100%; padding: 0.7rem 0.8rem; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--card-2); color: var(--fg); }
+  .guarantee-box p { margin: 0.3rem 0; }
+  .guarantee-box :global(svg) { vertical-align: -0.15em; }
+</style>

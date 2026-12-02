@@ -105,5 +105,8 @@
   "troc_hint_sending": "거래소가 {coin}을(를) 보내는 중입니다. 몇 분 안에 도착합니다.",
   "troc_close": "이 교환 닫기",
   "troc_close_confirm": "이 화면을 닫아도 교환은 Trocador에서 계속됩니다. ID를 저장하셨나요?",
-  "troc_resumed": "진행 중인 교환을 다시 불러왔습니다."
+  "troc_resumed": "진행 중인 교환을 다시 불러왔습니다.",
+  "atomic_none": "현재 {usdt} USDT를 처리할 메이커가 없습니다{range}.",
+  "go_exchange": "다른 코인, XMR 판매 또는 메이커가 없는 금액은 MoneroP2P 거래소를 이용하세요. KYC 없는 즉시 교환을 보장과 함께 비교합니다.",
+  "go_exchange_link": "거래소로 →"
 }

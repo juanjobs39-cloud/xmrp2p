@@ -105,5 +105,8 @@
   "troc_hint_sending": "La plateforme envoie déjà ton {coin}. Il arrive dans quelques minutes.",
   "troc_close": "Fermer cet échange",
   "troc_close_confirm": "L'échange continue sur Trocador même si tu fermes cette vue. As-tu gardé l'ID ?",
-  "troc_resumed": "Nous avons repris ton échange en cours."
+  "troc_resumed": "Nous avons repris ton échange en cours.",
+  "atomic_none": "Aucun maker ne couvre {usdt} USDT pour le moment{range}.",
+  "go_exchange": "Pour d’autres cryptos, vendre du XMR ou des montants sans maker, utilisez l’exchange MoneroP2P : il compare des exchanges instantanés sans KYC, avec garantie.",
+  "go_exchange_link": "Aller à l’exchange →"
 }

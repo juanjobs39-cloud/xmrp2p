@@ -105,5 +105,8 @@
   "troc_hint_sending": "Sàn đang gửi {coin} của bạn. Sẽ đến trong vài phút.",
   "troc_close": "Đóng giao dịch này",
   "troc_close_confirm": "Giao dịch vẫn tiếp tục trên Trocador dù bạn đóng màn hình này. Bạn đã lưu ID chưa?",
-  "troc_resumed": "Chúng tôi đã khôi phục giao dịch đang diễn ra của bạn."
+  "troc_resumed": "Chúng tôi đã khôi phục giao dịch đang diễn ra của bạn.",
+  "atomic_none": "Hiện không có maker nào cho {usdt} USDT{range}.",
+  "go_exchange": "Với coin khác, bán XMR hoặc số tiền không có maker, hãy dùng sàn MoneroP2P: so sánh các sàn hoán đổi tức thì không KYC, có bảo đảm.",
+  "go_exchange_link": "Đến sàn →"
 }

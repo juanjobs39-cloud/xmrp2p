@@ -105,5 +105,8 @@
   "troc_hint_sending": "交易所正在发送你的 {coin},几分钟内到账。",
   "troc_close": "关闭此兑换",
   "troc_close_confirm": "即使关闭此视图,兑换仍会在 Trocador 继续。你保存 ID 了吗?",
-  "troc_resumed": "已恢复你正在进行的兑换。"
+  "troc_resumed": "已恢复你正在进行的兑换。",
+  "atomic_none": "目前没有做市商覆盖 {usdt} USDT{range}。",
+  "go_exchange": "兑换其他币种、出售 XMR 或没有做市商覆盖的金额，请使用 MoneroP2P 兑换：比较无需 KYC 的即时兑换，并有保障。",
+  "go_exchange_link": "前往兑换 →"
 }

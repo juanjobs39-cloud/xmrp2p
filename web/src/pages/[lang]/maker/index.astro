@@ -1,12 +1,13 @@
 ---
 import { makeT } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
-import { LANGS, ROUTES, SITE, type Lang } from "../../../site";
+import { LANGS, ROUTES, SITE, SITE_KIND, type Lang } from "../../../site";
 import NetSwitch from "../../../components/NetSwitch.astro";
 import Verified from "../../../components/Verified.astro";
 
 export function getStaticPaths() {
-  return LANGS.map((lang) => ({ params: { lang } }));
+  // La app del maker vive en el sitio del swap atómico (atomic.monerop2p.app).
+  return SITE_KIND === "atomic" ? LANGS.map((lang) => ({ params: { lang } })) : [];
 }
 const lang = Astro.params.lang as Lang;
 const t = makeT(lang);

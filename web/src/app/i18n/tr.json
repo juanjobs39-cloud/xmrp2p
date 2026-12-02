@@ -105,5 +105,8 @@
   "troc_hint_sending": "Borsa {coin} gönderiyor. Birkaç dakika içinde gelir.",
   "troc_close": "Bu takası kapat",
   "troc_close_confirm": "Bu görünümü kapatsanız da takas Trocador'da devam eder. Kimliği kaydettiniz mi?",
-  "troc_resumed": "Devam eden takasınızı geri yükledik."
+  "troc_resumed": "Devam eden takasınızı geri yükledik.",
+  "atomic_none": "Şu anda {usdt} USDT için maker yok{range}.",
+  "go_exchange": "Diğer coinler, XMR satışı veya maker olmayan tutarlar için MoneroP2P borsasını kullanın: KYC'siz anlık borsaları garantiyle karşılaştırır.",
+  "go_exchange_link": "Borsaya git →"
 }

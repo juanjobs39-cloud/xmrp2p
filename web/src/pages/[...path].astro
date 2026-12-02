@@ -6,32 +6,37 @@ import { makeT } from "../i18n/ui";
  */
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
-import { NEWS_LANGS, fmtDate, guideAlternates, guidePath, guides, newsAlternates, newsIndex, newsLang, newsList, newsPath, plain } from "../lib/content";
-import { LANGS, ROUTES, SITE, WALLET, type Lang } from "../site";
+import { NEWS_LANGS, fmtDate, guideAlternates, guideHere, guideLocalPath, guidePath, guides, newsAlternates, newsIndex, newsLang, newsList, newsPath, plain } from "../lib/content";
+import { LANGS, PATHS, ROUTES, SITE, SITE_KIND, WALLET, onThisSite, type Lang } from "../site";
 
 export async function getStaticPaths() {
   const out = [];
   const strip = (p: string) => p.replace(/^\/|\/$/g, "");
+  // Cada sitio genera solo sus páginas (src/site.ts → siteOf); las del otro se enlazan con URL absoluta.
   for (const page of await getCollection("pages")) {
     const { key, lang } = page.data;
-    out.push({ params: { path: strip(ROUTES[key]![lang]) }, props: { kind: "page", lang, entry: page } });
+    if (!onThisSite(key)) continue;
+    out.push({ params: { path: strip(PATHS[key]![lang]) }, props: { kind: "page", lang, entry: page } });
   }
-  for (const g of await getCollection("guides")) {
-    out.push({ params: { path: strip(guidePath(g)) }, props: { kind: "guide", lang: g.data.lang, entry: g } });
+  for (const g of await getCollection("guides", guideHere)) {
+    out.push({ params: { path: strip(guideLocalPath(g)) }, props: { kind: "guide", lang: g.data.lang, entry: g } });
   }
   const faqLangs = new Set((await getCollection("faq")).map((f) => f.data.lang));
   const glossaryLangs = new Set((await getCollection("glossary")).map((f) => f.data.lang));
-  const guideLangs = new Set((await getCollection("guides")).map((g) => g.data.lang));
+  const guideLangs = new Set((await getCollection("guides", guideHere)).map((g) => g.data.lang));
+  const main = SITE_KIND === "main";
   for (const lang of LANGS) {
-    if (!guideLangs.has(lang)) continue;
-    out.push({ params: { path: strip(ROUTES.guides[lang]) }, props: { kind: "guides", lang } });
-    if (faqLangs.has(lang)) out.push({ params: { path: strip(ROUTES.faq[lang]) }, props: { kind: "faq", lang } });
-    if (glossaryLangs.has(lang)) out.push({ params: { path: strip(ROUTES.glossary[lang]) }, props: { kind: "glossary", lang } });
+    if (guideLangs.has(lang)) out.push({ params: { path: strip(PATHS.guides![lang]) }, props: { kind: "guides", lang } });
+    if (main && faqLangs.has(lang)) out.push({ params: { path: strip(PATHS.faq![lang]) }, props: { kind: "faq", lang } });
+    if (main && glossaryLangs.has(lang)) out.push({ params: { path: strip(PATHS.glossary![lang]) }, props: { kind: "glossary", lang } });
   }
-  for (const n of await getCollection("news")) {
-    out.push({ params: { path: strip(newsPath(n)) }, props: { kind: "post", lang: n.data.lang, entry: n } });
+  // Novedades: solo en el sitio principal.
+  if (main) {
+    for (const n of await getCollection("news")) {
+      out.push({ params: { path: strip(newsPath(n)) }, props: { kind: "post", lang: n.data.lang, entry: n } });
+    }
+    for (const lang of NEWS_LANGS) out.push({ params: { path: strip(newsIndex(lang)) }, props: { kind: "news", lang } });
   }
-  for (const lang of NEWS_LANGS) out.push({ params: { path: strip(newsIndex(lang)) }, props: { kind: "news", lang } });
   return out;
 }
 
@@ -118,7 +123,7 @@ if (kind === "page") {
   alternates = await guideAlternates(g.key);
   breadcrumbs = [home, guidesCrumb, { name: title, href: guidePath(entry) }];
   ({ Content } = await render(entry));
-  const all = await guides(lang);
+  const all = await guides(lang, true);
   related = all.filter((x) => g.related.includes(x.data.key));
   mdAlt = guidePath(entry).replace(/\/$/, ".md");
   const url = new URL(guidePath(entry), Astro.site).href;

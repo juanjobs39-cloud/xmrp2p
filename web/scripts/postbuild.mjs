@@ -12,7 +12,8 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const fiat = process.env.PUBLIC_SITE === "fiat";
-const dist = fileURLToPath(new URL(fiat ? "../dist-fiat/" : "../dist/", import.meta.url));
+const atomic = process.env.PUBLIC_SITE === "atomic";
+const dist = fileURLToPath(new URL(fiat ? "../dist-fiat/" : atomic ? "../dist-atomic/" : "../dist/", import.meta.url));
 const sri = (buf) => "sha384-" + createHash("sha384").update(buf).digest("base64");
 const sha256b64 = (s) => "'sha256-" + createHash("sha256").update(s).digest("base64") + "'";
 
@@ -97,6 +98,10 @@ for (const f of files.filter((p) => p.endsWith(".html"))) {
 }
 
 // 4. Cabeceras de seguridad (Cloudflare Pages)
+// El sitio del swap atómico no lleva las redirecciones del principal (que mandan sus páginas a él):
+// solo la raíz a la portada en inglés, como el principal.
+if (atomic) await writeFile(join(dist, "_redirects"), ["# Generado por scripts/postbuild.mjs (PUBLIC_SITE=atomic)", "/ /en/ 301", ""].join("\n"));
+
 await writeFile(
   join(dist, "_headers"),
   `/*

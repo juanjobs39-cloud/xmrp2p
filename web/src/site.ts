@@ -1,11 +1,13 @@
+import { ATOMIC_GUIDES as SPLIT_ATOMIC_GUIDES, ATOMIC_KEYS as SPLIT_ATOMIC_KEYS, BASE as SPLIT_BASE, SHARED_KEYS as SPLIT_SHARED_KEYS } from "./site-split.mjs";
+
 /** Datos del sitio. Los valores entre corchetes se reemplazan desde config/xmrp2p.example.toml. */
 export const SITE = {
-  brand: import.meta.env.PUBLIC_BRAND ?? "MoneroP2P",
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL ?? "[EMAIL_CONTACTO]",
+  brand: import.meta.env?.PUBLIC_BRAND ?? "MoneroP2P",
+  email: import.meta.env?.PUBLIC_CONTACT_EMAIL ?? "[EMAIL_CONTACTO]",
   repo: "https://github.com/juanjobs39-cloud/xmrp2p",
-  apiUrl: import.meta.env.PUBLIC_API_URL ?? "",
+  apiUrl: import.meta.env?.PUBLIC_API_URL ?? "",
   /** Sitio de P2P Fiat (compra y venta de XMR con dinero fiat, de persona a persona). */
-  fiatUrl: (import.meta.env.PUBLIC_FIAT_SITE_URL as string | undefined) ?? "https://fiat.monerop2p.app",
+  fiatUrl: (import.meta.env?.PUBLIC_FIAT_SITE_URL as string | undefined) ?? "https://fiat.monerop2p.app",
 };
 
 /** Página de P2P Fiat en el idioma pedido (ese sitio existe en español, inglés, portugués, ruso, alemán, francés e italiano). */
@@ -34,45 +36,72 @@ export const LANG_INFO: Record<Lang, { name: string; og: string; locale: string;
   fa: { name: "فارسی", og: "fa_IR", locale: "fa-IR", rtl: true },
 };
 
-/** Rutas en español e inglés; los demás idiomas usan la ruta en inglés con su prefijo (/pt/how-it-works/). */
-const BASE: Record<string, { es: string; en: string }> = {
-  home: { es: "/es/", en: "/en/" },
-  buy: { es: "/es/comprar-monero/", en: "/en/buy-monero/" },
-  wallet: { es: "/es/wallet/", en: "/en/wallet/" },
-  how: { es: "/es/como-funciona/", en: "/en/how-it-works/" },
-  security: { es: "/es/seguridad/", en: "/en/security/" },
-  trust: { es: "/es/es-confiable/", en: "/en/is-monerop2p-legit/" },
-  maker: { es: "/es/conviertete-en-maker/", en: "/en/become-a-maker/" },
-  guides: { es: "/es/guias/", en: "/en/guides/" },
-  faq: { es: "/es/preguntas-frecuentes/", en: "/en/faq/" },
-  glossary: { es: "/es/glosario/", en: "/en/glossary/" },
-  about: { es: "/es/acerca-de/", en: "/en/about/" },
-  contact: { es: "/es/contacto/", en: "/en/contact/" },
-  terms: { es: "/es/terminos/", en: "/en/terms/" },
-  privacy: { es: "/es/privacidad/", en: "/en/privacy/" },
-  risks: { es: "/es/aviso-de-riesgos/", en: "/en/risk-notice/" },
-  app: { es: "/es/app/", en: "/en/app/" },
-  makerApp: { es: "/es/maker/", en: "/en/maker/" },
-};
+const BASE: Record<string, { es: string; en: string }> = SPLIT_BASE;
 
-/** Rutas equivalentes entre idiomas (para hreflang y el selector de idioma). */
-export const ROUTES: Record<string, Record<Lang, string>> = Object.fromEntries(
+/**
+ * Dos sitios desde src/: el principal (exchange, monerop2p.app) y el del swap atómico (atomic.monerop2p.app),
+ * que se construye con PUBLIC_SITE=atomic. Cada ruta pertenece a uno de los dos o a ambos; los enlaces a una
+ * ruta del otro sitio salen con su URL absoluta, así el menú y el contenido no cambian de un build a otro.
+ */
+export type SiteKind = "main" | "atomic";
+export const SITE_KIND: SiteKind = (import.meta.env?.PUBLIC_SITE as string | undefined) === "atomic" ? "atomic" : "main";
+export const MAIN_URL = ((import.meta.env?.PUBLIC_SITE_URL as string | undefined) ?? "https://monerop2p.app").replace(/\/$/, "");
+export const ATOMIC_URL = ((import.meta.env?.PUBLIC_ATOMIC_SITE_URL as string | undefined) ?? "https://atomic.monerop2p.app").replace(/\/$/, "");
+/** Rutas que viven en el sitio del swap atómico. */
+export const ATOMIC_KEYS = new Set(SPLIT_ATOMIC_KEYS);
+/** Rutas que existen en los dos sitios (cada uno con su propia versión). */
+export const SHARED_KEYS = new Set(SPLIT_SHARED_KEYS);
+/** Sitio dueño de una ruta ("both" si existe en los dos). */
+export const siteOf = (key: string): SiteKind | "both" => (SHARED_KEYS.has(key) ? "both" : ATOMIC_KEYS.has(key) ? "atomic" : "main");
+/** ¿Este build genera la ruta? */
+export const onThisSite = (key: string) => siteOf(key) === "both" || siteOf(key) === SITE_KIND;
+/** Origen del sitio dado. */
+export const originOf = (kind: SiteKind) => (kind === "atomic" ? ATOMIC_URL : MAIN_URL);
+/** Ruta relativa si es de este sitio; si es del otro, URL absoluta. */
+export const crossHref = (kind: SiteKind, path: string) => (kind === SITE_KIND ? path : originOf(kind) + path);
+
+/** Rutas equivalentes entre idiomas, sin dominio (para generar páginas y redirecciones). */
+export const PATHS: Record<string, Record<Lang, string>> = Object.fromEntries(
   Object.entries(BASE).map(([k, r]) => [
     k,
     Object.fromEntries(LANGS.map((l) => [l, l === "es" ? r.es : r.en.replace(/^\/en\//, `/${l}/`)])) as Record<Lang, string>,
   ]),
 );
 
-/** Menú principal: textos en español e inglés; los demás idiomas se traducen con makeT (src/i18n/ui.ts). */
-export const NAV: { key: keyof typeof ROUTES; es: string; en: string }[] = [
-  { key: "home", es: "Inicio", en: "Home" },
-  { key: "buy", es: "Comprar Monero", en: "Buy Monero" },
-  { key: "how", es: "Cómo funciona", en: "How it works" },
-  { key: "security", es: "Seguridad", en: "Security" },
-  { key: "guides", es: "Guías", en: "Guides" },
-  { key: "faq", es: "Preguntas", en: "FAQ" },
-  { key: "maker", es: "Cómo ser maker", en: "How to be a maker" },
-];
+/** Rutas equivalentes entre idiomas (para hreflang, el selector de idioma y los enlaces): absolutas si son del otro sitio. */
+export const ROUTES: Record<string, Record<Lang, string>> = Object.fromEntries(
+  Object.entries(PATHS).map(([k, byLang]) => {
+    const owner = siteOf(k);
+    return [k, owner === "both" ? byLang : (Object.fromEntries(LANGS.map((l) => [l, crossHref(owner, byLang[l])])) as Record<Lang, string>)];
+  }),
+);
+
+/** Portada del otro sitio en el idioma pedido. */
+export const atomicHref = (lang: Lang) => crossHref("atomic", PATHS.home[lang]);
+export const mainHref = (lang: Lang, key: keyof typeof PATHS = "home") => crossHref("main", PATHS[key]![lang]);
+
+/** Guías que viven en el sitio del swap atómico (por `key`, en todos los idiomas). */
+export const ATOMIC_GUIDES = new Set(SPLIT_ATOMIC_GUIDES);
+
+/**
+ * Menú de cada sitio: textos en español e inglés; los demás idiomas se traducen con makeT (src/i18n/ui.ts).
+ * `key` es una ruta de ROUTES (relativa o absoluta según el sitio dueño).
+ */
+export const NAV: { key: keyof typeof ROUTES; es: string; en: string }[] =
+  SITE_KIND === "atomic"
+    ? [
+        { key: "home", es: "Inicio", en: "Home" },
+        { key: "how", es: "Cómo funciona", en: "How it works" },
+        { key: "security", es: "Seguridad", en: "Security" },
+        { key: "guides", es: "Guías del swap", en: "Swap guides" },
+        { key: "maker", es: "Cómo ser maker", en: "How to be a maker" },
+      ]
+    : [
+        { key: "home", es: "Inicio", en: "Home" },
+        { key: "buy", es: "Comprar Monero", en: "Buy Monero" },
+        { key: "guides", es: "Guías", en: "Guides" },
+        { key: "faq", es: "Preguntas", en: "FAQ" },
+      ];
 
 /**
  * Extensión MoneroP2P Wallet. Los enlaces de las tiendas se llenan cuando cada tienda la publique;

@@ -1,7 +1,7 @@
 ---
 import { makeT } from "../../../i18n/ui";
 import Base from "../../../layouts/Base.astro";
-import { fiatHref, LANGS, ROUTES, SITE, type Lang } from "../../../site";
+import { fiatHref, LANGS, ROUTES, SITE, SITE_KIND, type Lang } from "../../../site";
 import Verified from "../../../components/Verified.astro";
 import Icon from "../../../components/Icon.astro";
 
@@ -75,11 +75,18 @@ const softwareLd = {
   lang={lang}
   route="app"
   csp={csp}
-  title={t("Cambiar cripto por Monero (XMR): BTC, USDT y ETH a XMR sin cuenta", "Swap crypto for Monero (XMR): BTC, USDT and ETH to XMR, no account")}
-  description={t(
-    "Cambia BTC, USDT, ETH y 2,500+ cripto por Monero (XMR) sin cuenta: atomic swaps de USDT sin custodia y cotizaciones de exchanges instantáneos. También XMR a BTC.",
-    "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account: non-custodial USDT atomic swaps and instant-exchange quotes. XMR to BTC too.",
-  )}
+  title={SITE_KIND === "atomic"
+    ? t("App del atomic swap: USDT en Arbitrum por Monero (XMR), sin custodia", "Atomic swap app: USDT on Arbitrum for Monero (XMR), non-custodial")
+    : t("Cambiar cripto por Monero (XMR): BTC, USDT y ETH a XMR sin cuenta", "Swap crypto for Monero (XMR): BTC, USDT and ETH to XMR, no account")}
+  description={SITE_KIND === "atomic"
+    ? t(
+        "Cambia USDT en Arbitrum One por Monero con makers: un contrato retiene tu USDT y lo recuperas si algo falla. Hasta 100 USDT por swap, sin cuenta ni KYC.",
+        "Swap USDT on Arbitrum One for Monero with makers: a contract holds your USDT and you get it back if anything fails. Up to 100 USDT per swap, no account or KYC.",
+      )
+    : t(
+        "Cambia BTC, USDT, ETH y 2,500+ cripto por Monero (XMR) sin cuenta ni KYC: compara hasta 14 exchanges instantáneos, con garantía. También XMR a BTC.",
+        "Swap BTC, USDT, ETH and 2,500+ coins for Monero (XMR) with no account or KYC: compare up to 14 instant exchanges, with a guarantee. XMR to BTC too.",
+      )}
   jsonLd={[softwareLd]}
 >
   <main id="contenido" class="prose" data-lang={lang}>

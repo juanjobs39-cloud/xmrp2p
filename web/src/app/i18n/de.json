@@ -105,5 +105,8 @@
   "troc_hint_sending": "Die Börse sendet dein {coin} bereits. Es kommt in wenigen Minuten an.",
   "troc_close": "Diesen Tausch schließen",
   "troc_close_confirm": "Der Tausch läuft bei Trocador weiter, auch wenn du diese Ansicht schließt. Hast du die ID gespeichert?",
-  "troc_resumed": "Wir haben deinen laufenden Tausch wieder aufgenommen."
+  "troc_resumed": "Wir haben deinen laufenden Tausch wieder aufgenommen.",
+  "atomic_none": "Gerade deckt kein Maker {usdt} USDT ab{range}.",
+  "go_exchange": "Für andere Coins, XMR-Verkauf oder Beträge ohne Maker nutze die MoneroP2P-Börse: Sie vergleicht Sofortbörsen ohne KYC, mit Garantie.",
+  "go_exchange_link": "Zur Börse →"
 }

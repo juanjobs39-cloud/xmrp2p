@@ -105,5 +105,8 @@
   "troc_hint_sending": "A exchange já está enviando seu {coin}. Chega em alguns minutos.",
   "troc_close": "Fechar esta troca",
   "troc_close_confirm": "A troca continua na Trocador mesmo se você fechar esta tela. Você guardou o ID?",
-  "troc_resumed": "Retomamos sua troca em andamento."
+  "troc_resumed": "Retomamos sua troca em andamento.",
+  "atomic_none": "Nenhum maker cobre {usdt} USDT agora{range}.",
+  "go_exchange": "Para outras moedas, vender XMR ou valores sem maker, use a exchange da MoneroP2P: compara exchanges instantâneas sem KYC, com garantia.",
+  "go_exchange_link": "Ir para a exchange →"
 }

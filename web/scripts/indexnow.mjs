@@ -1,6 +1,7 @@
 // Notifica a IndexNow (Bing, Yandex, Seznam, Naver…) las URL nuevas o cambiadas tras publicar.
 // Uso: INDEXNOW_KEY=<llave> PUBLIC_SITE_URL=https://<DOMINIO> node scripts/indexnow.mjs [--all] [--dry-run]
 // P2P Fiat: PUBLIC_SITE=fiat PUBLIC_SITE_URL=https://fiat.monerop2p.app …
+// Swap atómico: PUBLIC_SITE=atomic PUBLIC_SITE_URL=https://atomic.monerop2p.app …
 // Compara el sitemap de dist/ con .indexnow-cache.json (lastmod por URL) y envía solo las diferencias.
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -15,11 +16,12 @@ if (!site.startsWith("https://")) throw new Error("Define PUBLIC_SITE_URL con ht
 
 // Con PUBLIC_SITE=fiat usa el sitio de P2P Fiat (dist-fiat/ y su propia caché).
 const fiat = process.env.PUBLIC_SITE === "fiat";
-const xml = await readFile(root + (fiat ? "dist-fiat/sitemap.xml" : "dist/sitemap.xml"), "utf8");
+const atomic = process.env.PUBLIC_SITE === "atomic";
+const xml = await readFile(root + (fiat ? "dist-fiat/sitemap.xml" : atomic ? "dist-atomic/sitemap.xml" : "dist/sitemap.xml"), "utf8");
 const current = Object.fromEntries(
   [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)].map((m) => [m[1], m[2] ?? ""]),
 );
-const cachePath = root + (fiat ? ".indexnow-cache-fiat.json" : ".indexnow-cache.json");
+const cachePath = root + (fiat ? ".indexnow-cache-fiat.json" : atomic ? ".indexnow-cache-atomic.json" : ".indexnow-cache.json");
 let cache = {};
 try {
   cache = JSON.parse(await readFile(cachePath, "utf8"));
