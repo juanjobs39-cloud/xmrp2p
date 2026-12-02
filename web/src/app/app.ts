@@ -12,6 +12,11 @@ import { API_URL, DRAFT_UI, isDeployed, NETWORKS, POLICY, selectedNetwork, valid
  * swap atómico (atomic.monerop2p.app, PUBLIC_SITE=atomic, solo makers). En cada uno se apaga lo del otro.
  */
 const ATOMIC_SITE = import.meta.env.PUBLIC_SITE === "atomic";
+/**
+ * Por ahora el sitio atómico funciona como antes: si ningún maker cubre el monto, o es otra moneda o vender XMR,
+ * muestra los exchanges de Trocador ahí mismo. En false, en vez de eso manda al exchange de monerop2p.app.
+ */
+const ATOMIC_TROCADOR_FALLBACK = true;
 /** Portada del exchange en el idioma de la página (el aviso del sitio atómico manda ahí). */
 const exchangeUrl = (lang: string) =>
   `${((import.meta.env.PUBLIC_SITE_URL as string | undefined) ?? "https://monerop2p.app").replace(/\/$/, "")}/${lang}/app/`;
@@ -557,7 +562,7 @@ export class SwapApp {
     if (!/^\d+(\.\d{1,8})?$/.test(raw) || !(usdt > 0)) throw new Error(t(this.lang, "quick_bad"));
     const coin = this.net.testnet ? coinById(DEFAULT_COIN) : this.quickCoin;
     // Sitio atómico: otra moneda o vender XMR no los hacen los makers; se manda al exchange.
-    if (ATOMIC_SITE && !this.net.testnet && (this.side === "sell" || coinId(coin) !== DEFAULT_COIN)) {
+    if (ATOMIC_SITE && !ATOMIC_TROCADOR_FALLBACK && !this.net.testnet && (this.side === "sell" || coinId(coin) !== DEFAULT_COIN)) {
       $("quick-results").hidden = true;
       $("quick-troc-pay").hidden = true;
       $("quick-trocador").hidden = true;
@@ -610,7 +615,7 @@ export class SwapApp {
           ? t(this.lang, "quick_over", { usdt: raw })
           : t(this.lang, "quick_none", { usdt: raw, range: range ? t(this.lang, "quick_range", { min: range.min, max: range.max }) : "" });
       // Sitio atómico: sin makers para el monto, se manda al exchange de monerop2p.app.
-      if (ATOMIC_SITE) {
+      if (ATOMIC_SITE && !ATOMIC_TROCADOR_FALLBACK) {
         this.goExchange(t(this.lang, "atomic_none", { usdt: raw, range: range ? t(this.lang, "quick_range", { min: range.min, max: range.max }) : "" }));
         return;
       }
